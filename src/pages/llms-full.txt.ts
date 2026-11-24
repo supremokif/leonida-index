@@ -18,8 +18,9 @@ Canonical URL: ${siteOrigin}/llms-full.txt
 - Title: ${releaseInfo.gameTitle}
 - Developer: ${releaseInfo.developer}
 - Publisher: ${releaseInfo.publisher}
-- Official Launch Target: ${releaseInfo.releaseDateHuman} (${releaseInfo.releaseDate})
-- Pre-Load Activation Date: ${releaseInfo.preloadDateHuman} (${releaseInfo.preloadDate})
+- Status: ${releaseInfo.statusLabel} (Launched on ${releaseInfo.releaseDateHuman})
+- Current Live Patch: ${releaseInfo.currentPatch}
+- Critical Reception: Metacritic: ${releaseInfo.metacriticScore} | IGN: ${releaseInfo.ignScore}
 - Platforms: ${releaseInfo.platforms.join(', ')}
 - Engine: ${releaseInfo.engine}
 - World: ${releaseInfo.setting}

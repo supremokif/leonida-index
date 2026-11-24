@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteractiveLeonidaMap from '../components/InteractiveLeonidaMap.astro';
+import AdSlot from '../components/AdSlot.astro';
+import db from '../data/gta6_db.json';
+import { resolvePath } from '../utils/paths';
+
+const pois = db.mapPois || [];
+const districtsCount = pois.filter(p => p.category === 'districts').length;
+const collectiblesCount = pois.filter(p => p.category === 'collectibles').length;
+const activitiesCount = pois.filter(p => p.category === 'activities').length;
+const servicesCount = pois.filter(p => p.category === 'services').length;
+const wildlifeCount = pois.filter(p => p.category === 'wildlife').length;
+---
+
+<BaseLayout
+  title="Mappa Interattiva GTA 6: Stato di Leonida, Vice City, Collezionabili & Rapine | Leonida Hub"
+  description="Mappa interattiva completa e ufficiale di Grand Theft Auto VI (GTA 6). Esplora 33 POI verificati nello Stato di Leonida: Vice City, The Keys, paludi Grassrivers, rapine di coppia, collezionabili e fauna leggendaria con tracciamento progressi."
+  canonicalPath="/mappa"
+  breadcrumbs={[{ name: 'Mappa Interattiva Leonida', url: '/mappa' }]}
+>
+  <!-- Hero Header della Mappa -->
+  <div class="max-w-5xl mx-auto text-center my-8">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1b1433] border border-vice-cyan/40 text-[11px] font-mono font-bold text-vice-cyan uppercase tracking-widest mb-3 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>DATABASE SATELLITARE ATTIVO // PATCH v1.02 LIVE</span>
+    </div>
+    
+    <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight uppercase mb-4 leading-none font-sans">
+      MAPPA REALE INTERATTIVA <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">STATO DI LEONIDA</span>
+    </h1>
+
+    <p class="text-xs sm:text-base text-gray-300 max-w-3xl mx-auto leading-relaxed font-normal">
+      Naviga liberamente attraverso l'intera penisola di Leonida: dai viali Art Déco di Vice City all'arcipelago delle Keys, passando per il dedalo acquatico delle Grassrivers e le vette di Monte Kalaga. Clicca sui marker per visualizzare foto in-engine, coordinate GPS satellitari, bottini segreti e segnare i luoghi già scoperti nel tuo salvataggio.
+    </p>
+
+    <!-- Stat Highlights Bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 max-w-4xl mx-auto text-left font-mono">
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-vice-cyan/30">
+        <span class="text-[10px] text-gray-400 uppercase tracking-widest block">LUOGHI</span>
+        <span class="text-xl font-bold text-vice-cyan">{districtsCount} Distretti</span>
+      </div>
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-[#fdb813]/30">
+        <span class="text-[10px] text-gray-400 uppercase tracking-widest block">COLLEZIONABILI</span>
+        <span class="text-xl font-bold text-[#fdb813]">{collectiblesCount} Segreti</span>
+      </div>
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-vice-pink/30">
+        <span class="text-[10px] text-gray-400 uppercase tracking-widest block">RAPINE</span>
+        <span class="text-xl font-bold text-vice-pink">{activitiesCount} Colpi</span>
+      </div>
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-emerald-400/30">
+        <span class="text-[10px] text-gray-400 uppercase tracking-widest block">SERVIZI</span>
+        <span class="text-xl font-bold text-emerald-400">{servicesCount} Hub</span>
+      </div>
+      <div class="p-3 rounded-2xl bg-white/[0.03] border border-purple-400/30 col-span-2 sm:col-span-1">
+        <span class="text-[10px] text-gray-400 uppercase tracking-widest block">FAUNA</span>
+        <span class="text-xl font-bold text-purple-400">{wildlifeCount} Leggendari</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Componente Mappa Interattiva Completa -->
+  <section class="my-8 max-w-7xl mx-auto" aria-label="Mappa Interattiva dello Stato di Leonida">
+    <InteractiveLeonidaMap />
+  </section>
+
+  <!-- Editorial Sponsor / Hardware Guide Banner -->
+  <AdSlot id="map-middle-banner" format="leaderboard" />
+
+  <!-- Guida all'Esplorazione e Criteri di Scoperta -->
+  <section class="my-16 max-w-7xl mx-auto">
+    <div class="taste-card p-8 sm:p-12 bg-gradient-to-b from-[#140f26] via-[#0d091a] to-[#07050d] border border-white/10 relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-96 h-96 bg-vice-cyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div class="max-w-3xl mb-10 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-vice-cyan/40 text-[10px] font-mono font-bold text-vice-cyan uppercase tracking-widest mb-3">
+          <span>MANUALE CARTOGRAFICO // GUIDA STRATEGICA</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+          COME UTILIZZARE AL MEGLIO LA MAPPA DI LEONIDA
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-300 mt-2 font-normal leading-relaxed">
+          I dati cartografici di Leonida Hub integrano le scoperte del lancio mondiale del 19 Novembre 2026 e i dati della patch v1.02. Ecco i tre pilastri per massimizzare la tua avventura open world:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 text-xs sm:text-sm text-gray-300">
+        
+        <!-- Box 1 -->
+        <div class="p-6 rounded-2xl bg-black/60 border border-white/10 hover:border-vice-cyan/50 transition-colors">
+          <div class="flex items-center justify-between mb-3 text-xs font-mono font-bold text-vice-cyan uppercase">
+            <span>SISTEMA GPS PRECISO</span>
+            <span>01</span>
+          </div>
+          <h3 class="font-bold text-white text-base mb-2">Coordinate Satellitari Sat-Nav</h3>
+          <p class="text-xs text-gray-400 leading-relaxed font-normal">
+            Ogni punto d'interesse possiede coordinate georeferenziate conformi al sistema in-game di Rockstar Games. Utilizza il pulsante "Copia Coordinate" nel drawer informativo per confrontarle con il menu di pausa del gioco.
+          </p>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="p-6 rounded-2xl bg-black/60 border border-white/10 hover:border-[#fdb813]/50 transition-colors">
+          <div class="flex items-center justify-between mb-3 text-xs font-mono font-bold text-[#fdb813] uppercase">
+            <span>SALVATAGGIO LOCALE</span>
+            <span>02</span>
+          </div>
+          <h3 class="font-bold text-white text-base mb-2">Tracciamento Progresso 100%</h3>
+          <p class="text-xs text-gray-400 leading-relaxed font-normal">
+            Cliccando su "Segna come scoperto", il punto d'interesse viene memorizzato nel tuo browser via <code class="text-amber-400 font-mono">localStorage</code>. Il contatore in alto e la barra di avanzamento si aggiornano in tempo reale senza bisogno di registrazione.
+          </p>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="p-6 rounded-2xl bg-black/60 border border-white/10 hover:border-vice-pink/50 transition-colors">
+          <div class="flex items-center justify-between mb-3 text-xs font-mono font-bold text-vice-pink uppercase">
+            <span>SINERGIA DI COPPIA</span>
+            <span>03</span>
+          </div>
+          <h3 class="font-bold text-white text-base mb-2">Rapine &amp; Bottini di Jason &amp; Lucia</h3>
+          <p class="text-xs text-gray-400 leading-relaxed font-normal">
+            Le attività contrassegnate come "Rapina" indicano i colpi a mano armata e le casseforti remunerative. Consulta le nostre guide strategiche per imparare le tempistiche di risposta della polizia e le vie di fuga più rapide.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Quick Link to 100% Guides -->
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 relative z-10 font-mono text-xs">
+        <span class="text-gray-400">Hai bisogno di strategie dettagliate per ogni colpo o veicolo raro?</span>
+        <a
+          href={resolvePath('/#guide-post-lancio')}
+          class="taste-btn px-6 py-2.5 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black uppercase tracking-wider transition-colors"
+        >
+          CONSULTA LE GUIDE 100% ➔
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

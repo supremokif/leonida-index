@@ -1,0 +1,114 @@
+---
+import db from '../data/gta6_db.json';
+import { resolvePath } from '../utils/paths';
+
+const guides = db.postLaunchGuides || [];
+---
+
+<section id="guide-post-lancio" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Guide e Strategie Post-Lancio GTA VI">
+  <!-- Section Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/10">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1b1433] border border-amber-400/40 text-[11px] font-mono font-bold text-amber-400 uppercase tracking-widest mb-3 shadow-[0_0_15px_rgba(253,184,19,0.2)]">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>HUB STRATEGICO POST-LANCIO // AGGIORNATO AL 24 NOVEMBRE 2026</span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase font-sans">
+        GUIDE UFFICIALI &amp; <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">STRATEGIE 100%</span>
+      </h2>
+      <p class="text-sm sm:text-base text-gray-300 mt-2 max-w-2xl font-normal leading-relaxed">
+        I manuali operativi redatti dai nostri specialisti dopo il debutto mondiale di Grand Theft Auto VI: dalla conquista del Platino alla sinergia di rapina di Lucia e Jason, fino ai settaggi ottimali per i 60 FPS su PS5 Pro e la mappa delle supercar nascoste.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={resolvePath('/mappa')}
+        class="taste-btn px-6 py-3 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs font-mono uppercase tracking-widest shadow-xl flex items-center gap-2 transition-all duration-200"
+      >
+        <span>APRI MAPPA INTERATTIVA</span>
+        <span class="text-base font-bold">➔</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 4 Strategic Guides Grid (2x2) -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    {guides.map((guide, idx) => (
+      <article
+        class="taste-card group flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#140e26] via-[#0d091a] to-[#07050d] border border-white/15 hover:border-vice-cyan/50 transition-all duration-300 shadow-xl"
+        id={`guide-${guide.id}`}
+      >
+        <div>
+          <!-- Guide Thumbnail & Badge Header -->
+          <div class="taste-frame relative w-full aspect-[16/9] bg-black overflow-hidden rounded-t-3xl">
+            <img
+              src={guide.image}
+              alt={guide.title}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d091a] via-transparent to-transparent pointer-events-none"></div>
+            
+            <!-- Top Tags -->
+            <div class="absolute top-4 left-4 flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-amber-400/50 text-[10px] font-mono font-bold text-amber-400 uppercase tracking-wider">
+                {guide.badge}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono font-semibold text-gray-300 uppercase">
+                {guide.readTime}
+              </span>
+            </div>
+
+            <div class="absolute bottom-3 left-4 text-[10px] font-mono font-bold text-vice-cyan uppercase tracking-widest">
+              GUIDA #{idx + 1} • {guide.category}
+            </div>
+          </div>
+
+          <!-- Content Body -->
+          <div class="p-6 sm:p-8">
+            <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-amber-400 transition-colors uppercase mb-3 leading-snug">
+              {guide.title}
+            </h3>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal mb-6">
+              {guide.summary}
+            </p>
+
+            <!-- Key Steps Checklist Callout -->
+            <div class="p-4 rounded-2xl bg-black/50 border border-white/10 mb-6">
+              <div class="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest mb-2.5 flex items-center justify-between">
+                <span>PUNTI CHIAVE DELLA STRATEGIA:</span>
+                <span class="text-emerald-400">VERIFICATO v1.02</span>
+              </div>
+              <ul class="space-y-2 text-xs font-mono text-gray-300">
+                {guide.keySteps.map((step) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold shrink-0">✓</span>
+                    <span class="leading-relaxed">{step}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
+          <div class="flex flex-col">
+            <span class="text-gray-400 font-medium">{guide.author}</span>
+            <span class="text-[10px] text-gray-500">{guide.lastUpdated}</span>
+          </div>
+
+          <a
+            href={guide.id === 'guida-completamento-100' ? resolvePath('/tracker') : resolvePath('/mappa')}
+            class="taste-btn px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white hover:text-amber-400 border border-white/15 hover:border-amber-400/50 text-xs font-bold uppercase tracking-wider transition-all"
+          >
+            APRI STRATEGIA ➔
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -16,13 +16,16 @@ export const GET: APIRoute = async ({ site }) => {
 - **Title:** ${releaseInfo.gameTitle}
 - **Developer:** ${releaseInfo.developer}
 - **Publisher:** ${releaseInfo.publisher}
-- **Release Date:** ${releaseInfo.releaseDateHuman} (${releaseInfo.releaseDate}) - Midnight local rolling launch
-- **Pre-load Activation Date:** ${releaseInfo.preloadDateHuman} (${releaseInfo.preloadDate})
+- **Status:** ${releaseInfo.statusLabel} (Launched on ${releaseInfo.releaseDateHuman})
+- **Current Live Patch:** ${releaseInfo.currentPatch}
+- **Critical Reception:** Metacritic: ${releaseInfo.metacriticScore} | IGN: ${releaseInfo.ignScore}
 - **Launch Platforms:** ${releaseInfo.platforms.join(', ')} (PC version planned for 2027)
 - **Install File Sizes:** PS5: ${releaseInfo.downloadSizePS5} | Xbox Series X: ${releaseInfo.downloadSizeXbox}
 - **Game Engine:** ${releaseInfo.engine}
 - **Primary Setting:** ${releaseInfo.setting}
 - **Playable Protagonists:** ${protagonists.map(p => `${p.name} (${p.alias})`).join(', ')}
+- **Interactive Map:** Available at ${siteOrigin}/mappa with 33 verified POIs and local progress tracking.
+- **Post-Launch Strategy Guides:** Available at ${siteOrigin}/#guide-post-lancio covering 100% completion, co-op heists, PS5 Pro 60FPS settings, and rare supercars.
 
 ## 2. Official Video & Trailer Archive (Up to November 2026)
 ${trailers.map(t => `- **${t.title}** (#${t.number})

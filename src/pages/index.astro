@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LaunchStatusHero from '../components/LaunchStatusHero.astro';
 import PreorderAlertBox from '../components/PreorderAlertBox.astro';
+import PostLaunchGuidesHub from '../components/PostLaunchGuidesHub.astro';
 import RockstarVideoSelector from '../components/RockstarVideoSelector.astro';
 import LatestNewsAndTrivia from '../components/LatestNewsAndTrivia.astro';
 import InteractiveToolsShowcase from '../components/InteractiveToolsShowcase.astro';
@@ -41,16 +42,19 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
 ---
 
 <BaseLayout
-  title="GTA 6 - Grand Theft Auto VI: Data di Uscita, Trailer, Screenshot 4K & Novità | Leonida Hub"
-  description="Il portale definitivo su Grand Theft Auto VI (GTA 6): conto alla rovescia al 19 Novembre 2026, trailer ufficiali, screenshot 4K, mappa di Leonida, protagonisti Lucia & Jason, notizie verificate ed edizioni pre-order."
+  title="GTA 6 - Grand Theft Auto VI: Disponibile Ora, Mappa Interattiva, Guide 100% & Novità | Leonida Hub"
+  description="Il portale definitivo su Grand Theft Auto VI (GTA 6): disponibile dal 19 Novembre 2026. Mappa interattiva con 33 POI, guide 100%, strategie di rapina per Lucia & Jason, screenshot 4K e analisi tecnica PS5 Pro."
   canonicalPath="/"
 >
   <div id="overview"></div>
 
-  <!-- 1. Rockstar Official Hero with Fullscreen Key Art, Official VI Logo & Live Countdown -->
+  <!-- 1. Rockstar Official Hero with Fullscreen Key Art, Official VI Logo & Post-Launch Celebration -->
   <LaunchStatusHero />
 
-  <!-- Pre-Order & Trailer 2 Launch Notification Center -->
+  <!-- Post-Launch Guides & Strategic 100% Manuals -->
+  <PostLaunchGuidesHub />
+
+  <!-- Live Radar & Map Secrets Center -->
   <PreorderAlertBox />
 
   <!-- 2. Official Rockstar Video Archive & Trailers -->
@@ -87,13 +91,22 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
         </p>
       </div>
 
-      <a
-        href={resolvePath('/leonida/vice-city')}
-        class="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 hover:text-white transition-colors"
-      >
-        <span data-i18n="regions.details_btn">DETTAGLI REGIONI E FOTOGRAFIA</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={resolvePath('/mappa')}
+          class="taste-btn px-5 py-2.5 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-lg"
+        >
+          <span>MAPPA INTERATTIVA (33 POI)</span>
+          <span class="text-sm font-bold">➔</span>
+        </a>
+        <a
+          href={resolvePath('/leonida/vice-city')}
+          class="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 hover:text-white transition-colors"
+        >
+          <span data-i18n="regions.details_btn">DETTAGLI FOTOGRAFICI</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
     </div>
 
     <!-- 6 Photographic Region Cards -->
@@ -295,7 +308,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
                 Data di Uscita Globale
               </td>
               <td class="py-4 px-5 text-amber-400 font-mono font-bold text-sm">{db.releaseInfo.releaseDateHuman}</td>
-              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Lancio globale su console</td>
+              <td class="py-4 px-5 text-xs text-emerald-400 font-mono font-bold">DISPONIBILE ORA NEL MONDO</td>
             </tr>
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
@@ -303,7 +316,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
                 Piattaforme di Lancio
               </td>
               <td class="py-4 px-5 text-white font-mono">{db.releaseInfo.platforms.join(', ')}</td>
-              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Esclusiva console PlayStation 5 e Xbox Series X|S</td>
+              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Esclusiva console PlayStation 5, PS5 Pro e Xbox Series X|S</td>
             </tr>
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
@@ -332,10 +345,10 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Dimensione Download &amp; Pre-Load
+                Dimensione Installazione &amp; Patch
               </td>
-              <td class="py-4 px-5 text-emerald-400 font-mono font-bold">~150 GB</td>
-              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Pre-load attivo da martedì 17 Novembre 2026 (48h prima dello sblocco)</td>
+              <td class="py-4 px-5 text-emerald-400 font-mono font-bold">~152 GB (Patch v1.02)</td>
+              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Installazione completa verificata con supporto PSSR a 60 FPS</td>
             </tr>
           </tbody>
         </table>

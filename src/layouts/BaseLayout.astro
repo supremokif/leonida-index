@@ -65,7 +65,7 @@ const schemaGraph = {
       '@id': `${siteUrl}/#game`,
       name: db.releaseInfo.gameTitle,
       alternateName: ['GTA 6', 'GTA VI', 'Grand Theft Auto 6'],
-      description: 'Grand Theft Auto VI è il nuovo videogioco open world di Rockstar Games ambientato nello Stato di Leonida, in uscita il 19 Novembre 2026.',
+      description: 'Grand Theft Auto VI è il nuovo videogioco open world di Rockstar Games ambientato nello Stato di Leonida, disponibile dal 19 Novembre 2026.',
       datePublished: db.releaseInfo.releaseDate,
       gamePlatform: db.releaseInfo.platforms,
       publisher: {
@@ -140,13 +140,14 @@ const schemaGraph = {
 
 const currentPath = Astro.url.pathname;
 const navItems = [
+  { href: resolvePath('/mappa'), label: 'MAPPA INTERATTIVA', i18nKey: 'nav.map', badge: 'LIVE' },
+  { href: resolvePath('/#guide-post-lancio'), label: 'GUIDE 100%', i18nKey: 'nav.guides' },
   { href: resolvePath('/#overview'), label: 'PANORAMICA', i18nKey: 'nav.overview' },
   { href: resolvePath('/#trailer'), label: 'TRAILER', i18nKey: 'nav.trailers' },
   { href: resolvePath('/#news-trivia'), label: 'NOTIZIE', i18nKey: 'nav.news' },
   { href: resolvePath('/#pre-order'), label: 'EDIZIONI', i18nKey: 'nav.editions' },
   { href: resolvePath('/#gallery'), label: 'SCREENSHOT 4K', i18nKey: 'nav.screenshots' },
-  { href: resolvePath('/#leonida'), label: 'MAPPA LEONIDA', i18nKey: 'nav.leonida' },
-  { href: resolvePath('/tracker'), label: 'TRACKER ESPLORATIVO', i18nKey: 'nav.tracker' },
+  { href: resolvePath('/tracker'), label: 'TRACKER 100%', i18nKey: 'nav.tracker' },
   { href: resolvePath('/storage-calculator'), label: 'CALCOLATORE SSD', i18nKey: 'nav.storage' },
 ];
 ---
@@ -263,17 +264,22 @@ const navItems = [
         <!-- Desktop Navigation Items -->
         <nav class="hidden lg:flex items-center gap-1 bg-[#121212]/80 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md" aria-label="Navigazione principale">
           {navItems.map((item) => {
-            const isActive = currentPath === item.href;
+            const isActive = currentPath === item.href || (item.href === resolvePath('/mappa') && (currentPath === '/mappa' || currentPath === '/mappa/'));
             return (
               <a
                 href={item.href}
-                class={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 ${
+                class={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
                   isActive
                     ? 'bg-white text-black shadow-lg'
                     : 'text-gray-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 <span data-i18n={item.i18nKey}>{item.label}</span>
+                {item.badge && (
+                  <span class="px-1.5 py-0.2 rounded-md bg-emerald-500 text-black text-[9px] font-black uppercase tracking-wider animate-pulse">
+                    {item.badge}
+                  </span>
+                )}
               </a>
             );
           })}
@@ -284,12 +290,12 @@ const navItems = [
           <LanguageSwitcher />
 
           <a
-            href={resolvePath('/#launch-countdown')}
-            class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 hover:border-[#fdb813]/40 text-xs font-mono transition-colors"
-            title="Visualizza il conto alla rovescia in tempo reale"
+            href={resolvePath('/mappa')}
+            class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 hover:border-emerald-400/40 text-xs font-mono transition-colors"
+            title="Mappa dello Stato di Leonida Live"
           >
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-gray-300 hover:text-white font-bold">19 NOV 2026</span>
+            <span class="text-gray-300 hover:text-white font-bold">MAPPA LIVE</span>
           </a>
 
           <a
@@ -297,7 +303,7 @@ const navItems = [
             data-i18n="nav.preorder_btn"
             class="px-5 py-2.5 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs font-mono tracking-widest uppercase transition-all duration-300 shadow-xl hover:scale-105"
           >
-            PRE-ORDINA ORA
+            ACQUISTA ORA
           </a>
         </div>
 
@@ -321,9 +327,14 @@ const navItems = [
           {navItems.map((item) => (
             <a
               href={item.href}
-              class="px-4 py-3 rounded-xl text-xs font-mono font-bold tracking-wider text-gray-300 hover:text-white hover:bg-zinc-900 transition-colors"
+              class="px-4 py-3 rounded-xl text-xs font-mono font-bold tracking-wider text-gray-300 hover:text-white hover:bg-zinc-900 transition-colors flex items-center justify-between"
             >
               <span data-i18n={item.i18nKey}>{item.label}</span>
+              {item.badge && (
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-black text-[9px] font-black uppercase">
+                  {item.badge}
+                </span>
+              )}
             </a>
           ))}
           <div class="pt-3 border-t border-white/10 flex flex-col gap-3">
@@ -336,7 +347,7 @@ const navItems = [
               data-i18n="nav.preorder_btn"
               class="w-full text-center px-4 py-3 rounded-xl bg-white text-black text-xs font-bold font-mono tracking-wider shadow-lg"
             >
-              PRE-ORDINA ORA
+              ACQUISTA ORA
             </a>
           </div>
         </div>
@@ -370,7 +381,7 @@ const navItems = [
             </div>
 
             <p class="text-xs sm:text-sm text-gray-400 max-w-md leading-relaxed mb-6 font-normal">
-              Archivio indipendente e hub di lancio dedicato a <strong>Grand Theft Auto VI</strong> nello Stato di Leonida. Cronologia trailer ufficiali, checklist 100%, telemetria hardware e orari di sblocco mondiali per il <strong>19 Novembre 2026</strong>.
+              Archivio indipendente e hub post-lancio dedicato a <strong>Grand Theft Auto VI</strong> nello Stato di Leonida. Mappa reale interattiva, checklist 100%, telemetria hardware e guide strategiche per il gioco dell'anno 2026.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-gray-400">
@@ -394,7 +405,9 @@ const navItems = [
               SEZIONI PORTALE
             </h4>
             <ul class="space-y-2.5 text-xs sm:text-sm">
-              <li><a href={resolvePath('/')} class="hover:text-vice-pink transition-colors">Home &amp; Countdown Ufficiale</a></li>
+              <li><a href={resolvePath('/mappa')} class="text-[#00f0ff] font-bold hover:text-white transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Mappa Interattiva (33 POI)</a></li>
+              <li><a href={resolvePath('/#guide-post-lancio')} class="hover:text-vice-pink transition-colors">Guide Post-Lancio &amp; Heist 100%</a></li>
+              <li><a href={resolvePath('/')} class="hover:text-vice-pink transition-colors">Home &amp; Telemetria Server</a></li>
               <li><a href={resolvePath('/tracker')} class="hover:text-vice-pink transition-colors">Leonida 100% Completion Tracker</a></li>
               <li><a href={resolvePath('/storage-calculator')} class="hover:text-vice-pink transition-colors">Calcolatore Spazio SSD Console</a></li>
               <li><a href={resolvePath('/trailers/trailer-1')} class="hover:text-vice-pink transition-colors">Archivio 7 Trailer e Showcase</a></li>

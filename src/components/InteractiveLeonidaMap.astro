@@ -1,0 +1,1069 @@
+---
+import db from '../data/gta6_db.json';
+
+const pois = db.mapPois || [];
+const categories = [
+  { id: 'all', label: 'TUTTI I POI', count: pois.length, color: 'text-white border-white/20' },
+  { id: 'districts', label: 'LUOGHI & DISTRETTI', count: pois.filter(p => p.category === 'districts').length, color: 'text-vice-cyan border-vice-cyan/30' },
+  { id: 'collectibles', label: 'COLLEZIONABILI', count: pois.filter(p => p.category === 'collectibles').length, color: 'text-[#fdb813] border-[#fdb813]/30' },
+  { id: 'activities', label: 'RAPINE & ATTIVITÀ', count: pois.filter(p => p.category === 'activities').length, color: 'text-vice-pink border-vice-pink/30' },
+  { id: 'services', label: 'SERVIZI', count: pois.filter(p => p.category === 'services').length, color: 'text-emerald-400 border-emerald-400/30' },
+  { id: 'wildlife', label: 'FAUNA SELVATICA', count: pois.filter(p => p.category === 'wildlife').length, color: 'text-purple-400 border-purple-400/30' },
+];
+---
+
+<div class="relative w-full rounded-3xl bg-[#090712] border border-white/15 overflow-hidden shadow-2xl flex flex-col" id="leonida-map-container">
+  
+  <!-- Map Top Bar: Controls, Category Filters, Search & Progress -->
+  <div class="w-full bg-[#0d0a1a]/95 border-b border-white/10 p-4 sm:p-5 backdrop-blur-xl z-20 flex flex-col gap-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Live Patch Telemetry -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00f0ff] to-[#ff007a] p-[1px] shadow-[0_0_15px_rgba(0,240,255,0.3)] shrink-0">
+          <div class="w-full h-full bg-[#090712] rounded-[11px] flex items-center justify-center font-mono font-black text-xs text-white">
+            GPS
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg sm:text-xl font-black text-white uppercase tracking-tight font-sans">
+              CARTOGRAFIA INTERATTIVA STATO DI LEONIDA
+            </h2>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-[9px] font-mono font-bold text-emerald-400 uppercase tracking-widest animate-pulse">
+              LIVE v1.02
+            </span>
+          </div>
+          <p class="text-xs text-gray-400 font-mono">
+            33 POI Ufficiali • Coordinate Satellitari • Salvataggio Progresso Locale
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Search & Progress Tracker Header -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Discovered Progress Pill -->
+        <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono">
+          <span class="text-gray-400">SCOPERTI:</span>
+          <span id="map-progress-count" class="font-bold text-emerald-400">0 / 33</span>
+          <div class="w-16 h-1.5 bg-zinc-800 rounded-full overflow-hidden hidden sm:block">
+            <div id="map-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Live Instant Search Input -->
+        <div class="relative w-full sm:w-64">
+          <input
+            type="text"
+            id="map-search-input"
+            placeholder="Cerca POI, distretto, ricompensa..."
+            class="w-full px-3.5 py-2 pl-9 rounded-xl bg-black/80 border border-white/20 text-xs text-white placeholder-gray-500 font-mono focus:outline-none focus:border-vice-cyan transition-colors"
+          />
+          <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <button
+            type="button"
+            id="map-search-clear"
+            class="hidden absolute right-2.5 top-2 text-gray-400 hover:text-white text-xs font-mono cursor-pointer"
+            aria-label="Cancella ricerca"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filter Chips -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-white/10 text-xs font-mono">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-category={cat.id}
+          class={`map-category-btn px-3 py-1.5 rounded-xl border font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 flex items-center gap-1.5 ${
+            idx === 0 
+              ? 'bg-white text-black border-white shadow-md active-category' 
+              : 'bg-black/60 text-gray-300 hover:text-white border-white/10 hover:border-white/30'
+          }`}
+        >
+          <span>{cat.label}</span>
+          <span class="px-1.5 py-0.2 rounded-md bg-white/10 text-[10px] opacity-80">{cat.count}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Map Main Interactive Viewport -->
+  <div class="relative w-full h-[620px] sm:h-[720px] lg:h-[780px] bg-[#05040a] overflow-hidden select-none cursor-grab active:cursor-grabbing" id="map-viewport">
+    
+    <!-- Floating HUD Telemetry (Real-Time GPS Coordinates & Zoom Level) -->
+    <div class="absolute top-4 left-4 z-30 pointer-events-none flex flex-col gap-2">
+      <div class="px-3.5 py-2 rounded-xl bg-black/85 border border-white/15 backdrop-blur-md text-[11px] font-mono text-gray-300 shadow-xl flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="hud-gps-coords" class="text-white font-bold tracking-wider">GPS: 25.7781° N, 80.1313° W</span>
+        <span class="text-gray-600">|</span>
+        <span id="hud-zoom-level" class="text-vice-cyan font-bold">1.0x</span>
+      </div>
+
+      <div class="px-3 py-1.5 rounded-xl bg-black/75 border border-white/10 backdrop-blur-md text-[10px] font-mono text-gray-400 shadow-lg hidden sm:flex items-center gap-2">
+        <span class="text-amber-400 font-bold">SAT-NAV:</span>
+        <span id="hud-active-region">STATO DI LEONIDA • CANON VERIFICATO</span>
+      </div>
+    </div>
+
+    <!-- Map Compass Rose / North Indicator -->
+    <div class="absolute top-4 right-4 z-30 pointer-events-none flex flex-col items-center">
+      <div class="w-12 h-12 rounded-full bg-black/80 border border-white/15 backdrop-blur-md flex items-center justify-center shadow-xl relative">
+        <!-- North Pointer -->
+        <div class="w-0.5 h-6 bg-gradient-to-t from-transparent to-vice-pink absolute top-1 rounded-full"></div>
+        <span class="text-[9px] font-mono font-black text-vice-pink absolute top-1.5">N</span>
+        <span class="text-[8px] font-mono font-bold text-gray-500 absolute bottom-1.5">S</span>
+        <span class="text-[8px] font-mono font-bold text-gray-500 absolute right-1.5">E</span>
+        <span class="text-[8px] font-mono font-bold text-gray-500 absolute left-1.5">W</span>
+        <div class="w-1.5 h-1.5 rounded-full bg-[#fdb813]"></div>
+      </div>
+    </div>
+
+    <!-- Map Zoom & Control Buttons (Floating Bottom Right) -->
+    <div class="absolute bottom-6 right-6 z-30 flex flex-col gap-2 shadow-2xl">
+      <button
+        type="button"
+        id="btn-zoom-in"
+        class="w-11 h-11 rounded-xl bg-[#140e26]/90 hover:bg-[#1f173d] text-white border border-white/20 hover:border-vice-cyan flex items-center justify-center font-mono font-bold text-lg transition-all duration-200 cursor-pointer shadow-lg active:scale-95"
+        title="Zoom In (+)"
+        aria-label="Zoom In"
+      >
+        +
+      </button>
+      <button
+        type="button"
+        id="btn-zoom-out"
+        class="w-11 h-11 rounded-xl bg-[#140e26]/90 hover:bg-[#1f173d] text-white border border-white/20 hover:border-vice-cyan flex items-center justify-center font-mono font-bold text-lg transition-all duration-200 cursor-pointer shadow-lg active:scale-95"
+        title="Zoom Out (-)"
+        aria-label="Zoom Out"
+      >
+        −
+      </button>
+      <button
+        type="button"
+        id="btn-zoom-reset"
+        class="w-11 h-11 rounded-xl bg-[#140e26]/90 hover:bg-[#1f173d] text-gray-300 hover:text-white border border-white/20 hover:border-[#fdb813] flex items-center justify-center font-mono font-bold text-xs transition-all duration-200 cursor-pointer shadow-lg active:scale-95"
+        title="Ripristina Vista Mappa (100%)"
+        aria-label="Ripristina visuale"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Map Scale Indicator (Bottom Left) -->
+    <div class="absolute bottom-6 left-6 z-30 pointer-events-none hidden sm:flex flex-col gap-1 text-[10px] font-mono text-gray-400">
+      <div class="flex items-center gap-2">
+        <div class="w-24 h-1 bg-white/20 rounded-full relative">
+          <div class="w-1/2 h-full bg-[#00f0ff] rounded-l-full"></div>
+        </div>
+        <span>0 — 15 KM</span>
+      </div>
+      <span>PROIEZIONE GEODESICA LEONIDA DATUM 2026</span>
+    </div>
+
+    <!-- Transformable Canvas Layer (Pan & Zoom Container) -->
+    <div
+      id="map-canvas"
+      class="w-full h-full origin-top-left transition-transform duration-75 ease-out relative will-change-transform"
+      style="transform: matrix(1, 0, 0, 1, 0, 0);"
+    >
+      <!-- Base High-Resolution Cartographic Dark Vector SVG (1200 x 900) -->
+      <svg
+        id="leonida-svg-map"
+        viewBox="0 0 1200 900"
+        class="w-full h-full pointer-events-none select-none block"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <!-- Deep Ocean Gradient -->
+          <radialGradient id="ocean-gradient" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#070914" />
+            <stop offset="60%" stop-color="#04060d" />
+            <stop offset="100%" stop-color="#020306" />
+          </radialGradient>
+
+          <!-- Landmass Shading & Terrain -->
+          <linearGradient id="land-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#141126" />
+            <stop offset="40%" stop-color="#191333" />
+            <stop offset="80%" stop-color="#120e24" />
+            <stop offset="100%" stop-color="#0c0919" />
+          </linearGradient>
+
+          <!-- Mountainous Shading for Mount Kalaga -->
+          <radialGradient id="kalaga-peak-gradient" cx="28%" cy="18%" r="25%">
+            <stop offset="0%" stop-color="#2d224d" />
+            <stop offset="40%" stop-color="#22183b" />
+            <stop offset="100%" stop-color="#141126" />
+          </radialGradient>
+
+          <!-- Grassrivers Swamp Gradient -->
+          <radialGradient id="swamp-gradient" cx="42%" cy="65%" r="22%">
+            <stop offset="0%" stop-color="#0d2621" />
+            <stop offset="50%" stop-color="#0f2b23" />
+            <stop offset="100%" stop-color="#120e24" />
+          </radialGradient>
+
+          <!-- Coral Reef Turquoise Shallows -->
+          <linearGradient id="coral-shallows" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#065f46" stop-opacity="0.1" />
+          </linearGradient>
+
+          <!-- Vice City Metropolis Glow -->
+          <radialGradient id="vice-city-glow" cx="77%" cy="50%" r="25%">
+            <stop offset="0%" stop-color="#ff007a" stop-opacity="0.2" />
+            <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Overseas Highway Neon Glow Filter -->
+          <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- Marker Pulse Animation Keyframes defined in SVG -->
+          <style>
+            @keyframes pulse-ring {
+              0% { transform: scale(0.9); opacity: 0.9; }
+              70% { transform: scale(1.6); opacity: 0; }
+              100% { transform: scale(1.6); opacity: 0; }
+            }
+            .marker-pulse {
+              animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+              transform-origin: center;
+            }
+          </style>
+        </defs>
+
+        <!-- Deep Ocean Background -->
+        <rect width="1200" height="900" fill="url(#ocean-gradient)" />
+
+        <!-- Bathymetric Shallows & Reef Zones around Florida / Leonida coastline -->
+        <!-- Shallows around Vice City and Keys -->
+        <path
+          d="M 680,300 C 820,320 980,380 980,560 C 980,680 880,740 760,780 C 660,820 480,880 380,880 C 320,880 240,840 220,780 C 200,700 240,620 260,560 C 280,480 320,360 400,240 C 460,160 620,140 700,220 Z"
+          fill="url(#coral-shallows)"
+        />
+
+        <!-- Major Mainland Leonida Peninsula Silhouette -->
+        <path
+          d="
+            M 240,110 
+            Q 360,90 540,120 
+            Q 720,150 820,240 
+            Q 920,330 940,430 
+            Q 950,520 930,620 
+            Q 900,710 820,750 
+            Q 740,780 660,770 
+            Q 580,750 510,760 
+            Q 430,780 370,740 
+            Q 290,690 260,620 
+            Q 210,540 210,460 
+            Q 210,360 220,280 
+            Z
+          "
+          fill="url(#land-gradient)"
+          stroke="#382d61"
+          stroke-width="3"
+        />
+
+        <!-- Mount Kalaga Mountain Range Area (Top-Left Massif) -->
+        <path
+          d="
+            M 260,130 
+            Q 350,110 440,150 
+            Q 460,220 420,280 
+            Q 360,320 290,300 
+            Q 230,260 240,190 
+            Z
+          "
+          fill="url(#kalaga-peak-gradient)"
+        />
+        <!-- Mount Kalaga Topographic Contour Isohypses -->
+        <path d="M 280,160 Q 340,140 400,170 Q 420,220 380,260 Q 320,270 280,230 Z" fill="none" stroke="#5b4897" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6" />
+        <path d="M 300,180 Q 340,165 370,185 Q 380,215 350,235 Q 320,240 300,210 Z" fill="none" stroke="#7e66c7" stroke-width="1.5" opacity="0.7" />
+        <path d="M 320,195 Q 340,185 355,195 Q 360,210 345,220 Q 330,220 320,205 Z" fill="#433373" stroke="#a78bfa" stroke-width="1.5" />
+
+        <!-- Grassrivers Everglades Swamp Basin (Center-South) -->
+        <path
+          d="
+            M 360,540 
+            Q 460,520 560,550 
+            Q 620,600 600,680 
+            Q 540,730 450,730 
+            Q 370,710 340,640 
+            Q 330,590 360,540 
+            Z
+          "
+          fill="url(#swamp-gradient)"
+        />
+        <!-- Swamp Water Veins / Airboat Channels -->
+        <path d="M 370,560 Q 430,600 480,590 T 560,630 T 580,690" fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.4" />
+        <path d="M 400,620 Q 450,640 490,660 T 530,710" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.3" />
+        <path d="M 420,550 Q 440,580 430,650 T 470,720" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.3" />
+
+        <!-- Internal Major Waterways & Lakes (Lake Leonida / Lake Okeechobee counterpart) -->
+        <path
+          d="
+            M 480,280 
+            Q 560,260 610,310 
+            Q 620,380 570,420 
+            Q 500,430 460,370 
+            Q 450,310 480,280 
+            Z
+          "
+          fill="#060917"
+          stroke="#1e293b"
+          stroke-width="2"
+        />
+        <!-- Rivers connecting lake to coasts -->
+        <path d="M 570,410 Q 640,460 740,490 T 880,520" fill="none" stroke="#00f0ff" stroke-width="2.5" opacity="0.5" />
+        <path d="M 460,360 Q 380,410 320,440 T 220,510" fill="none" stroke="#00f0ff" stroke-width="2.5" opacity="0.5" />
+        <path d="M 520,430 Q 510,500 490,560" fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.4" />
+
+        <!-- Vice City Metropolis Glow (Neon Pink & Cyan Aura) -->
+        <circle cx="920" cy="460" r="160" fill="url(#vice-city-glow)" />
+
+        <!-- Coastal Barrier Islands & Bays (Ocean Beach & Starfish Island) -->
+        <!-- North Beach / Vice Beach Sandbar Island -->
+        <path
+          d="M 970,320 Q 1020,370 1010,480 Q 990,560 970,620 Q 950,570 960,470 Q 960,380 970,320 Z"
+          fill="#1c1638"
+          stroke="#ff007a"
+          stroke-width="1.5"
+          opacity="0.85"
+        />
+        <!-- Starfish Island / Mansions Island in Vice Bay -->
+        <ellipse cx="910" cy="480" rx="30" ry="20" fill="#201a40" stroke="#00f0ff" stroke-width="1.5" />
+        <!-- Port of Vice City Island Terminals -->
+        <rect x="880" y="580" width="70" height="40" rx="6" fill="#181330" stroke="#382d61" stroke-width="1.5" />
+
+        <!-- The Leonida Keys (Chain of Coral Islands curving South-West) -->
+        <path d="M 760,780 Q 720,810 660,820" fill="none" stroke="#ff007a" stroke-width="2" stroke-dasharray="3,3" opacity="0.7" />
+        <!-- Key 1: Upper Key -->
+        <ellipse cx="690" cy="800" rx="28" ry="12" transform="rotate(-15 690 800)" fill="#1c1638" stroke="#00f0ff" stroke-width="1.5" />
+        <!-- Key 2: Middle Key / Marathon -->
+        <ellipse cx="610" cy="835" rx="35" ry="14" transform="rotate(-12 610 835)" fill="#1c1638" stroke="#00f0ff" stroke-width="1.5" />
+        <!-- Key 3: Pine Key -->
+        <ellipse cx="520" cy="860" rx="30" ry="12" transform="rotate(-8 520 860)" fill="#1c1638" stroke="#00f0ff" stroke-width="1.5" />
+        <!-- Key 4: Key Chiles (Key West Southernmost Point) -->
+        <ellipse cx="440" cy="880" rx="32" ry="15" transform="rotate(-5 440 880)" fill="#241a45" stroke="#fdb813" stroke-width="2" />
+
+        <!-- Overseas Highway Bridges (Connecting the Keys) -->
+        <path
+          d="M 800,750 L 690,800 L 610,835 L 520,860 L 440,880"
+          fill="none"
+          stroke="#ff007a"
+          stroke-width="3"
+          stroke-linecap="round"
+          filter="url(#neon-glow)"
+          opacity="0.9"
+        />
+        <path
+          d="M 800,750 L 690,800 L 610,835 L 520,860 L 440,880"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1"
+          stroke-dasharray="4,4"
+        />
+
+        <!-- Major Highway Grid / Expressway Network across Leonida -->
+        <!-- I-97 East Coast Highway (Vice City to North) -->
+        <path d="M 940,650 L 920,480 L 890,320 L 810,180" fill="none" stroke="#334155" stroke-width="2" />
+        <!-- I-75 Gulf Coast Highway (Port Gellhorn to North) -->
+        <path d="M 230,550 L 260,420 L 310,260 L 330,120" fill="none" stroke="#334155" stroke-width="2" />
+        <!-- Alligator Alley Trans-Leonida Highway (Connecting East & West coasts through Grassrivers) -->
+        <path d="M 230,550 Q 540,510 910,510" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6,4" />
+        <!-- Central Agricultural Highway through Ambrosia -->
+        <path d="M 440,240 L 460,360 L 510,510 L 660,770" fill="none" stroke="#334155" stroke-width="1.5" />
+
+        <!-- High-Tech Coordinate Grid & Tick Marks (Subtle 10% opacity) -->
+        <g stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.07" stroke-dasharray="2,6">
+          <line x1="100" y1="0" x2="100" y2="900" />
+          <line x1="300" y1="0" x2="300" y2="900" />
+          <line x1="500" y1="0" x2="500" y2="900" />
+          <line x1="700" y1="0" x2="700" y2="900" />
+          <line x1="900" y1="0" x2="900" y2="900" />
+          <line x1="1100" y1="0" x2="1100" y2="900" />
+
+          <line x1="0" y1="150" x2="1200" y2="150" />
+          <line x1="0" y1="300" x2="1200" y2="300" />
+          <line x1="0" y1="450" x2="1200" y2="450" />
+          <line x1="0" y1="600" x2="1200" y2="600" />
+          <line x1="0" y1="750" x2="1200" y2="750" />
+        </g>
+
+        <!-- Regional Labels on Map (Stylized Cartography) -->
+        <text x="910" y="440" font-family="'Archivo', sans-serif" font-weight="900" font-size="28" fill="#ffffff" fill-opacity="0.75" letter-spacing="4">VICE CITY</text>
+        <text x="910" y="462" font-family="'Martian Mono', monospace" font-size="11" fill="#00f0ff" letter-spacing="3">METROPOLIS & OCEAN BEACH</text>
+
+        <text x="540" y="860" font-family="'Archivo', sans-serif" font-weight="900" font-size="20" fill="#ffffff" fill-opacity="0.65" letter-spacing="3">THE LEONIDA KEYS</text>
+        
+        <text x="420" y="640" font-family="'Archivo', sans-serif" font-weight="900" font-size="22" fill="#ffffff" fill-opacity="0.6" letter-spacing="4">THE GRASSRIVERS</text>
+        <text x="420" y="660" font-family="'Martian Mono', monospace" font-size="10" fill="#10b981" letter-spacing="2">EVERGLADES WETLANDS</text>
+
+        <text x="180" y="500" font-family="'Archivo', sans-serif" font-weight="900" font-size="20" fill="#ffffff" fill-opacity="0.6" letter-spacing="3">PORT GELLHORN</text>
+        <text x="180" y="518" font-family="'Martian Mono', monospace" font-size="10" fill="#94a3b8" letter-spacing="2">INDUSTRIAL SHIPYARDS</text>
+
+        <text x="400" y="320" font-family="'Archivo', sans-serif" font-weight="900" font-size="20" fill="#ffffff" fill-opacity="0.6" letter-spacing="3">AMBROSIA</text>
+        <text x="400" y="338" font-family="'Martian Mono', monospace" font-size="10" fill="#fdb813" letter-spacing="2">HEARTLAND & ORCHARDS</text>
+
+        <text x="260" y="160" font-family="'Archivo', sans-serif" font-weight="900" font-size="20" fill="#ffffff" fill-opacity="0.6" letter-spacing="3">MOUNT KALAGA</text>
+        <text x="260" y="178" font-family="'Martian Mono', monospace" font-size="10" fill="#a78bfa" letter-spacing="2">NATIONAL PARK RESERVE</text>
+      </svg>
+
+      <!-- 33 POI Interactive Marker Elements Layer -->
+      <div id="poi-markers-layer" class="absolute inset-0 pointer-events-auto">
+        {pois.map((poi) => {
+          // Color & Icon mapping per category
+          let markerColor = '#00f0ff';
+          let borderColor = 'border-vice-cyan';
+          let bgGlow = 'rgba(0, 240, 255, 0.4)';
+
+          if (poi.category === 'collectibles') {
+            markerColor = '#fdb813';
+            borderColor = 'border-[#fdb813]';
+            bgGlow = 'rgba(253, 184, 19, 0.4)';
+          } else if (poi.category === 'activities') {
+            markerColor = '#ff007a';
+            borderColor = 'border-vice-pink';
+            bgGlow = 'rgba(255, 0, 122, 0.4)';
+          } else if (poi.category === 'services') {
+            markerColor = '#10b981';
+            borderColor = 'border-emerald-400';
+            bgGlow = 'rgba(16, 185, 129, 0.4)';
+          } else if (poi.category === 'wildlife') {
+            markerColor = '#a855f7';
+            borderColor = 'border-purple-400';
+            bgGlow = 'rgba(168, 85, 247, 0.4)';
+          }
+
+          return (
+            <div
+              class="map-poi-marker absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus:outline-none"
+              style={`left: ${poi.x}%; top: ${poi.y}%;`}
+              data-id={poi.id}
+              data-name={poi.name}
+              data-category={poi.category}
+              data-region={poi.region}
+              data-x={poi.x}
+              data-y={poi.y}
+              data-coords={poi.coords}
+              tabindex="0"
+              role="button"
+              aria-label={`${poi.name} (${poi.categoryLabel})`}
+            >
+              <!-- Outer Glowing Pulse Halo -->
+              <span
+                class="marker-halo absolute inset-0 rounded-full scale-150 animate-ping opacity-60 pointer-events-none"
+                style={`background-color: ${bgGlow};`}
+              ></span>
+
+              <!-- Marker Core Pin -->
+              <div
+                class={`marker-core relative w-8 h-8 rounded-full bg-black/90 border-2 ${borderColor} flex items-center justify-center shadow-[0_0_15px_rgba(0,0,0,0.8)] transition-transform duration-200 group-hover:scale-125 group-focus:scale-125`}
+              >
+                <!-- SVG Icon Inside Marker based on Category -->
+                {poi.category === 'districts' && (
+                  <svg class="w-4 h-4 text-vice-cyan fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                )}
+                {poi.category === 'collectibles' && (
+                  <svg class="w-4 h-4 text-[#fdb813] fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                )}
+                {poi.category === 'activities' && (
+                  <svg class="w-4 h-4 text-vice-pink fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                )}
+                {poi.category === 'services' && (
+                  <svg class="w-4 h-4 text-emerald-400 fill-current" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                )}
+                {poi.category === 'wildlife' && (
+                  <svg class="w-4 h-4 text-purple-400 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                )}
+
+                <!-- Discovered Checkmark Overlay -->
+                <span class="poi-discovered-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-500 text-black flex items-center justify-center text-[10px] font-black shadow-md">
+                  ✓
+                </span>
+              </div>
+
+              <!-- Quick Hover Tooltip Label -->
+              <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex group-focus:flex flex-col items-center z-40 whitespace-nowrap">
+                <div class="px-2.5 py-1 rounded-lg bg-black/95 border border-white/20 text-white font-mono text-[11px] font-bold shadow-2xl flex items-center gap-1.5 backdrop-blur-md">
+                  <span class="w-1.5 h-1.5 rounded-full" style={`background-color: ${markerColor};`}></span>
+                  <span>{poi.name}</span>
+                </div>
+                <div class="w-2 h-2 bg-black border-r border-b border-white/20 transform rotate-45 -mt-1"></div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- POI Slide-Over Detail Drawer (Modal Island) -->
+    <div
+      id="poi-detail-drawer"
+      class="hidden absolute top-4 right-4 bottom-4 w-full max-w-md bg-[#0e0a1a]/95 border border-white/20 rounded-2xl p-6 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95)] z-40 flex flex-col justify-between overflow-y-auto transform transition-all duration-300"
+    >
+      <div>
+        <!-- Drawer Header with Category Badge & Close Button -->
+        <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span id="drawer-category-badge" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20">
+              CATEGORIA
+            </span>
+            <span id="drawer-region-badge" class="text-xs font-mono text-gray-400">
+              REGIONE
+            </span>
+          </div>
+
+          <button
+            type="button"
+            id="drawer-close-btn"
+            class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center font-mono font-bold text-sm transition-colors cursor-pointer"
+            aria-label="Chiudi scheda dettaglio"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- POI Image Frame -->
+        <div class="w-full aspect-video rounded-xl bg-black overflow-hidden mb-4 relative border border-white/10">
+          <img
+            id="drawer-poi-image"
+            src="/images/trailer-1.jpg"
+            alt="POI Capture"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-2.5 left-3 text-[11px] font-mono font-bold text-emerald-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="drawer-coords-text">25.7781° N, 80.1313° W</span>
+          </div>
+        </div>
+
+        <!-- POI Name -->
+        <h3 id="drawer-poi-title" class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight mb-2">
+          NOME DEL PUNTO D'INTERESSE
+        </h3>
+
+        <!-- Description -->
+        <p id="drawer-poi-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal mb-5">
+          Descrizione approfondita verificata con le fonti primarie Rockstar Games.
+        </p>
+
+        <!-- Reward / Loot Callout Box -->
+        <div class="p-4 rounded-xl bg-[#1b1433] border border-amber-400/30 mb-5">
+          <div class="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <span>BOTTINO / RICOMPENSA / SEGRETO</span>
+          </div>
+          <div id="drawer-poi-reward" class="text-xs font-mono font-bold text-white">
+            Accesso Safehouse Hotel Ocean View & Parcheggio Riservato
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Bottom Action Footer -->
+      <div class="pt-4 border-t border-white/10 flex flex-col gap-2.5">
+        <div class="flex items-center gap-2">
+          <!-- Copy GPS Button -->
+          <button
+            type="button"
+            id="drawer-copy-coords-btn"
+            class="flex-1 py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-vice-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span id="drawer-copy-btn-text">COPIA COORDINATE GPS</span>
+          </button>
+        </div>
+
+        <!-- Toggle Mark as Discovered -->
+        <button
+          type="button"
+          id="drawer-toggle-discovered-btn"
+          class="w-full py-3 px-4 rounded-xl bg-white hover:bg-emerald-400 text-black font-mono font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-xl flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span id="drawer-discovered-icon">○</span>
+          <span id="drawer-discovered-text">SEGNA COME SCOPERTO</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Map Legend Footer -->
+  <div class="w-full bg-[#0b0816] border-t border-white/10 p-3.5 sm:p-4 text-[11px] font-mono text-gray-400 flex flex-wrap items-center justify-between gap-4 z-20">
+    <div class="flex flex-wrap items-center gap-4">
+      <span class="text-gray-500 font-bold uppercase">LEGENDA CANONICA:</span>
+      <span class="flex items-center gap-1.5 text-vice-cyan"><span class="w-2.5 h-2.5 rounded-full bg-vice-cyan"></span> Luoghi & Distretti</span>
+      <span class="flex items-center gap-1.5 text-[#fdb813]"><span class="w-2.5 h-2.5 rounded-full bg-[#fdb813]"></span> Collezionabili Rari</span>
+      <span class="flex items-center gap-1.5 text-vice-pink"><span class="w-2.5 h-2.5 rounded-full bg-vice-pink"></span> Rapine & Attività</span>
+      <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Servizi & Garage</span>
+      <span class="flex items-center gap-1.5 text-purple-400"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Fauna Selvatica</span>
+    </div>
+
+    <div class="text-gray-500">
+      Usa Drag / Mouse Wheel / Tocco per esplorare • Salvataggio automatico
+    </div>
+  </div>
+  <!-- Raw POI Data Payload for Safe Client Engine -->
+  <script id="gta6-pois-data" type="application/json" set:html={JSON.stringify(pois)} />
+</div>
+
+<script>
+  interface PoiData {
+    id: string;
+    name: string;
+    category: string;
+    categoryLabel: string;
+    region: string;
+    regionName: string;
+    x: number;
+    y: number;
+    coords: string;
+    description: string;
+    reward: string;
+    image: string;
+  }
+
+  // Safe Client-Side Map Engine: Pan, Zoom, Filter, Search, Discovered Persistence
+  function initInteractiveMap() {
+    const container = document.getElementById('leonida-map-container');
+    const viewport = document.getElementById('map-viewport');
+    const canvas = document.getElementById('map-canvas');
+    const poisDataScript = document.getElementById('gta6-pois-data');
+    if (!container || !viewport || !canvas) return;
+
+    const currentViewport = viewport;
+    const currentCanvas = canvas;
+
+    let poisData: PoiData[] = [];
+    if (poisDataScript && poisDataScript.textContent) {
+      try {
+        poisData = JSON.parse(poisDataScript.textContent);
+      } catch {
+        poisData = [];
+      }
+    }
+
+    // State Variables
+    let zoom = 1.0;
+    const minZoom = 0.8;
+    const maxZoom = 4.0;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let activePoiId: string | null = null;
+    let activeCategory = 'all';
+
+    // UI elements
+    const zoomInBtn = document.getElementById('btn-zoom-in');
+    const zoomOutBtn = document.getElementById('btn-zoom-out');
+    const zoomResetBtn = document.getElementById('btn-zoom-reset');
+    const hudGps = document.getElementById('hud-gps-coords');
+    const hudZoom = document.getElementById('hud-zoom-level');
+    const searchInput = document.getElementById('map-search-input') as HTMLInputElement | null;
+    const searchClear = document.getElementById('map-search-clear');
+    const categoryBtns = document.querySelectorAll('.map-category-btn');
+    const markers = document.querySelectorAll('.map-poi-marker') as NodeListOf<HTMLElement>;
+
+    // Drawer elements
+    const drawer = document.getElementById('poi-detail-drawer');
+    const drawerClose = document.getElementById('drawer-close-btn');
+    const drawerCategoryBadge = document.getElementById('drawer-category-badge');
+    const drawerRegionBadge = document.getElementById('drawer-region-badge');
+    const drawerImage = document.getElementById('drawer-poi-image') as HTMLImageElement | null;
+    const drawerCoords = document.getElementById('drawer-coords-text');
+    const drawerTitle = document.getElementById('drawer-poi-title');
+    const drawerDesc = document.getElementById('drawer-poi-desc');
+    const drawerReward = document.getElementById('drawer-poi-reward');
+    const drawerCopyBtn = document.getElementById('drawer-copy-coords-btn');
+    const drawerCopyBtnText = document.getElementById('drawer-copy-btn-text');
+    const drawerToggleDiscovered = document.getElementById('drawer-toggle-discovered-btn');
+    const drawerDiscoveredIcon = document.getElementById('drawer-discovered-icon');
+    const drawerDiscoveredText = document.getElementById('drawer-discovered-text');
+    const progressCount = document.getElementById('map-progress-count');
+    const progressBar = document.getElementById('map-progress-bar');
+
+    // Storage key for discovered POIs
+    const STORAGE_KEY = 'leonida_discovered_pois';
+    function getDiscovered(): string[] {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+    function saveDiscovered(ids: string[]) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+      } catch (e) {
+        console.error('LocalStorage write error', e);
+      }
+    }
+
+    // Refresh UI Discovered Counter & Marker Badges
+    function updateDiscoveredUI() {
+      const discovered = getDiscovered();
+      const total = markers.length;
+      if (progressCount) {
+        progressCount.textContent = `${discovered.length} / ${total}`;
+      }
+      if (progressBar) {
+        const percent = total > 0 ? (discovered.length / total) * 100 : 0;
+        progressBar.style.width = `${percent}%`;
+      }
+
+      markers.forEach(marker => {
+        const id = marker.dataset.id;
+        const badge = marker.querySelector('.poi-discovered-badge') as HTMLElement | null;
+        if (id && badge) {
+          if (discovered.includes(id)) {
+            badge.classList.remove('hidden');
+            marker.classList.add('is-discovered');
+          } else {
+            badge.classList.add('hidden');
+            marker.classList.remove('is-discovered');
+          }
+        }
+      });
+
+      // Update drawer button if open
+      if (activePoiId) {
+        const isDisc = discovered.includes(activePoiId);
+        if (drawerDiscoveredIcon && drawerDiscoveredText && drawerToggleDiscovered) {
+          if (isDisc) {
+            drawerDiscoveredIcon.textContent = '✓';
+            drawerDiscoveredText.textContent = 'SCOPERTO (CLICCA PER RIMUOVERE)';
+            drawerToggleDiscovered.className = 'w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-mono font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-xl flex items-center justify-center gap-2 cursor-pointer';
+          } else {
+            drawerDiscoveredIcon.textContent = '○';
+            drawerDiscoveredText.textContent = 'SEGNA COME SCOPERTO';
+            drawerToggleDiscovered.className = 'w-full py-3 px-4 rounded-xl bg-white hover:bg-emerald-400 text-black font-mono font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-xl flex items-center justify-center gap-2 cursor-pointer';
+          }
+        }
+      }
+    }
+
+    // Apply Transformation Matrix
+    function applyTransform() {
+      currentCanvas.style.transform = `matrix(${zoom}, 0, 0, ${zoom}, ${panX}, ${panY})`;
+      if (hudZoom) hudZoom.textContent = `${zoom.toFixed(1)}x`;
+    }
+
+    // Calculate Geodesic GPS Coordinates from Mouse Position on Viewport
+    function calculateGps(x: number, y: number) {
+      const rect = currentViewport.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (x - rect.left - panX) / (rect.width * zoom)));
+      const relY = Math.max(0, Math.min(1, (y - rect.top - panY) / (rect.height * zoom)));
+
+      // Leonida Latitude: ~24.4000° N (South Keys) to ~27.1000° N (North Kalaga)
+      // Leonida Longitude: ~82.1000° W (West Gulf) to ~80.1000° W (East Vice Beach)
+      const lat = (27.1000 - relY * (27.1000 - 24.4000)).toFixed(4);
+      const lng = (82.1000 - relX * (82.1000 - 80.1000)).toFixed(4);
+
+      if (hudGps) {
+        hudGps.textContent = `GPS: ${lat}° N, ${lng}° W`;
+      }
+    }
+
+    // Mouse Dragging (Pan)
+    currentViewport.addEventListener('mousedown', (e: MouseEvent) => {
+      if ((e.target as HTMLElement).closest('button, input, .map-poi-marker, #poi-detail-drawer')) {
+        return;
+      }
+      isDragging = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      currentViewport.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e: MouseEvent) => {
+      calculateGps(e.clientX, e.clientY);
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        currentViewport.style.cursor = 'grab';
+      }
+    });
+
+    // Mouse Wheel Zoom
+    currentViewport.addEventListener('wheel', (e: WheelEvent) => {
+      e.preventDefault();
+      const rect = currentViewport.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
+      const newZoom = Math.min(maxZoom, Math.max(minZoom, zoom * zoomFactor));
+
+      if (newZoom !== zoom) {
+        panX = mouseX - (mouseX - panX) * (newZoom / zoom);
+        panY = mouseY - (mouseY - panY) * (newZoom / zoom);
+        zoom = newZoom;
+        applyTransform();
+      }
+    }, { passive: false });
+
+    // Touch Support: Drag & Pinch-to-zoom
+    let initialTouchDist = 0;
+    let initialTouchZoom = zoom;
+
+    currentViewport.addEventListener('touchstart', (e: TouchEvent) => {
+      if ((e.target as HTMLElement).closest('button, input, .map-poi-marker, #poi-detail-drawer')) {
+        return;
+      }
+      if (e.touches.length === 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX - panX;
+        startY = e.touches[0].clientY - panY;
+      } else if (e.touches.length === 2) {
+        isDragging = false;
+        initialTouchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialTouchZoom = zoom;
+      }
+    }, { passive: true });
+
+    currentViewport.addEventListener('touchmove', (e: TouchEvent) => {
+      if (e.touches.length === 1 && isDragging) {
+        panX = e.touches[0].clientX - startX;
+        panY = e.touches[0].clientY - startY;
+        applyTransform();
+      } else if (e.touches.length === 2) {
+        const currentDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        if (initialTouchDist > 0) {
+          const factor = currentDist / initialTouchDist;
+          zoom = Math.min(maxZoom, Math.max(minZoom, initialTouchZoom * factor));
+          applyTransform();
+        }
+      }
+    }, { passive: true });
+
+    currentViewport.addEventListener('touchend', () => {
+      isDragging = false;
+      initialTouchDist = 0;
+    });
+
+    // Zoom Button Handlers
+    zoomInBtn?.addEventListener('click', () => {
+      const rect = currentViewport.getBoundingClientRect();
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const newZoom = Math.min(maxZoom, zoom * 1.3);
+      panX = centerX - (centerX - panX) * (newZoom / zoom);
+      panY = centerY - (centerY - panY) * (newZoom / zoom);
+      zoom = newZoom;
+      applyTransform();
+    });
+
+    zoomOutBtn?.addEventListener('click', () => {
+      const rect = currentViewport.getBoundingClientRect();
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const newZoom = Math.max(minZoom, zoom * 0.77);
+      panX = centerX - (centerX - panX) * (newZoom / zoom);
+      panY = centerY - (centerY - panY) * (newZoom / zoom);
+      zoom = newZoom;
+      applyTransform();
+    });
+
+    zoomResetBtn?.addEventListener('click', () => {
+      zoom = 1.0;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    });
+
+    // Center on specific POI coordinates
+    function centerOnPoi(xPercent: number, yPercent: number) {
+      zoom = 2.0;
+      const rect = currentViewport.getBoundingClientRect();
+      const targetCanvasX = (xPercent / 100) * rect.width;
+      const targetCanvasY = (yPercent / 100) * rect.height;
+
+      panX = (rect.width / 2) - targetCanvasX * zoom;
+      panY = (rect.height / 2) - targetCanvasY * zoom;
+      applyTransform();
+    }
+
+    // Filter Logic
+    function filterMarkers() {
+      const query = (searchInput?.value || '').toLowerCase().trim();
+
+      markers.forEach(marker => {
+        const category = marker.dataset.category || '';
+        const name = (marker.dataset.name || '').toLowerCase();
+        const region = (marker.dataset.region || '').toLowerCase();
+
+        const matchesCat = activeCategory === 'all' || category === activeCategory;
+        const matchesQuery = !query || name.includes(query) || region.includes(query);
+
+        if (matchesCat && matchesQuery) {
+          marker.style.display = 'block';
+        } else {
+          marker.style.display = 'none';
+        }
+      });
+    }
+
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryBtns.forEach(b => {
+          b.classList.remove('bg-white', 'text-black', 'border-white', 'shadow-md', 'active-category');
+          b.classList.add('bg-black/60', 'text-gray-300', 'border-white/10');
+        });
+        btn.classList.add('bg-white', 'text-black', 'border-white', 'shadow-md', 'active-category');
+        btn.classList.remove('bg-black/60', 'text-gray-300', 'border-white/10');
+
+        activeCategory = btn.getAttribute('data-category') || 'all';
+        filterMarkers();
+      });
+    });
+
+    searchInput?.addEventListener('input', () => {
+      if (searchClear) {
+        searchClear.classList.toggle('hidden', !searchInput.value);
+      }
+      filterMarkers();
+    });
+
+    searchClear?.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = '';
+        searchClear.classList.add('hidden');
+        filterMarkers();
+      }
+    });
+
+    // Open Drawer for POI
+    function openPoiDrawer(marker: HTMLElement) {
+      activePoiId = marker.dataset.id || null;
+      if (!activePoiId) return;
+
+      const id = marker.dataset.id;
+      const poiData = poisData.find(p => p.id === id);
+      if (!poiData) return;
+
+      if (drawerCategoryBadge) {
+        drawerCategoryBadge.textContent = poiData.categoryLabel.toUpperCase();
+        drawerCategoryBadge.className = `px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${
+          poiData.category === 'districts' ? 'bg-cyan-500/20 text-vice-cyan border border-vice-cyan/40' :
+          poiData.category === 'collectibles' ? 'bg-amber-500/20 text-[#fdb813] border border-[#fdb813]/40' :
+          poiData.category === 'activities' ? 'bg-pink-500/20 text-vice-pink border border-vice-pink/40' :
+          poiData.category === 'services' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-400/40' :
+          'bg-purple-500/20 text-purple-400 border border-purple-400/40'
+        }`;
+      }
+      if (drawerRegionBadge) drawerRegionBadge.textContent = poiData.regionName.toUpperCase();
+      if (drawerImage) drawerImage.src = poiData.image;
+      if (drawerCoords) drawerCoords.textContent = poiData.coords;
+      if (drawerTitle) drawerTitle.textContent = poiData.name;
+      if (drawerDesc) drawerDesc.textContent = poiData.description;
+      if (drawerReward) drawerReward.textContent = poiData.reward;
+
+      updateDiscoveredUI();
+
+      if (drawer) {
+        drawer.classList.remove('hidden');
+      }
+
+      centerOnPoi(poiData.x, poiData.y);
+    }
+
+    markers.forEach(marker => {
+      marker.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPoiDrawer(marker);
+      });
+      marker.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPoiDrawer(marker);
+        }
+      });
+    });
+
+    drawerClose?.addEventListener('click', () => {
+      drawer?.classList.add('hidden');
+      activePoiId = null;
+    });
+
+    // Close drawer on Escape
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+        activePoiId = null;
+      }
+    });
+
+    // Copy Coordinates button
+    drawerCopyBtn?.addEventListener('click', () => {
+      const coords = drawerCoords?.textContent || '';
+      if (!coords) return;
+      navigator.clipboard.writeText(coords).then(() => {
+        if (drawerCopyBtnText) {
+          const original = drawerCopyBtnText.textContent;
+          drawerCopyBtnText.textContent = 'COPIATE! ✓';
+          setTimeout(() => {
+            if (drawerCopyBtnText) drawerCopyBtnText.textContent = original;
+          }, 2000);
+        }
+      });
+    });
+
+    // Toggle Discovered
+    drawerToggleDiscovered?.addEventListener('click', () => {
+      if (!activePoiId) return;
+      const discovered = getDiscovered();
+      const index = discovered.indexOf(activePoiId);
+      if (index >= 0) {
+        discovered.splice(index, 1);
+      } else {
+        discovered.push(activePoiId);
+      }
+      saveDiscovered(discovered);
+      updateDiscoveredUI();
+    });
+
+    // Initialize Discovered
+    updateDiscoveredUI();
+  }
+
+  // Register listener for initial load and Astro View Transitions
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(initInteractiveMap, 50);
+  });
+  document.addEventListener('astro:page-load', () => {
+    setTimeout(initInteractiveMap, 50);
+  });
+</script>
