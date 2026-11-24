@@ -95,7 +95,7 @@ export const GET: APIRoute = async () => {
       PlayStation 5 • PS5 Pro • Xbox Series X|S
     </text>
     <text x="30" y="120" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="15" fill="#9ca3af">
-      Supporto 4K 60FPS con PSSR Ray Tracing • SSD M.2 Ready
+      Grafica Next-Gen RAGE Engine • SSD NVMe Ultraveloce Ready
     </text>
   </g>
 </svg>`;

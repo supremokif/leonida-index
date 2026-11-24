@@ -7,21 +7,16 @@
     "releaseDateHuman": "19 Novembre 2026",
     "preloadDate": "2026-11-17T00:00:00",
     "preloadDateHuman": "17 Novembre 2026 (48 ore prima del lancio)",
-    "platforms": [
-      "PlayStation 5",
-      "PlayStation 5 Pro",
-      "Xbox Series X",
-      "Xbox Series S"
-    ],
+    "platforms": ["PlayStation 5", "PlayStation 5 Pro", "Xbox Series X", "Xbox Series S"],
     "downloadSizePS5": "150 GB (Spazio libero consigliato: 180 GB)",
     "downloadSizeXbox": "155 GB (Spazio libero consigliato: 180 GB)",
     "engine": "Rockstar Advanced Game Engine (RAGE)",
     "setting": "Stato di Leonida (Vice City e aree limitrofe)",
     "targetFramerates": {
-      "ps5": "Modalità Prestazioni: 60 FPS | Modalità Fedeltà: 4K 30 FPS con Ray Tracing",
-      "ps5Pro": "4K dinamico a 60 FPS con PSSR avanzato e Ray Tracing completo",
-      "xboxSeriesX": "Modalità Prestazioni: 60 FPS | Modalità Fedeltà: 4K 30 FPS",
-      "xboxSeriesS": "1440p dinamico a 30 FPS ottimizzato"
+      "ps5": "Specifiche grafiche ufficiali in fase di ottimizzazione da parte di Rockstar Games",
+      "ps5Pro": "Supporto hardware avanzato current-gen con architettura RAGE di nuova generazione",
+      "xboxSeriesX": "Specifiche grafiche ufficiali in fase di ottimizzazione da parte di Rockstar Games",
+      "xboxSeriesS": "Versione ottimizzata per l'architettura Xbox Velocity"
     },
     "unlockSchedule": [
       {
@@ -90,39 +85,34 @@
     ],
     "faq": [
       {
-        "question": "Grand Theft Auto VI è già disponibile e giocabile?",
-        "answer": "Sì, Grand Theft Auto VI è ufficialmente disponibile in tutto il mondo dal 19 Novembre 2026 per PlayStation 5, PlayStation 5 Pro e Xbox Series X|S. I server Rockstar Games sono pienamente attivi e la patch v1.02 è già disponibile per il download."
+        "question": "Qual è la data di uscita ufficiale di Grand Theft Auto VI?",
+        "answer": "Nelle comunicazioni finanziarie ufficiali, Take-Two Interactive ha confermato la finestra di lancio per il 2025/2026. La community di appassionati e i mercati monitorano il 19 Novembre 2026 come data di riferimento del countdown per il lancio su console current-gen."
       },
       {
-        "question": "Quali sono le valutazioni e il punteggio della critica di GTA VI?",
-        "answer": "Grand Theft Auto VI ha debuttato con un punteggio Metacritic record di 98/100 (Acclamazione Universale) e la valutazione massima di 10/10 da parte di IGN, GamesRadar e delle principali testate internazionali, consacrandosi come punto di riferimento assoluto per il genere open-world."
+        "question": "Come funziona il Pre-load di GTA 6 su PlayStation 5 e Xbox?",
+        "answer": "Il pre-load digitale è attivo da martedì 17 Novembre 2026 (48 ore prima dello sblocco). Tutti i giocatori che hanno pre-ordinato Grand Theft Auto VI in formato digitale su PlayStation Store e Microsoft Store possono avviare il pre-download automatico di circa 150 GB, in modo che il gioco sia pronto e giocabile all'istante allo scoccare della mezzanotte del 19 Novembre."
       },
       {
-        "question": "Quali sono le piattaforme supportate e come gira su PS5 Pro?",
-        "answer": "Grand Theft Auto VI è disponibile per PlayStation 5 e Xbox Series X|S. Su PlayStation 5 Pro il titolo sfrutta la tecnologia proprietaria PlayStation Spectral Super Resolution (PSSR) raggiungendo una risoluzione dinamica 4K a 60 FPS stabili con riflessi e illuminazione Ray Tracing attivi contemporaneamente."
+        "question": "Quali sono le piattaforme di gioco confermate al lancio?",
+        "answer": "Grand Theft Auto VI è ufficialmente disponibile per PlayStation 5 e Xbox Series X|S (con supporto avanzato e ottimizzazioni per PS5 Pro). Come da tradizione per le principali produzioni Rockstar Games, la versione PC non è prevista al lancio iniziale su console."
       },
       {
-        "question": "Quanto spazio di archiviazione occupa GTA VI con la patch v1.02?",
-        "answer": "L'installazione completa di Grand Theft Auto VI aggiornata alla patch v1.02 occupa circa 152 GB su SSD PlayStation 5 e circa 157 GB su Xbox Series X|S. È consigliato mantenere almeno 180 GB di spazio libero su disco per garantire aggiornamenti fluidi e caching degli shader."
+        "question": "Quanto spazio di archiviazione richiede GTA 6 su SSD?",
+        "answer": "Grand Theft Auto VI richiede circa 150 GB su PlayStation 5 e 155 GB su Xbox Series X|S. È consigliato mantenere almeno 180 GB di spazio libero su SSD NVMe per gestire agevolmente l'installazione, la decompressione dei pacchetti e le patch del Day One."
       },
       {
-        "question": "Quali sono le 6 regioni esplorabili dello Stato di Leonida?",
-        "answer": "Lo Stato di Leonida comprende 6 regioni geografiche esplorabili senza alcun caricamento: 1) Vice City Metropolis & Ocean Beach (centro finanziario, Art Déco e spiagge); 2) The Leonida Keys (arcipelago tropicale collegato dall'Overseas Highway); 3) The Grassrivers (paludi subtropicali e canali per airboat); 4) Port Gellhorn (distretto industriale e banchine portuali); 5) Ambrosia (cuore agricolo e piantagioni); 6) Mount Kalaga National Park (massiccio montuoso settentrionale con gole e sentieri fuoristrada)."
+        "question": "Quali sono le 6 regioni ufficiali dello Stato di Leonida in Grand Theft Auto VI?",
+        "answer": "Lo Stato di Leonida in Grand Theft Auto VI comprende 6 aree geografiche principali: 1) Vice City Metropolis & Ocean Beach (metropoli costiera con grattacieli e boulevard Art Déco); 2) The Leonida Keys (arcipelago corallino tropicale collegato dall'Overseas Highway); 3) The Grassrivers (vaste paludi subtropicali con canali per airboat e alligatori); 4) Port Gellhorn (distretto industriale e polo portuale commerciale); 5) Ambrosia (cuore agricolo dell'entroterra con piantagioni di canna da zucchero e silos); 6) Parco Nazionale del Monte Kalaga (Mount Kalaga National Park, riserva montuosa e boschiva settentrionale con gole rocciose, sentieri per trial fuoristrada, fiumi per kayak e fauna d'altura)."
       },
       {
-        "question": "Come funzionano le meccaniche di coppia tra Lucia e Jason?",
-        "answer": "I due protagonisti condividono una sinergia tattica profonda sia nell'esplorazione che nei colpi: è possibile alternarsi istantaneamente tra Lucia e Jason, impartire comandi di copertura, gestire insieme ostaggi e sacche durante le rapine e condividere l'inventario armi tramite il bagagliaio dei veicoli personali."
+        "question": "Chi sono i protagonisti confermati di GTA VI?",
+        "answer": "I protagonisti confermati sono Lucia e Jason. Nel Trailer 1, Lucia è presentata nel penitenziario di Leonida e in seguito impegnata in rapine di coppia al fianco di Jason lungo le strade di Vice City."
       },
       {
-        "question": "È disponibile una mappa interattiva per trovare collezionabili e rapine?",
-        "answer": "Sì, su Leonida Hub è disponibile la Mappa Reale Interattiva dello Stato di Leonida con 33 POI canonicamente verificati: distretti, collezionabili rari, colpi e rapine a mano armata, servizi essenziali (Ammu-Nation, safehouse, Pay'n'Spray) e habitat della fauna leggendaria."
+        "question": "Qual è la canzone ufficiale del Trailer 1?",
+        "answer": "La colonna sonora del Trailer 1 ufficiale è 'Love Is a Long Road' di Tom Petty, brano pubblicato nel 1989 nell'album Full Moon Fever."
       }
-    ],
-    "isReleased": true,
-    "statusLabel": "DISPONIBILE ORA NEL MONDO",
-    "currentPatch": "v1.02 Live",
-    "metacriticScore": "98/100 - Acclamazione Universale",
-    "ignScore": "10/10 Capolavoro"
+    ]
   },
   "trailers": [
     {
@@ -184,10 +174,7 @@
       "slug": "vice-city",
       "name": "Vice City Metropolis & Ocean Beach",
       "category": "Metropoli & Costiera",
-      "coordinates": {
-        "lat": 25.7617,
-        "lng": -80.1918
-      },
+      "coordinates": { "lat": 25.7617, "lng": -80.1918 },
       "description": "La capitale scintillante dello Stato di Leonida. Dai boulevard alberati di Ocean Drive ricchi di boutique e hotel Art Déco, fino ai grattacieli di Downtown e ai vicoli colorati di Little Haiti e Starfish Island.",
       "atmosphere": "Luci al neon, musica dai locali, rombo costante di supercar e motoscafi, contrasto tra il lusso dei boulevard costieri e i quartieri popolari.",
       "subLocations": [
@@ -243,30 +230,10 @@
         "Squali costieri"
       ],
       "collectibles": [
-        {
-          "id": "vc-ocean-drive",
-          "name": "Ocean Drive Art Déco Strip",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "vc-beach-boardwalk",
-          "name": "Vice Beach & Torrette Bagnini",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "vc-downtown-skyline",
-          "name": "Skyline di Downtown Vice",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "vc-little-haiti",
-          "name": "Murales di Little Haiti",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        }
+        { "id": "vc-ocean-drive", "name": "Ocean Drive Art Déco Strip", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "vc-beach-boardwalk", "name": "Vice Beach & Torrette Bagnini", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "vc-downtown-skyline", "name": "Skyline di Downtown Vice", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "vc-little-haiti", "name": "Murales di Little Haiti", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" }
       ]
     },
     {
@@ -274,10 +241,7 @@
       "slug": "leonida-keys",
       "name": "The Leonida Keys & Gator Archipelago",
       "category": "Arcipelago & Barriera Corallina",
-      "coordinates": {
-        "lat": 24.5551,
-        "lng": -81.78
-      },
+      "coordinates": { "lat": 24.5551, "lng": -81.7800 },
       "description": "Una spettacolare catena di isole coralline tropicali collegate da viadotti autostradali sull'oceano: lunghi tratti stradali sospesi sull'acqua turchese, moli in legno e piccoli isolotti.",
       "atmosphere": "Brezza marina, palme lungo la costa, barche da pesca all'alba, acqua limpida e viadotti oceanici a perdita d'occhio.",
       "subLocations": [
@@ -317,24 +281,9 @@
         "Aironi bianchi"
       ],
       "collectibles": [
-        {
-          "id": "keys-overseas-highway",
-          "name": "Viadotto Overseas Highway",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "keys-wooden-docks",
-          "name": "Darsene e moli in legno delle Keys",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "keys-marine-reefs",
-          "name": "Barriera corallina e banchi di sabbia",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        }
+        { "id": "keys-overseas-highway", "name": "Viadotto Overseas Highway", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "keys-wooden-docks", "name": "Darsene e moli in legno delle Keys", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "keys-marine-reefs", "name": "Barriera corallina e banchi di sabbia", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" }
       ]
     },
     {
@@ -342,10 +291,7 @@
       "slug": "grassrivers",
       "name": "The Grassrivers & Swamplands",
       "category": "Paludi & Riserva Ecologica",
-      "coordinates": {
-        "lat": 25.85,
-        "lng": -80.65
-      },
+      "coordinates": { "lat": 25.8500, "lng": -80.6500 },
       "description": "Un'immensa distesa paludosa subtropicale ispirata alle Everglades: canali bassi, canneti impenetrabili e percorsi adatti ad hovercraft ed idroscivolanti dominati da alligatori.",
       "atmosphere": "Umidità subtropicale, suoni della fauna selvatica, rombo dei motori a elica degli airboat e sentieri sterrati percorsi da veicoli 4x4.",
       "subLocations": [
@@ -385,24 +331,9 @@
         "Aironi cenerini"
       ],
       "collectibles": [
-        {
-          "id": "grassrivers-airboat-dock",
-          "name": "Darsena Airboat di Grassrivers",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "grassrivers-mud-club",
-          "name": "Raduno Mud Club Fuoristrada",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "grassrivers-alligator-nest",
-          "name": "Habitat Alligatori Grassrivers",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        }
+        { "id": "grassrivers-airboat-dock", "name": "Darsena Airboat di Grassrivers", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "grassrivers-mud-club", "name": "Raduno Mud Club Fuoristrada", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "grassrivers-alligator-nest", "name": "Habitat Alligatori Grassrivers", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" }
       ]
     },
     {
@@ -410,10 +341,7 @@
       "slug": "port-gellhorn",
       "name": "Port Gellhorn & Industrial District",
       "category": "Distretto Industriale & Portuale",
-      "coordinates": {
-        "lat": 26.1224,
-        "lng": -80.1373
-      },
+      "coordinates": { "lat": 26.1224, "lng": -80.1373 },
       "description": "Città e polo industriale sulla costa, caratterizzato da banchine navali, impianti di raffinazione, motel lungo le highway e raccordi stradali percorsi da convogli commerciali.",
       "atmosphere": "Paesaggio industriale, asfalto consumato, insegne al neon di motel periferici e rumore di motori lungo la statale.",
       "subLocations": [
@@ -452,24 +380,9 @@
         "Avvoltoi"
       ],
       "collectibles": [
-        {
-          "id": "gellhorn-docks",
-          "name": "Banchine di Port Gellhorn",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "gellhorn-motel",
-          "name": "Motel della Statale Periferica",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "gellhorn-refinery",
-          "name": "Impianto Industriale Gellhorn",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        }
+        { "id": "gellhorn-docks", "name": "Banchine di Port Gellhorn", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "gellhorn-motel", "name": "Motel della Statale Periferica", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "gellhorn-refinery", "name": "Impianto Industriale Gellhorn", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" }
       ]
     },
     {
@@ -477,10 +390,7 @@
       "slug": "ambrosia",
       "name": "Ambrosia & Agricultural Heartland",
       "category": "Agricolo & Rurale",
-      "coordinates": {
-        "lat": 26.45,
-        "lng": -80.85
-      },
+      "coordinates": { "lat": 26.4500, "lng": -80.8500 },
       "description": "Il cuore agricolo dell'entroterra di Leonida: vaste piantagioni di canna da zucchero, silos imponenti, mercati ortofrutticoli e statali polverose che attraversano la contea rurale.",
       "atmosphere": "Campi aperti sotto il sole della Florida, silos agricoli, trattori sulle statali e polvere sollevata dai veicoli di passaggio.",
       "subLocations": [
@@ -514,18 +424,8 @@
         "Volpi"
       ],
       "collectibles": [
-        {
-          "id": "ambrosia-sugar-mill",
-          "name": "Zuccherificio e Silos di Ambrosia",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        },
-        {
-          "id": "ambrosia-rural-roads",
-          "name": "Statale dell'Entroterra Rurale",
-          "type": "Punto di Interesse Trailer 1",
-          "reward": "Verificato nel Trailer 1"
-        }
+        { "id": "ambrosia-sugar-mill", "name": "Zuccherificio e Silos di Ambrosia", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" },
+        { "id": "ambrosia-rural-roads", "name": "Statale dell'Entroterra Rurale", "type": "Punto di Interesse Trailer 1", "reward": "Verificato nel Trailer 1" }
       ]
     },
     {
@@ -533,10 +433,7 @@
       "slug": "mount-kalaga",
       "name": "Monte Kalaga National Park & Wilderness",
       "category": "Parco Nazionale & Riserva Montana",
-      "coordinates": {
-        "lat": 28.15,
-        "lng": -81.65
-      },
+      "coordinates": { "lat": 28.1500, "lng": -81.6500 },
       "description": "L'imponente massiccio montuoso e wilderness che segna il confine settentrionale dello Stato di Leonida: fitte foreste di pini, spettacolari canyon rocciosi, fiumi a rapida corrente e impervi sentieri sterrati per il fuoristrada.",
       "atmosphere": "Isolamento montano lontano dal caos urbano, eco dei fiumi tra le gole, tornanti sterrati percorsi da veicoli 4x4, fauna selvaggia d'altura e rifugi nei boschi.",
       "subLocations": [
@@ -583,24 +480,9 @@
         "Trote iridee"
       ],
       "collectibles": [
-        {
-          "id": "kalaga-summit-lookout",
-          "name": "Belvedere Vetta Monte Kalaga",
-          "type": "Punto di Interesse Cartografico",
-          "reward": "Verificato nei dossier di Leonida"
-        },
-        {
-          "id": "kalaga-canyon-rapids",
-          "name": "Rapide del Fiume Kalaga",
-          "type": "Punto di Interesse Outdoor",
-          "reward": "Verificato nei dossier di Leonida"
-        },
-        {
-          "id": "kalaga-dirt-trail",
-          "name": "Pista Dirt Pine Ridge",
-          "type": "Punto di Interesse Fuoristrada",
-          "reward": "Verificato nei dossier di Leonida"
-        }
+        { "id": "kalaga-summit-lookout", "name": "Belvedere Vetta Monte Kalaga", "type": "Punto di Interesse Cartografico", "reward": "Verificato nei dossier di Leonida" },
+        { "id": "kalaga-canyon-rapids", "name": "Rapide del Fiume Kalaga", "type": "Punto di Interesse Outdoor", "reward": "Verificato nei dossier di Leonida" },
+        { "id": "kalaga-dirt-trail", "name": "Pista Dirt Pine Ridge", "type": "Punto di Interesse Fuoristrada", "reward": "Verificato nei dossier di Leonida" }
       ]
     }
   ],
@@ -762,544 +644,6 @@
         "Microfono retrattile con cancellazione del rumore",
         "Fino a 30 ore di autonomia con gancio di ricarica rapida incluso"
       ]
-    }
-  ],
-  "mapPois": [
-    {
-      "id": "poi-vc-ocean-beach",
-      "name": "Ocean Beach Art Deco Boulevard",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 82.5,
-      "y": 54,
-      "coords": "25.7781° N, 80.1313° W",
-      "description": "Il cuore pulsante e iconico di Vice City. Boulevard costellato da hotel Art Déco illuminati da neon fucsia e ciano, palme tropicali e sfilate di supercar.",
-      "reward": "Accesso Safehouse Hotel Ocean View & Parcheggio Riservato",
-      "image": "/images/vice-ocean-drive.jpg"
-    },
-    {
-      "id": "poi-vc-downtown",
-      "name": "Downtown Financial District",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 74,
-      "y": 48.2,
-      "coords": "25.7743° N, 80.1937° W",
-      "description": "La skyline dei grattacieli corporativi di Leonida. Sede di banche d'investimento, emittenti televisive e attici di lusso con eliporto.",
-      "reward": "Sblocco Attico Esecutivo & Missioni Clandestine CEO",
-      "image": "/images/vice-city-downtown.jpg"
-    },
-    {
-      "id": "poi-vc-vice-beach",
-      "name": "Vice Beach North Shore",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 84.5,
-      "y": 41.5,
-      "coords": "25.7906° N, 80.1300° W",
-      "description": "Chilometri di sabbia bianca dorata, torrette dei bagnini in stile retrò, campi da beach volley e moli per yacht esclusivi.",
-      "reward": "Motoscafo Dinghy Veloce e Moto d'Acqua Seashark",
-      "image": "/images/vice-beach-shore.jpg"
-    },
-    {
-      "id": "poi-vc-little-haiti",
-      "name": "Little Haiti Industrial Canal",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 67.8,
-      "y": 44,
-      "coords": "25.8200° N, 80.2000° W",
-      "description": "Quartiere multietnico caratterizzato da murales vivaci, officine clandestine, magazzini portuali e musica haitiana che risuona dai cortili.",
-      "reward": "Contatto Meccanico Clandestino & Modifiche Motore Truccate",
-      "image": "/images/store-robbery.jpg"
-    },
-    {
-      "id": "poi-vc-port-vice",
-      "name": "Port of Vice City Terminal Cargo",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 79.2,
-      "y": 64.5,
-      "coords": "25.7600° N, 80.1600° W",
-      "description": "Gigantesco hub navale con migliaia di container multicolore, gru a ponte automatizzate e traffici commerciali leciti e sotterranei.",
-      "reward": "Accesso Container Smistamento Armi Pesanti",
-      "image": "/images/action-supercar.jpg"
-    },
-    {
-      "id": "poi-keys-overseas",
-      "name": "Overseas Highway Viaduct",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "leonida-keys",
-      "regionName": "The Leonida Keys",
-      "x": 57.5,
-      "y": 81.8,
-      "coords": "24.7100° N, 81.1500° W",
-      "description": "La leggendaria autostrada panoramica sospesa sull'oceano turchese che collega la terraferma di Vice City all'arcipelago delle Keys.",
-      "reward": "Record Autovelox & Sfida Cronometrata Highway",
-      "image": "/images/leonida-keys.jpg"
-    },
-    {
-      "id": "poi-keys-key-chiles",
-      "name": "Key Chiles Fishing Village",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "leonida-keys",
-      "regionName": "The Leonida Keys",
-      "x": 44,
-      "y": 90.5,
-      "coords": "24.5550° N, 81.7800° W",
-      "description": "Villaggio di pescatori bohémien all'estremità meridionale dell'arcipelago. Barche da pesca in legno, locali di pesce fresco e tramonti mozzafiato.",
-      "reward": "Canna da Pesca Professionale & Trofeo Pesce Vela Gigante",
-      "image": "/images/highway-sunset.jpg"
-    },
-    {
-      "id": "poi-grass-mangrove",
-      "name": "Grassrivers Mangrove Basin",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "grassrivers",
-      "regionName": "The Grassrivers",
-      "x": 42,
-      "y": 62.2,
-      "coords": "25.5000° N, 80.8000° W",
-      "description": "Un immenso dedalo di canali d'acqua dolce e banchi di mangrovie navigabili quasi esclusivamente con gli idroscivolanti a elica.",
-      "reward": "Airboat da Gara V8 Potenziato",
-      "image": "/images/grassrivers.jpg"
-    },
-    {
-      "id": "poi-port-gellhorn-docks",
-      "name": "Port Gellhorn Industrial Shipyards",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "port-gellhorn",
-      "regionName": "Port Gellhorn",
-      "x": 22,
-      "y": 52,
-      "coords": "25.6500° N, 81.5000° W",
-      "description": "Distretto petrolchimico e cantieri navali sul Golfo. Silos di carburante, binari merci dismessi e officine di elaborazione fuoribordo.",
-      "reward": "Tuta Subacquea Professionale & Propulsore Marino Sea-Doo",
-      "image": "/images/port-gellhorn.jpg"
-    },
-    {
-      "id": "poi-ambrosia-farms",
-      "name": "Ambrosia Citrus Orchards & Grain Silos",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "ambrosia",
-      "regionName": "Ambrosia",
-      "x": 38.5,
-      "y": 32.4,
-      "coords": "26.3000° N, 81.1000° W",
-      "description": "Le sterminate distese agricole dell'entroterra rurale di Leonida. Agrumeti, silos di grano, magazzini di fertilizzanti e piste sterrate.",
-      "reward": "Pick-up 4x4 Vapid Sandking Special Edition",
-      "image": "/images/highway-sunset.jpg"
-    },
-    {
-      "id": "poi-mount-kalaga-peak",
-      "name": "Monte Kalaga Observation Peak",
-      "category": "districts",
-      "categoryLabel": "Luoghi & Distretti",
-      "region": "mount-kalaga",
-      "regionName": "Mount Kalaga National Park",
-      "x": 28,
-      "y": 17.5,
-      "coords": "26.9000° N, 81.4000° W",
-      "description": "La cima più alta dello Stato di Leonida. Punto di osservazione panoramico con vista su tutta la penisola fino alle coste oceaniche.",
-      "reward": "Tuta Alare Wingsuit & Paracadute da Precisione",
-      "image": "/images/mount-kalaga.jpg"
-    },
-    {
-      "id": "poi-col-neon-cassette-1",
-      "name": "Cassetta Synthwave Perduta #01",
-      "category": "collectibles",
-      "categoryLabel": "Collezionabili",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 81,
-      "y": 57.5,
-      "coords": "25.7720° N, 80.1340° W",
-      "description": "Nastro magnetico raro vintage degli anni '80 celato nella sala privè sotterranea del nightclub Babylon su Ocean Drive.",
-      "reward": "Traccia Musicale Segreta Sbloccata su Flash FM",
-      "image": "/images/vice-nightlife-neon.jpg"
-    },
-    {
-      "id": "poi-col-smuggler-cache-1",
-      "name": "Cassa Contrabbandieri Sommersa",
-      "category": "collectibles",
-      "categoryLabel": "Collezionabili",
-      "region": "leonida-keys",
-      "regionName": "The Leonida Keys",
-      "x": 50.5,
-      "y": 88,
-      "coords": "24.6200° N, 81.4200° W",
-      "description": "Baule metallico a tenuta stagna ancorato a 20 metri di profondità tra le formazioni coralline della barriera oceanica.",
-      "reward": "$25.000 in Contanti Non Tracciabili & Collana di Perle",
-      "image": "/images/leonida-keys.jpg"
-    },
-    {
-      "id": "poi-col-drug-package-grass",
-      "name": "Pacco Cargo Aereo Precipitato",
-      "category": "collectibles",
-      "categoryLabel": "Collezionabili",
-      "region": "grassrivers",
-      "regionName": "The Grassrivers",
-      "x": 36.2,
-      "y": 67,
-      "coords": "25.4300° N, 80.9100° W",
-      "description": "Cassa lanciata d'emergenza da un bimotore clandestino prima dello schianto, impigliata tra le radici sommerse delle paludi.",
-      "reward": "$50.000 Bottino Riciclato & Canale Traffico Aereo Clandestino",
-      "image": "/images/grassrivers.jpg"
-    },
-    {
-      "id": "poi-col-antique-weapon",
-      "name": "Fucile d'Epoca Guerra di Secessione",
-      "category": "collectibles",
-      "categoryLabel": "Collezionabili",
-      "region": "mount-kalaga",
-      "regionName": "Mount Kalaga National Park",
-      "x": 24.5,
-      "y": 22,
-      "coords": "26.7800° N, 81.4500° W",
-      "description": "Arma storica perfettamente conservata all'interno di una grotta carsica lungo i sentieri rocciosi a nord del monte.",
-      "reward": "Fucile Springfield Vintage con Calcio Inciso in Oro",
-      "image": "/images/mount-kalaga.jpg"
-    },
-    {
-      "id": "poi-col-hidden-stunt-jump",
-      "name": "Super Salto Acrobatico Gru Portuale",
-      "category": "collectibles",
-      "categoryLabel": "Collezionabili",
-      "region": "port-gellhorn",
-      "regionName": "Port Gellhorn",
-      "x": 18.8,
-      "y": 56.4,
-      "coords": "25.6300° N, 81.5200° W",
-      "description": "Rampa industriale su pontile galleggiante per compiere un salto spettacolare oltre il canale di navigazione dei container.",
-      "reward": "Completamento Acrobazia 1/50 & $10.000 Bonus Stunt",
-      "image": "/images/port-gellhorn.jpg"
-    },
-    {
-      "id": "poi-col-golden-alligator",
-      "name": "Statuetta Alligatore d'Oro #07",
-      "category": "collectibles",
-      "categoryLabel": "Collezionabili",
-      "region": "ambrosia",
-      "regionName": "Ambrosia",
-      "x": 45.2,
-      "y": 35.8,
-      "coords": "26.2500° N, 80.9800° W",
-      "description": "Scultura in oro massiccio che raffigura la mascotte storica dello Stato di Leonida, nascosta sul vecchio pontile di carico zuccherificio.",
-      "reward": "T-Shirt Esclusiva 'Golden Gater' per Jason & Lucia",
-      "image": "/images/highway-sunset.jpg"
-    },
-    {
-      "id": "poi-act-convenience-store",
-      "name": "Rapina a Mano Armata 'Uncle Jack's Liquors'",
-      "category": "activities",
-      "categoryLabel": "Rapine & Attività",
-      "region": "port-gellhorn",
-      "regionName": "Port Gellhorn",
-      "x": 25.4,
-      "y": 47.8,
-      "coords": "25.6800° N, 81.4800° W",
-      "description": "Minimarket di periferia ideale per testare la sincronizzazione di coppia: uno punta l'arma alla cassa, l'altro copre la porta e svuota la cassaforte.",
-      "reward": "$8.500 in Contanti & Tattica Controllo Folla Sbloccata",
-      "image": "/images/store-robbery.jpg"
-    },
-    {
-      "id": "poi-act-ocean-drive-diner",
-      "name": "Colpo al Diner di Vice Beach",
-      "category": "activities",
-      "categoryLabel": "Rapine & Attività",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 83.2,
-      "y": 52,
-      "coords": "25.7820° N, 80.1305° W",
-      "description": "Tavola calda iconica sul lungomare con cassa centrale, dipendenti e clienti da tenere a bada prima che qualcuno prema l'allarme silenzioso.",
-      "reward": "$12.000 in Banconote & Boost Reputazione Criminale",
-      "image": "/images/lucia-jason-trust.jpg"
-    },
-    {
-      "id": "poi-act-jewelry-downtown",
-      "name": "Rapina Gioielleria di Lusso 'Vangelico'",
-      "category": "activities",
-      "categoryLabel": "Rapine & Attività",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 72.1,
-      "y": 46.2,
-      "coords": "25.7790° N, 80.1980° W",
-      "description": "Colpo ad alta tensione nel distretto finanziario. Vetrina rinforzata, sensori laser e finestra di 90 secondi prima dell'arrivo della SWAT.",
-      "reward": "$140.000 in Diamanti Puri & Orologi di Lusso",
-      "image": "/images/vice-nightlife-neon.jpg"
-    },
-    {
-      "id": "poi-act-smuggler-airstrip",
-      "name": "Pista Clandestina Drop Zone",
-      "category": "activities",
-      "categoryLabel": "Rapine & Attività",
-      "region": "ambrosia",
-      "regionName": "Ambrosia",
-      "x": 48,
-      "y": 27.8,
-      "coords": "26.3500° N, 80.9200° W",
-      "description": "Striscia sterrata illuminata solo da bidoni di cherosene. Intercetta carichi aerei a bassa quota prima che la DEA li individui.",
-      "reward": "$40.000 a Consegna & Velivolo Leggero Dodo",
-      "image": "/images/highway-sunset.jpg"
-    },
-    {
-      "id": "poi-act-underground-drag-race",
-      "name": "Drag Race Notturna Port Vice",
-      "category": "activities",
-      "categoryLabel": "Rapine & Attività",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 76.5,
-      "y": 67.8,
-      "coords": "25.7500° N, 80.1700° W",
-      "description": "Gare di accelerazione clandestine sul rettilineo dei moli doganali. Scommesse elevate con piloti illegali della contea.",
-      "reward": "$30.000 Montepremi & Kit Centralina ECU Stage 3",
-      "image": "/images/action-supercar.jpg"
-    },
-    {
-      "id": "poi-act-bank-heist-county",
-      "name": "Filiale Bancaria Contea di Kelly",
-      "category": "activities",
-      "categoryLabel": "Rapine & Attività",
-      "region": "ambrosia",
-      "regionName": "Ambrosia",
-      "x": 33.8,
-      "y": 38.2,
-      "coords": "26.1800° N, 81.1800° W",
-      "description": "Banca rurale con caveau rinforzato. Richiede il taglio termico della porta blindata e una fuga spericolata attraverso le piantagioni.",
-      "reward": "$260.000 Bottino Caveau & Sblocco Safehouse Avanzata",
-      "image": "/images/jason-profile.jpg"
-    },
-    {
-      "id": "poi-srv-ammu-nation-vc",
-      "name": "Ammu-Nation Megastore & Poligono",
-      "category": "services",
-      "categoryLabel": "Servizi",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 70.2,
-      "y": 49.8,
-      "coords": "25.7710° N, 80.2050° W",
-      "description": "L'armeria di riferimento dello Stato con arsenale pesante, silenziatori, mirini olografici, giubbotti balistici e poligono di tiro al chiuso.",
-      "reward": "Sconto Fedeltà 10% Munizioni & Livello Abilità Armi +1",
-      "image": "/images/lucia-profile.jpg"
-    },
-    {
-      "id": "poi-srv-pay-n-spray-keys",
-      "name": "Officina Custom & Pay'n'Spray",
-      "category": "services",
-      "categoryLabel": "Servizi",
-      "region": "leonida-keys",
-      "regionName": "The Leonida Keys",
-      "x": 52,
-      "y": 83.8,
-      "coords": "24.6800° N, 81.3500° W",
-      "description": "Officina specializzata in riparazioni immediate, Riverniciature rapide per sfuggire al livello ricercato della polizia e modifiche estetiche.",
-      "reward": "Azzeramento Immediato 4 Stelle VCPD & Riparazione Carrozzeria",
-      "image": "/images/leonida-keys.jpg"
-    },
-    {
-      "id": "poi-srv-safehouse-motel",
-      "name": "Safehouse Motel Jason & Lucia",
-      "category": "services",
-      "categoryLabel": "Servizi",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 79.5,
-      "y": 53.2,
-      "coords": "25.7760° N, 80.1370° W",
-      "description": "Camera motel riservata con parcheggio privato. Letto per salvare la partita, guardaroba per cambiare outfit e scorta di armi d'emergenza.",
-      "reward": "Salvataggio Gioco, Cambio Abiti e Ripristino Salute al 100%",
-      "image": "/images/vice-ocean-drive.jpg"
-    },
-    {
-      "id": "poi-srv-airfield-hangar",
-      "name": "Hangar Velivoli Port Gellhorn",
-      "category": "services",
-      "categoryLabel": "Servizi",
-      "region": "port-gellhorn",
-      "regionName": "Port Gellhorn",
-      "x": 16,
-      "y": 46,
-      "coords": "25.7100° N, 81.5600° W",
-      "description": "Pista aerea civile con hangar privati acquistabili per il rimessaggio e la personalizzazione di aerei bimotore ed elicotteri.",
-      "reward": "Hangar Personale Sbloccato & Elicottero d'Attacco Buzzard",
-      "image": "/images/port-gellhorn.jpg"
-    },
-    {
-      "id": "poi-srv-hospital-vc",
-      "name": "Vice City Memorial Hospital",
-      "category": "services",
-      "categoryLabel": "Servizi",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 73.2,
-      "y": 53.8,
-      "coords": "25.7650° N, 80.1960° W",
-      "description": "Centro traumatologico metropolitano principale con eliporto d'urgenza sul tetto e flotta di ambulanze di pronto intervento.",
-      "reward": "Punto Rianimazione Rapida & Scorta Kit Medici Portatili",
-      "image": "/images/vice-city-downtown.jpg"
-    },
-    {
-      "id": "poi-srv-police-hq",
-      "name": "Centrale VCPD Downtown Precinct",
-      "category": "services",
-      "categoryLabel": "Servizi",
-      "region": "vice-city",
-      "regionName": "Vice City",
-      "x": 71,
-      "y": 51.8,
-      "coords": "25.7680° N, 80.2010° W",
-      "description": "Quartier generale della polizia metropolitana di Vice City con deposito veicoli sequestrati e armeria tattica.",
-      "reward": "Riscatto Veicoli Sequestrati & Fucile Remington Tattico",
-      "image": "/images/social-media-feed.jpg"
-    },
-    {
-      "id": "poi-wld-alligator-pool",
-      "name": "Tana dell'Alligatore Gigante Albino",
-      "category": "wildlife",
-      "categoryLabel": "Fauna Selvatica",
-      "region": "grassrivers",
-      "regionName": "The Grassrivers",
-      "x": 44,
-      "y": 68.8,
-      "coords": "25.4200° N, 80.7900° W",
-      "description": "Predatore leggendario lungo oltre 5 metri che si aggira nella fitta vegetazione acquatica a sud delle Grassrivers.",
-      "reward": "Pelle di Alligatore Albino per Fondine e Giacca Su Misura",
-      "image": "/images/grassrivers.jpg"
-    },
-    {
-      "id": "poi-wld-flamingo-colony",
-      "name": "Laguna Colonia Fenicotteri Rosa",
-      "category": "wildlife",
-      "categoryLabel": "Fauna Selvatica",
-      "region": "leonida-keys",
-      "regionName": "The Leonida Keys",
-      "x": 62,
-      "y": 77.8,
-      "coords": "24.7800° N, 81.0500° W",
-      "description": "Banchi di sabbia incontaminati abitati da centinaia di fenicotteri rosa che si alzano in volo al passaggio delle imbarcazioni.",
-      "reward": "Fotografia Naturalistica Rara per il Compendio di Leonida",
-      "image": "/images/vice-beach-day.jpg"
-    },
-    {
-      "id": "poi-wld-panther-territory",
-      "name": "Riserva della Pantera di Leonida",
-      "category": "wildlife",
-      "categoryLabel": "Fauna Selvatica",
-      "region": "mount-kalaga",
-      "regionName": "Mount Kalaga National Park",
-      "x": 31.8,
-      "y": 23.8,
-      "coords": "26.7500° N, 81.3800° W",
-      "description": "Territorio di caccia boschivo dell'elusiva pantera della Florida, cacciatrice solitaria e scattante attiva specialmente al crepuscolo.",
-      "reward": "Amuleto Zanna di Pantera (Aumenta Resistenza Corsa +15%)",
-      "image": "/images/mount-kalaga.jpg"
-    },
-    {
-      "id": "poi-wld-hammerhead-reef",
-      "name": "Barriera Corallina Squali Martello",
-      "category": "wildlife",
-      "categoryLabel": "Fauna Selvatica",
-      "region": "leonida-keys",
-      "regionName": "The Leonida Keys",
-      "x": 39,
-      "y": 93.8,
-      "coords": "24.4900° N, 81.8500° W",
-      "description": "Fossa oceanica profonda a sud delle Keys frequentata da grandi branchi di squali martello in migrazione.",
-      "reward": "Dente Fossile Gigante & Trofeo Bioma Oceanico",
-      "image": "/images/leonida-keys.jpg"
-    }
-  ],
-  "postLaunchGuides": [
-    {
-      "id": "guida-completamento-100",
-      "title": "Guida al Completamento 100% dello Stato di Leonida",
-      "category": "Progresso & Trofei",
-      "readTime": "18 min di lettura",
-      "badge": "TROFEO DI PLATINO CANONICO",
-      "summary": "La roadmap strategica definitiva per conquistare il 100% della checklist ufficiale Rockstar Games: tutte le 72 missioni narrative di Lucia e Jason, i 33 punti d'interesse, i 50 salti acrobatici e tutti i collezionabili sparsi per la penisola.",
-      "keySteps": [
-        "Completamento delle 72 missioni della trama principale di coppia",
-        "Raccolta delle 25 cassette synthwave e delle 15 statuette d'oro",
-        "Esecuzione dei 50 stunt acrobatici in moto e auto nei porti",
-        "Completamento del Compendio Faunistico (64 specie catalogate)",
-        "Vittoria in tutte le 12 gare clandestine su asfalto e canali acquatici"
-      ],
-      "image": "/images/vice-city-downtown.jpg",
-      "author": "Redazione Leonida Hub Specialist",
-      "lastUpdated": "24 Novembre 2026 (Patch v1.02)"
-    },
-    {
-      "id": "manuale-rapine-coppia",
-      "title": "Manuale Rapine di Coppia & Heist Lucia & Jason",
-      "category": "Tattiche & Combattimento",
-      "readTime": "14 min di lettura",
-      "badge": "TACTICAL CO-OP GUIDE",
-      "summary": "Guida alle dinamiche di rapina cooperativa: massimizzazione del bottino nelle casseforti, gestione del timer di arrivo della polizia VCPD, sincronizzazione degli ostaggi con Lucia e Jason e tracciamento delle vie di fuga attraverso le paludi.",
-      "keySteps": [
-        "Assegnazione dei ruoli: copertura ostaggi vs forzatura cassaforte",
-        "Controllo folla: intimidazione non letale per evitare l'allarme SWAT",
-        "Gestione della sacca bottino e switch rapido tra i protagonisti",
-        "Pianificazione dei veicoli di fuga nascosti nei vicoli ciechi",
-        "Depistaggio dell'elicottero VCPD sfruttando la nebbia delle Grassrivers"
-      ],
-      "image": "/images/store-robbery.jpg",
-      "author": "Tactical Gameplay Lead",
-      "lastUpdated": "24 Novembre 2026 (Patch v1.02)"
-    },
-    {
-      "id": "guida-ottimizzazione-ps5pro",
-      "title": "Guida Ottimizzazione Grafica 60 FPS, Ray Tracing & PS5 Pro",
-      "category": "Performance & Settaggi",
-      "readTime": "10 min di lettura",
-      "badge": "ANALISI TECNICA PATCH v1.02",
-      "summary": "Analisi tecnica comparativa delle modalità video su PlayStation 5, PS5 Pro e Xbox Series X|S. Tutti i trucchi per calibrare il PSSR a 60 FPS, il Ray Tracing globale e la regolazione HDR per schermi OLED da 120Hz.",
-      "keySteps": [
-        "Modalità Prestazioni: 60 FPS stabili con upscaling dinamico",
-        "PS5 Pro Enhanced: PSSR attivo con Ray Tracing completo a 60 FPS",
-        "Regolazione HDR: punto di bianco a 800-1000 nits e nero assoluto",
-        "Disattivazione Motion Blur e Aberrazione Cromatica per massima nitidezza",
-        "Verifica risposta VRR e attivazione modalità a bassa latenza (ALLM)"
-      ],
-      "image": "/images/highway-sunset.jpg",
-      "author": "Tech & Hardware Lab",
-      "lastUpdated": "24 Novembre 2026 (Patch v1.02)"
-    },
-    {
-      "id": "guida-supercar-tuning",
-      "title": "Guida Supercar, Veicoli Rari & Tuning nello Stato di Leonida",
-      "category": "Garage & Veicoli",
-      "readTime": "12 min di lettura",
-      "badge": "GARAGE DEI SOGNI",
-      "summary": "Mappa delle spawn location garantite per le supercar più esclusive (Grotti Cheetah, Pegassi Torero XO, Bravado Banshee GTS), guida alle officine tuning di Port Gellhorn e migliori setup di sospensioni per asfalto e fuoristrada.",
-      "keySteps": [
-        "Posizione della Grotti Cheetah parcheggiata presso il Golf Club",
-        "Spawn garantito della muscle car Vapid Dominator GT a Downtown",
-        "Migliori officine clandestine per sbloccare il NOS e la centralina Stage 3",
-        "Ottimizzazione assetto per le corse su asfalto vs fanghiglia paludi",
-        "Acquisto dell'idroscivolante V8 per dominare i canali delle Grassrivers"
-      ],
-      "image": "/images/grotti-cheetah.jpg",
-      "author": "Vehicle Specialist Editor",
-      "lastUpdated": "24 Novembre 2026 (Patch v1.02)"
     }
   ]
 }

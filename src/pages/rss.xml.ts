@@ -7,16 +7,10 @@ export const GET: APIRoute = async ({ site }) => {
 
   const items = [
     {
-      title: 'Mappa Reale Interattiva dello Stato di Leonida - 33 POI Verificati',
-      link: `${siteUrl}/mappa/`,
-      description: 'Cartografia interattiva ad alta risoluzione con 33 POI: distretti, collezionabili segreti, rapine di coppia, servizi e fauna leggendaria con tracciamento progressi 100%.',
-      pubDate: new Date('2026-11-24T12:00:00Z').toUTCString(),
-    },
-    {
-      title: 'Grand Theft Auto VI - Disponibile Ora nel Mondo (Patch v1.02)',
+      title: 'Grand Theft Auto VI - Lancio Mondiale 19 Novembre 2026',
       link: `${siteUrl}/`,
-      description: 'Lancio mondiale confermato, recensioni da capolavoro (98/100 Metacritic), telemetria server e guide strategiche per PlayStation 5 e Xbox Series X|S.',
-      pubDate: new Date('2026-11-19T00:00:00Z').toUTCString(),
+      description: 'Conto alla rovescia in tempo reale, orari di sblocco a mezzanotte e specifiche ufficiali per PS5 e Xbox Series X|S.',
+      pubDate: new Date('2026-11-15T09:00:00Z').toUTCString(),
     },
     {
       title: 'Guida Completa alla Mappa dello Stato di Leonida',
@@ -33,7 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
     {
       title: 'Calcolatore Spazio Archiviazione SSD M.2',
       link: `${siteUrl}/storage-calculator/`,
-      description: 'Stima lo spazio libero necessario su disco per l\'installazione di GTA 6 e la patch v1.02.',
+      description: 'Stima lo spazio libero necessario su disco per il pre-load di GTA 6 e le future patch.',
       pubDate: new Date('2026-11-12T15:00:00Z').toUTCString(),
     },
   ];

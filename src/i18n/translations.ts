@@ -4,41 +4,34 @@ export const translations: Record<Lang, Record<string, string>> = {
   it: {
     // Navigazione
     'nav.overview': 'PANORAMICA',
-    'nav.map': 'MAPPA INTERATTIVA',
-    'nav.guides': 'GUIDE 100%',
     'nav.trailers': 'TRAILER',
     'nav.news': 'NOTIZIE & CURIOSITÀ',
     'nav.editions': 'EDIZIONI',
     'nav.screenshots': 'SCREENSHOT 4K',
-    'nav.leonida': 'REGIONI LEONIDA',
+    'nav.leonida': 'MAPPA REALE 🗺️',
     'nav.tracker': 'TRACKER ESPLORATIVO',
     'nav.storage': 'CALCOLATORE SSD',
     'nav.newswire': 'COMUNICATI ROCKSTAR',
-    'nav.preorder_btn': 'ACQUISTA ORA',
+    'nav.preorder_btn': 'DISPONIBILITÀ',
     'nav.community_badge': 'PORTALE COMMUNITY FAN • DATABASE LEONIDA',
 
-    // Hero Section (Celebrazione Post-Lancio 24 Novembre 2026)
-    'hero.countdown_title': 'LANCIO MONDIALE CONFERMATO',
-    'hero.coming_date': 'DISPONIBILE ORA IN TUTTO IL MONDO',
-    'hero.launch_headline': 'DISPONIBILE ORA IN TUTTO IL MONDO',
-    'hero.server_status': '● SERVER ROCKSTAR ONLINE // PATCH 1.02 ATTIVA // 60 FPS PSSR SU PS5 PRO',
-    'hero.milestone_title': 'LANCIO MONDIALE CONFERMATO • 19 NOVEMBRE 2026',
+    // Hero Section
+    'hero.countdown_title': 'CONTO ALLA ROVESCIA AL LANCIO MONDIALE',
+    'hero.coming_date': 'IN ARRIVO IL 19 NOVEMBRE 2026',
     'hero.quote': 'Vice City, USA. Jason e Lucia sanno bene che la fortuna non è mai dalla loro parte. Ma quando un colpo apparentemente facile va storto, si ritrovano catapultati nel lato più oscuro e pericoloso del luogo più soleggiato d\'America.',
     'hero.days': 'GIORNI',
     'hero.hours': 'ORE',
     'hero.minutes': 'MINUTI',
     'hero.seconds': 'SECONDI',
-    'hero.unlock_label': 'DISPONIBILE SU TUTTE LE CONSOLE CURRENT-GEN',
-    'hero.sync_active': 'SERVER ROCKSTAR ONLINE',
-    'hero.cta_preorder': 'ACQUISTA ORA',
-    'hero.cta_map': 'ESPLORA LA MAPPA INTERATTIVA (33+ POI)',
-    'hero.cta_guides': 'GUIDE & STRATEGIE 100%',
+    'hero.unlock_label': 'SBLOCCO ORE 00:00 (FUSO ORARIO ITALIANO)',
+    'hero.sync_active': 'SINCRONIZZAZIONE ATTIVA',
+    'hero.cta_preorder': 'SCOPRI LE PIATTAFORME',
     'hero.cta_trailer': 'GUARDA IL TRAILER 1',
     'hero.plays_best_label': 'OTTIMIZZATO PER',
-    'hero.scroll_label': 'SCORRI PER LE GUIDE E LA MAPPA',
+    'hero.scroll_label': 'SCORRI PER ALTRI CONTENUTI',
 
     // Barra Condivisione Virale
-    'share.title': 'CONDIVIDI IL LANCIO MONDIALE DI GTA VI',
+    'share.title': 'CONDIVIDI IL CONTO ALLA ROVESCIA',
     'share.subtitle': 'PASSAPAROLA GAMER',
     'share.whatsapp': 'WhatsApp',
     'share.telegram': 'Telegram',
@@ -54,17 +47,17 @@ export const translations: Record<Lang, Record<string, string>> = {
     // Edizioni e Piattaforme
     'pillars.editions_tag': 'EDIZIONI UFFICIALI',
     'pillars.editions_title': 'DISPONIBILITÀ & PIATTAFORME',
-    'pillars.available_platforms': 'DISPONIBILE SU PLAYSTATION® 5, PS5 PRO E XBOX SERIES X|S',
+    'pillars.available_platforms': 'CONFERMATO SU PLAYSTATION® 5 E XBOX SERIES X|S',
     'pillars.standard_tag': 'GIOCO COMPLETO CURRENT-GEN',
     'pillars.standard_title': 'STANDARD EDITION',
-    'pillars.standard_desc': 'L\'esperienza narrativa completa di Grand Theft Auto VI attraverso le strade illuminate al neon di Vice City e le vaste terre selvagge dello Stato di Leonida. Disponibile nei negozi e sugli store digitali.',
+    'pillars.standard_desc': 'L\'esperienza narrativa completa di Grand Theft Auto VI attraverso le strade illuminate al neon di Vice City e le vaste terre selvagge dello Stato di Leonida. Disponibile al lancio per PlayStation 5 e Xbox Series X|S.',
     'pillars.learn_more': 'PORTALE ROCKSTAR ➔',
-    'pillars.preorder_btn': 'ACQUISTA ORA ➔',
-    'pillars.special_tag': 'DISPONIBILE ORA // PATCH v1.02 ATTIVA',
-    'pillars.special_title': 'EDIZIONI UFFICIALI & ACQUISTO IMMEDIATO',
-    'pillars.special_desc': 'Grand Theft Auto VI è ufficialmente disponibile dal 19 Novembre 2026. Puoi scaricare la versione digitale immediata su PlayStation Store e Microsoft Store oppure acquistare l\'edizione fisica su disco presso i principali rivenditori autorizzati.',
+    'pillars.preorder_btn': 'SCOPRI DI PIÙ ➔',
+    'pillars.special_tag': 'PRE-ORDINI ATTIVI // PRE-LOAD IL 17 NOVEMBRE',
+    'pillars.special_title': 'EDIZIONI UFFICIALI & PRE-ORDINI APERTI',
+    'pillars.special_desc': 'I pre-ordini di Grand Theft Auto VI sono ufficialmente aperti su PlayStation Store, Microsoft Store e rivenditori autorizzati. Pre-ordinando ora in formato digitale, il pre-download automatico di circa 150 GB si avvia il 17 Novembre per consentirti di giocare a mezzanotte del 19 Novembre 2026.',
     'pillars.special_sub': 'Canali Ufficiali PlayStation & Xbox',
-    'pillars.special_status': 'DISPONIBILE ORA',
+    'pillars.special_status': 'PRE-ORDINI APERTI',
 
     // 4 Pilastri Fondamentali
     'pillars.screenshots_tag': 'SCREENSHOT UFFICIALI',
@@ -94,7 +87,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'store.shop_now': 'ACQUISTA SU ROCKSTAR STORE ➔',
     'store.box_tag': 'FONTI CERTIFICATE',
     'store.box_title': 'CANALI UFFICIALI DI COMUNICAZIONE',
-    'store.box_desc': 'I comunicati stampa, le note di rilascio ufficiali delle patch, gli orari dei server e gli aggiornamenti post-lancio vengono pubblicati in esclusiva su Rockstar Newswire.',
+    'store.box_desc': 'I comunicati stampa, le note di rilascio ufficiali, gli orari di sblocco globale dei server e gli aggiornamenti post-lancio vengono pubblicati in esclusiva su Rockstar Newswire.',
     'store.exclusive_run': 'Comunicati Diretti',
     'store.explore_now': 'LEGGI NEWSWIRE ➔',
 
@@ -112,13 +105,13 @@ export const translations: Record<Lang, Record<string, string>> = {
 
     // Propaganda Newsletter
     'propaganda.title': 'RICEVI LA PROPAGANDA ROCKSTAR',
-    'propaganda.desc': 'Ricevi gli annunci di gioco ufficiali, note di aggiornamento e comunicati stampa direttamente da Rockstar Games.',
+    'propaganda.desc': 'Ricevi gli annunci di gioco ufficiali, aggiornamenti e comunicati stampa direttamente da Rockstar Games.',
     'propaganda.placeholder': 'Inserisci il tuo indirizzo email',
     'propaganda.signup': 'ISCRIVITI ORA',
     'propaganda.privacy_notice': 'Iscrivendoti, accetti di ricevere comunicazioni promozionali da Rockstar Games.',
 
     // Classificazione PEGI
-    'pegi.tag': 'RATING UFFICIALE (18+)',
+    'pegi.tag': 'RATING IN ATTESA DI CONFERMA (18+)',
     'pegi.desc': 'Violenza estrema, linguaggio forte, contenuti per soli adulti.',
 
     // Video & Trailer Selector
@@ -176,41 +169,34 @@ export const translations: Record<Lang, Record<string, string>> = {
   en: {
     // Navigation
     'nav.overview': 'OVERVIEW',
-    'nav.map': 'INTERACTIVE MAP',
-    'nav.guides': '100% GUIDES',
     'nav.trailers': 'TRAILERS',
     'nav.news': 'NEWS & TRIVIA',
     'nav.editions': 'EDITIONS',
     'nav.screenshots': '4K SCREENSHOTS',
-    'nav.leonida': 'LEONIDA REGIONS',
+    'nav.leonida': 'REAL MAP 🗺️',
     'nav.tracker': 'EXPLORATION TRACKER',
     'nav.storage': 'SSD CALCULATOR',
     'nav.newswire': 'ROCKSTAR NEWSWIRE',
-    'nav.preorder_btn': 'BUY NOW',
+    'nav.preorder_btn': 'AVAILABILITY',
     'nav.community_badge': 'COMMUNITY FAN PORTAL • LEONIDA DATABASE',
 
     // Hero Section
-    'hero.countdown_title': 'WORLDWIDE LAUNCH CONFIRMED',
-    'hero.coming_date': 'AVAILABLE NOW WORLDWIDE',
-    'hero.launch_headline': 'AVAILABLE NOW WORLDWIDE',
-    'hero.server_status': '● ROCKSTAR SERVERS ONLINE // PATCH 1.02 LIVE // 60 FPS PSSR ON PS5 PRO',
-    'hero.milestone_title': 'WORLDWIDE LAUNCH CONFIRMED • NOVEMBER 19, 2026',
+    'hero.countdown_title': 'COUNTDOWN TO WORLDWIDE LAUNCH',
+    'hero.coming_date': 'COMING NOVEMBER 19, 2026',
     'hero.quote': 'Vice City, USA. Jason and Lucia have always known the deck is stacked against them. But when an easy score goes wrong, they find themselves on the darkest side of the sunniest place in America.',
     'hero.days': 'DAYS',
     'hero.hours': 'HOURS',
     'hero.minutes': 'MINUTES',
     'hero.seconds': 'SECONDS',
-    'hero.unlock_label': 'AVAILABLE ACROSS ALL CURRENT-GEN CONSOLES',
-    'hero.sync_active': 'ROCKSTAR SERVERS ONLINE',
-    'hero.cta_preorder': 'BUY NOW',
-    'hero.cta_map': 'EXPLORE INTERACTIVE MAP (33+ POIs)',
-    'hero.cta_guides': '100% STRATEGY GUIDES',
+    'hero.unlock_label': 'MIDNIGHT UNLOCK 00:00 (LOCAL TIMEZONE)',
+    'hero.sync_active': 'LIVE SYNCHRONIZED',
+    'hero.cta_preorder': 'EXPLORE PLATFORMS',
     'hero.cta_trailer': 'WATCH TRAILER 1',
-    'hero.plays_best_label': 'OPTIMIZED FOR',
-    'hero.scroll_label': 'SCROLL FOR MAP & GUIDES',
+    'hero.plays_best_label': 'PLAYS BEST ON',
+    'hero.scroll_label': 'SCROLL FOR MORE CONTENT',
 
     // Viral Share Bar
-    'share.title': 'SHARE THE GTA VI LAUNCH',
+    'share.title': 'SHARE THE COUNTDOWN',
     'share.subtitle': 'GAMER WORD OF MOUTH',
     'share.whatsapp': 'WhatsApp',
     'share.telegram': 'Telegram',
@@ -226,17 +212,17 @@ export const translations: Record<Lang, Record<string, string>> = {
     // Editions and Platforms
     'pillars.editions_tag': 'OFFICIAL EDITIONS',
     'pillars.editions_title': 'AVAILABILITY & PLATFORMS',
-    'pillars.available_platforms': 'AVAILABLE ON PLAYSTATION® 5, PS5 PRO AND XBOX SERIES X|S',
+    'pillars.available_platforms': 'CONFIRMED ON PLAYSTATION® 5 AND XBOX SERIES X|S',
     'pillars.standard_tag': 'CURRENT-GEN FULL GAME',
     'pillars.standard_title': 'STANDARD EDITION',
-    'pillars.standard_desc': 'The complete narrative Grand Theft Auto VI experience across neon-soaked Vice City and the state of Leonida. Available now at retail and digital storefronts.',
+    'pillars.standard_desc': 'The complete narrative Grand Theft Auto VI experience across neon-soaked Vice City and the state of Leonida. Available at launch on PlayStation 5 and Xbox Series X|S.',
     'pillars.learn_more': 'ROCKSTAR PORTAL ➔',
-    'pillars.preorder_btn': 'BUY NOW ➔',
-    'pillars.special_tag': 'AVAILABLE NOW // PATCH v1.02 LIVE',
-    'pillars.special_title': 'OFFICIAL EDITIONS & INSTANT PURCHASE',
-    'pillars.special_desc': 'Grand Theft Auto VI launched worldwide on November 19, 2026. Download the digital edition on PlayStation Store and Microsoft Store, or pick up the physical disc copy at authorized retailers.',
+    'pillars.preorder_btn': 'LEARN MORE ➔',
+    'pillars.special_tag': 'PRE-ORDERS ACTIVE // PRE-LOAD NOV 17',
+    'pillars.special_title': 'OFFICIAL EDITIONS & PRE-ORDERS LIVE',
+    'pillars.special_desc': 'Grand Theft Auto VI pre-orders are officially live on PlayStation Store, Microsoft Store, and authorized retailers. Digital pre-orders unlock pre-loading of ~150 GB on November 17 for instant launch at midnight on November 19, 2026.',
     'pillars.special_sub': 'Official PlayStation & Xbox Channels',
-    'pillars.special_status': 'AVAILABLE NOW',
+    'pillars.special_status': 'PRE-ORDERS OPEN',
 
     // 4 Core Pillars
     'pillars.screenshots_tag': 'OFFICIAL SCREENSHOTS',
@@ -266,7 +252,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'store.shop_now': 'BUY ON ROCKSTAR STORE ➔',
     'store.box_tag': 'CERTIFIED SOURCES',
     'store.box_title': 'OFFICIAL CHANNELS',
-    'store.box_desc': 'Official press releases, patch release notes, and community updates are published directly on Rockstar Newswire.',
+    'store.box_desc': 'Official press releases, global server unlock times, and launch day updates are published directly on Rockstar Newswire.',
     'store.exclusive_run': 'Direct Press Releases',
     'store.explore_now': 'READ NEWSWIRE ➔',
 
@@ -290,7 +276,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'propaganda.privacy_notice': 'By signing up, you agree to receive promotional communications from Rockstar Games.',
 
     // PEGI Rating
-    'pegi.tag': 'OFFICIAL RATING (18+)',
+    'pegi.tag': 'RATING PENDING OFFICIAL CONFIRMATION (18+)',
     'pegi.desc': 'Extreme violence, strong language, mature adult content.',
 
     // Video & Trailer Selector

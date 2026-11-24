@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "hotel-ocean-view",
+    "name": "Ocean View Hotel",
+    "irlName": "Clevelander South Beach, 1020 Ocean Dr, Miami Beach, FL 33139",
+    "category": "hotels",
+    "categoryLabel": "Hotel Art Déco",
+    "region": "vice-city",
+    "regionName": "Vice City Beach",
+    "x": 55.95,
+    "y": 48.04,
+    "ingameCoords": [
+      1949,
+      642
+    ],
+    "coords": "25.7809° N, 80.1308° W",
+    "activityType": "Punto Iconico & Residenza Storica",
+    "description": "L'iconico albergo Art Déco fronte oceano reso celebre nella storia del franchise, posizionato nel cuore pulsante di Ocean Beach con terrazza panoramica e cocktail bar al neon.",
+    "reward": "Salvataggio Veicoli Retrò & Suite Vista Oceano",
+    "image": "/images/vice-ocean-drive.jpg"
+  },
+  {
+    "id": "hotel-dominion",
+    "name": "Dominion Hotel",
+    "irlName": "Cardozo South Beach, 1300 Ocean Dr, Miami Beach, FL 33139",
+    "category": "hotels",
+    "categoryLabel": "Hotel Art Déco",
+    "region": "vice-city",
+    "regionName": "Vice City Beach",
+    "x": 56.07,
+    "y": 47.24,
+    "ingameCoords": [
+      1988,
+      903
+    ],
+    "coords": "25.7842° N, 80.1303° W",
+    "activityType": "Resort di Lusso & Eventi VIP",
+    "description": "Resort di lusso a 5 stelle situato su Ocean Drive (controparte del Cardozo South Beach). Presenta un atrio in marmo rosa e ritrovi di alta società di Leonida.",
+    "reward": "Fondo Cassa Cassaforte VIP (,000)",
+    "image": "/images/vice-ocean-drive.jpg"
+  },
+  {
+    "id": "hotel-dixon",
+    "name": "Hotel Dixon",
+    "irlName": "Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139",
+    "category": "hotels",
+    "categoryLabel": "Hotel Art Déco",
+    "region": "vice-city",
+    "regionName": "Vice City Beach",
+    "x": 55.97,
+    "y": 47.82,
+    "ingameCoords": [
+      1957,
+      714
+    ],
+    "coords": "25.7824° N, 80.1305° W",
+    "activityType": "Hotel Boutique & Lounge Bar",
+    "description": "Elegante boutique hotel in stile Streamline Moderne su Ocean Drive (controparte del Victor Hotel). Famoso per la piscina panoramica sul tetto con vista sul lungomare.",
+    "reward": "Accesso Suite Privata & Veicoli Cabrio",
+    "image": "/images/vice-ocean-drive.jpg"
+  },
+  {
+    "id": "hotel-ritz-balharbour",
+    "name": "The Bal Harbour Luxury Resort",
+    "irlName": "The Ritz-Carlton Bal Harbour, 10295 Collins Ave, Bal Harbour, FL 33154",
+    "category": "hotels",
+    "categoryLabel": "Resort Esclusivo",
+    "region": "vice-city",
+    "regionName": "North Vice Beach",
+    "x": 54.09,
+    "y": 41.36,
+    "ingameCoords": [
+      1340,
+      2830
+    ],
+    "coords": "25.8990° N, 80.1233° W",
+    "activityType": "Resort Ultralusso & Eliporto Privato",
+    "description": "Complesso residenziale ed alberghiero all'estremità settentrionale di Vice Beach (controparte del The Ritz-Carlton Bal Harbour). Frequentato dai magnati del commercio internazionale.",
+    "reward": "Piattaforma Atterraggio Elicotteri VIP",
+    "image": "/images/vice-beach-day.jpg"
+  },
+  {
+    "id": "hotel-w-vicecity",
+    "name": "W Vice Beach Club & Hotel",
+    "irlName": "W South Beach, 2201 Collins Ave, Miami Beach, FL 33139",
+    "category": "hotels",
+    "categoryLabel": "Hotel di Lusso & Beach Club",
+    "region": "vice-city",
+    "regionName": "Vice Beach",
+    "x": 55.95,
+    "y": 45.14,
+    "ingameCoords": [
+      1951,
+      1592
+    ],
+    "coords": "25.7974° N, 80.1272° W",
+    "activityType": "Beach Club & Ristorazione di Lusso",
+    "description": "Torre moderna fronte mare (controparte del W South Beach) con cabanas private sulla spiaggia, dj set serali e clientela delle celebrità di Leonida.",
+    "reward": "Accesso VIP Lounge & Eventi Serali",
+    "image": "/images/vice-beach-shore.jpg"
+  },
+  {
+    "id": "hotel-casa-casuarina",
+    "name": "The Villa Casa Casuarina",
+    "irlName": "The Villa Casa Casuarina, 1116 Ocean Dr, Miami Beach, FL 33139",
+    "category": "hotels",
+    "categoryLabel": "Villa Storica & Hotel",
+    "region": "vice-city",
+    "regionName": "Vice City Beach",
+    "x": 56.01,
+    "y": 47.6,
+    "ingameCoords": [
+      1969,
+      787
+    ],
+    "coords": "25.7820° N, 80.1305° W",
+    "activityType": "Palazzo Storico & Giardino Segreto",
+    "description": "La celebre villa in stile mediterraneo su Ocean Drive (ex residenza Versace). Cinta muraria sorvegliata, cortile con mosaici dorati e sale affrescate.",
+    "reward": "Collezionabile Raro & Artefatto d'Epoca",
+    "image": "/images/vice-ocean-drive.jpg"
+  },
+  {
+    "id": "hotel-colony",
+    "name": "Colony Hotel & Neon Tower",
+    "irlName": "Beach Patrol Headquarters, Miami Beach, FL 33139",
+    "category": "hotels",
+    "categoryLabel": "Monumento Art Déco",
+    "region": "vice-city",
+    "regionName": "Ocean Drive",
+    "x": 56.26,
+    "y": 48.16,
+    "ingameCoords": [
+      2052,
+      604
+    ],
+    "coords": "25.7746° N, 80.1422° W",
+    "activityType": "Punto Fotografico & Caffetteria",
+    "description": "L'insegna al neon blu più fotografata di Vice Beach, simbolo dell'architettura Art Déco degli anni '30 di Leonida.",
+    "reward": "Punto Panoramico Cartolina di Leonida",
+    "image": "/images/vice-ocean-drive.jpg"
+  },
+  {
+    "id": "hotel-easy-inn",
+    "name": "Easy Inn Motel",
+    "irlName": "Econo Lodge, 4411 US-98, Panama City, FL 32401",
+    "category": "hotels",
+    "categoryLabel": "Motel Autostradale",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 31.3,
+    "y": 36.59,
+    "ingameCoords": [
+      -6128,
+      4393
+    ],
+    "coords": "30.1802° N, 85.7178° W",
+    "activityType": "Covo Sicuro & Nascondiglio",
+    "description": "Motel a basso costo lungo la statale di Port Gellhorn (controparte dell'Econo Lodge Panama City). Punto ideale per far calmare le acque dopo una rapina ad alta notorietà.",
+    "reward": "Safehouse di Emergenza & Cambio Abiti",
+    "image": "/images/port-gellhorn.jpg"
+  },
+  {
+    "id": "robbery-pawn-gun-gellhorn",
+    "name": "Pawn & Gun Port Gellhorn",
+    "irlName": "6232 E Hwy 98, Panama City, FL 32404",
+    "category": "commercial",
+    "categoryLabel": "Rapina & Armeria",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 30.66,
+    "y": 39.76,
+    "ingameCoords": [
+      -6337,
+      3356
+    ],
+    "coords": "30.1127° N, 85.6016° W",
+    "activityType": "Obiettivo Rapina Jason & Lucia",
+    "description": "Armeria e banco dei pegni apparso nelle sequenze di gameplay. Dotato di bancone blindato, registratore di cassa e cassaforte sul retro con equipaggiamento balistico.",
+    "reward": "Armi Pesanti & Fondo Cassa ,500 - ,000",
+    "image": "/images/store-robbery.jpg"
+  },
+  {
+    "id": "robbery-hanks-waffles",
+    "name": "Hank's Waffles Diner",
+    "irlName": "536 Richard Jackson Blvd, Panama City Beach, FL 32407",
+    "category": "commercial",
+    "categoryLabel": "Rapina & Ristorazione",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 31.08,
+    "y": 36.21,
+    "ingameCoords": [
+      -6200,
+      4520
+    ],
+    "coords": "30.1859° N, 85.8184° W",
+    "activityType": "Obiettivo Rapina di Coppia",
+    "description": "Diner suburbano a gestione familiare teatro della celebre rapina di coppia di Jason e Lucia. Registratore di cassa, clienti ostaggio e fuga immediata dalla polizia locale.",
+    "reward": "Contanti Immediati (,200) & Portafogli Clienti",
+    "image": "/images/store-robbery.jpg"
+  },
+  {
+    "id": "robbery-uncle-jacks",
+    "name": "Uncle Jack's Liquor Store",
+    "irlName": "?",
+    "category": "commercial",
+    "categoryLabel": "Rapina & Negozio Liquori",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 31.21,
+    "y": 35.81,
+    "ingameCoords": [
+      -6156,
+      4651
+    ],
+    "coords": "IG [-6156, 4651]",
+    "activityType": "Rapina Lampo Notturna",
+    "description": "Negozio di alcolici e sigarette con vetrine protette da sbarre di sicurezza. Obiettivo perfetto per racimolare denaro contante rapido nelle prime fasi di gioco.",
+    "reward": "Incasso Giornaliero (,800) & Consumabili Rari",
+    "image": "/images/store-robbery.jpg"
+  },
+  {
+    "id": "commercial-evergreen-mall",
+    "name": "Evergreen Shopping Mall",
+    "irlName": "?",
+    "category": "commercial",
+    "categoryLabel": "Centro Commerciale",
+    "region": "vice-city",
+    "regionName": "Waning Sands",
+    "x": 48.87,
+    "y": 41.06,
+    "ingameCoords": [
+      -371,
+      2928
+    ],
+    "coords": "IG [-371, 2928]",
+    "activityType": "Galleria Negozi & Abbigliamento",
+    "description": "Grande centro commerciale coperto con dozzine di boutique, negozi di elettronica, abbigliamento firmato e fast food.",
+    "reward": "Sblocco Outfit Esclusivi & Accessori",
+    "image": "/images/vice-city-downtown.jpg"
+  },
+  {
+    "id": "commercial-news-cafe",
+    "name": "Ocean News Café & Bistro",
+    "irlName": "News Cafe, 800 Ocean Dr, Miami Beach, FL 33139",
+    "category": "commercial",
+    "categoryLabel": "Ristorante & Bistrot",
+    "region": "vice-city",
+    "regionName": "Ocean Drive",
+    "x": 55.88,
+    "y": 48.48,
+    "ingameCoords": [
+      1927,
+      499
+    ],
+    "coords": "25.7781° N, 80.1313° W",
+    "activityType": "Punto di Incontro & Contatti",
+    "description": "Famoso bistrot all'aperto su Ocean Drive (controparte del News Cafe Miami). Luogo ideale per ascoltare conversazioni di contrabbandieri e stringere alleanze.",
+    "reward": "Missioni Secondarie & Rumor di Mappa",
+    "image": "/images/vice-ocean-drive.jpg"
+  },
+  {
+    "id": "commercial-dans-pawn",
+    "name": "Dan's Pawn Shop",
+    "irlName": "Dan's Pawn, 3214 E Hwy 98, Panama City, FL 32401",
+    "category": "commercial",
+    "categoryLabel": "Banco dei Pegni",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 30.42,
+    "y": 40.69,
+    "ingameCoords": [
+      -6416,
+      3052
+    ],
+    "coords": "30.1540° N, 85.6183° W",
+    "activityType": "Ricettazione Oggetti Rubati & Rapina",
+    "description": "Banco dei pegni polveroso lungo la US-98. Accetta orologi rubati, gioielli e lingotti d'oro senza fare domande indiscrete.",
+    "reward": "Ricettatore Ufficiale & Vendita Bottino",
+    "image": "/images/store-robbery.jpg"
+  },
+  {
+    "id": "commercial-gas-station-waning",
+    "name": "Waning Sands 24/7 Service Station",
+    "irlName": "?",
+    "category": "commercial",
+    "categoryLabel": "Stazione di Servizio & Market",
+    "region": "vice-city",
+    "regionName": "Waning Sands",
+    "x": 49.67,
+    "y": 40.51,
+    "ingameCoords": [
+      -108,
+      3111
+    ],
+    "coords": "IG [-108, 3111]",
+    "activityType": "Rifornimento & Rapina Minimarket",
+    "description": "Stazione di servizio a 12 pompe con annesso minimarket aperto 24 ore su 24, officina meccanica rapida e distributori automatici.",
+    "reward": "Riparazione Auto & Cassa Minimarket (,900)",
+    "image": "/images/highway-sunset.jpg"
+  },
+  {
+    "id": "commercial-lucky-plucker",
+    "name": "Lucky Plucker Fast Food",
+    "irlName": "?",
+    "category": "commercial",
+    "categoryLabel": "Fast Food di Catena",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 30.63,
+    "y": 39.56,
+    "ingameCoords": [
+      -6348,
+      3421
+    ],
+    "coords": "IG [-6348, 3421]",
+    "activityType": "Ristorazione Rapida & Recupero Salute",
+    "description": "Celebre ristorante fast food a base di pollo fritto del mondo Rockstar. Punto di ristoro per recuperare istantaneamente salute ed energia.",
+    "reward": "Ripristino Completo Energia & Snack da Asporto",
+    "image": "/images/store-robbery.jpg"
+  },
+  {
+    "id": "nightlife-jack-of-hearts",
+    "name": "Jack of Hearts Club",
+    "irlName": "120 NE 19th Terrace, Miami, FL 33132",
+    "category": "nightlife",
+    "categoryLabel": "Gentlemen's Club",
+    "region": "vice-city",
+    "regionName": "Stockyard, Vice City",
+    "x": 47.92,
+    "y": 46.28,
+    "ingameCoords": [
+      -680,
+      1220
+    ],
+    "coords": "25.7953° N, 80.1927° W",
+    "activityType": "Club Notturno & Strip Club",
+    "description": "Il club notturno e strip club apparso in primo piano nel Trailer 1 ufficiale. Dotato di pista da ballo al neon, sale private VIP e quartier generale della malavita locale.",
+    "reward": "Prive VIP, Contatti Malavita & Mini-Giochi",
+    "image": "/images/vice-nightlife-neon.jpg"
+  },
+  {
+    "id": "nightlife-nine1nine",
+    "name": "NINE1NINE Nightclub",
+    "irlName": "E11EVEN, 29 NE 11th St, Miami, FL 33132",
+    "category": "nightlife",
+    "categoryLabel": "Mega-Club 24/7",
+    "region": "vice-city",
+    "regionName": "Downtown Vice City",
+    "x": 47.93,
+    "y": 48.34,
+    "ingameCoords": [
+      -678,
+      543
+    ],
+    "coords": "25.7850° N, 80.1936° W",
+    "activityType": "Discoteca Elettronica di Punta",
+    "description": "Il mega-club ultra-tecnologico aperto giorno e notte (ispirato al celebre E11EVEN Miami). Show acrobatici, dj superstar mondiali e fiumi di champagne.",
+    "reward": "Accesso Backstage & Sblocco Brani Radio Rari",
+    "image": "/images/vice-nightlife-neon.jpg"
+  },
+  {
+    "id": "nightlife-sahara-arena",
+    "name": "Sahara Sports Arena",
+    "irlName": "Kaseya Center, 601 Biscayne Blvd, Miami, FL 33132",
+    "category": "nightlife",
+    "categoryLabel": "Arena Polifunzionale",
+    "region": "vice-city",
+    "regionName": "Biscayne Bayfront",
+    "x": 48.89,
+    "y": 48.52,
+    "ingameCoords": [
+      -365,
+      485
+    ],
+    "coords": "25.7814° N, 80.1870° W",
+    "activityType": "Stadio Coperto & Concerti Giganti",
+    "description": "Imponente palazzo dello sport affacciato sulla baia di Vice City (controparte del Kaseya Center). Sede delle squadre professionistiche di Leonida e concerti sold-out.",
+    "reward": "Parcheggio Sotterraneo VIP & Supercar Spawn",
+    "image": "/images/vice-city-downtown.jpg"
+  },
+  {
+    "id": "nightlife-arts-center",
+    "name": "Vice City Performing Arts Center",
+    "irlName": "Adrienne Arsht Center, 1300 Biscayne Blvd, Miami, FL 33132",
+    "category": "nightlife",
+    "categoryLabel": "Teatro d'Opera & Arti",
+    "region": "vice-city",
+    "regionName": "Downtown Vice City",
+    "x": 48.37,
+    "y": 47.76,
+    "ingameCoords": [
+      -533,
+      735
+    ],
+    "coords": "25.7876° N, 80.1899° W",
+    "activityType": "Complesso Culturale & Teatro",
+    "description": "Spettacolare architettura moderna in vetro e acciaio (controparte dell'Adrienne Arsht Center) che ospita eventi di gala e l'alta finanza di Leonida.",
+    "reward": "Punto Panoramico & Vestiti Eleganti Smoking",
+    "image": "/images/vice-city-downtown.jpg"
+  },
+  {
+    "id": "transport-miami-beach-marina",
+    "name": "Vice Beach South Marina",
+    "irlName": "Miami Beach Marina, 300 Alton Rd, Miami Beach, FL 33139",
+    "category": "transport",
+    "categoryLabel": "Marina Turistica & Yacht Club",
+    "region": "vice-city",
+    "regionName": "South Vice Beach",
+    "x": 54.49,
+    "y": 50.13,
+    "ingameCoords": [
+      1471,
+      -43
+    ],
+    "coords": "25.7716° N, 80.1397° W",
+    "activityType": "Darsena Yacht & Motoscafi Offshore",
+    "description": "Il porto turistico principale di Vice Beach con 400 posti barca per yacht di lusso, motoscafi Cigarette da corsa e tour in mare aperto verso le Keys.",
+    "reward": "Spawn Imbarcazioni Offshore Veloci",
+    "image": "/images/vice-beach-shore.jpg"
+  },
+  {
+    "id": "transport-gellhorn-container-port",
+    "name": "Port Gellhorn Container Terminal",
+    "irlName": "Port of Tampa Container Terminal, 2999 Guy N Verger Blvd, Tampa, FL 33605",
+    "category": "transport",
+    "categoryLabel": "Polo Portuale Mercantile",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 24.58,
+    "y": 36.22,
+    "ingameCoords": [
+      -8329,
+      4516
+    ],
+    "coords": "27.9147° N, 82.4319° W",
+    "activityType": "Hub Merci & Missioni di Contrabando",
+    "description": "Immenso terminal container commerciale con gru a portale gigantesche, magazzini doganali e scalo ferroviario merci.",
+    "reward": "Veicoli Pesanti Industriali & Carichi di Valore",
+    "image": "/images/port-gellhorn.jpg"
+  },
+  {
+    "id": "transport-fleeca-metro-station",
+    "name": "Fleeca Field Metro Station",
+    "irlName": "?",
+    "category": "transport",
+    "categoryLabel": "Stazione Metropolitana Sopraelevata",
+    "region": "vice-city",
+    "regionName": "Rockridge, Vice City",
+    "x": 45.43,
+    "y": 46.49,
+    "ingameCoords": [
+      -1499,
+      1149
+    ],
+    "coords": "IG [-1499, 1149]",
+    "activityType": "Rete Ferroviaria Rapida Cittadina",
+    "description": "Stazione della metropolitana leggera sopraelevata (Metromover) che collega i sobborghi di Rockridge allo skyline finanziario di Vice City.",
+    "reward": "Viaggio Rapido Metropolitano Urbano",
+    "image": "/images/vice-city-downtown.jpg"
+  },
+  {
+    "id": "transport-79th-drawbridge",
+    "name": "79th Causeway Drawbridge",
+    "irlName": "79th St West Drawbridge, NE 79th St, Miami, FL 33138",
+    "category": "transport",
+    "categoryLabel": "Ponte Mobile Levatoio",
+    "region": "vice-city",
+    "regionName": "Vice-Dale County",
+    "x": 51.58,
+    "y": 43.87,
+    "ingameCoords": [
+      519,
+      2010
+    ],
+    "coords": "25.8480° N, 80.1713° W",
+    "activityType": "Incrocio Strategico & Evasione Stradale",
+    "description": "Ponte levatoio che connette la terraferma di Vice City con le isole barriera. Meccanismo basculante attivabile per bloccare inseguimenti di polizia.",
+    "reward": "Scorciatoia Evasione Volante della Polizia",
+    "image": "/images/highway-sunset.jpg"
+  },
+  {
+    "id": "transport-lincoln-garage",
+    "name": "Lincoln Road Multilevel Garage",
+    "irlName": "Park@420 Lincoln Rd, 420 Lincoln Rd, Miami Beach, FL 33139",
+    "category": "transport",
+    "categoryLabel": "Autosilo Multipiano di Lusso",
+    "region": "vice-city",
+    "regionName": "Lincoln Road, Vice Beach",
+    "x": 55.43,
+    "y": 46.42,
+    "ingameCoords": [
+      1779,
+      1173
+    ],
+    "coords": "25.7896° N, 80.1328° W",
+    "activityType": "Parcheggio Multipiano & Tuning Show",
+    "description": "Autosilo di design su 7 livelli noto per i raduni notturni di supercar elaborate e gare clandestine clandestine al coperto.",
+    "reward": "Spawn Casuale Auto Elaborate & Sportive",
+    "image": "/images/action-supercar.jpg"
+  },
+  {
+    "id": "services-kelly-county-prison",
+    "name": "Leonida State Penitentiary (Kelly County)",
+    "irlName": "Augusta State Medical Prison, 3001 Gordon Hwy, Grovetown, GA 30813",
+    "category": "services",
+    "categoryLabel": "Penitenziario di Massima Sicurezza",
+    "region": "grassrivers",
+    "regionName": "Kelly County",
+    "x": 34.39,
+    "y": 44.4,
+    "ingameCoords": [
+      -5115,
+      1835
+    ],
+    "coords": "33.4319° N, 82.1876° W",
+    "activityType": "Prigione di Stato di Lucia",
+    "description": "Il penitenziario di stato di Leonida mostrato nell'iconica sequenza di apertura del Trailer 1 con Lucia in divisa carceraria arancione. Torri di guardia armate, cortili recintati e massima sorveglianza.",
+    "reward": "Origine Storia di Lucia & Tute da Carcere",
+    "image": "/images/lucia-profile.jpg"
+  },
+  {
+    "id": "services-rockridge-police",
+    "name": "Rockridge Police Precinct",
+    "irlName": "Miami Police Department, 2200 W Flagler St, Miami, FL 33135",
+    "category": "services",
+    "categoryLabel": "Distretto di Polizia Urbana",
+    "region": "vice-city",
+    "regionName": "Rockridge, Vice City",
+    "x": 45.79,
+    "y": 47.73,
+    "ingameCoords": [
+      -1381,
+      745
+    ],
+    "coords": "25.7723° N, 80.2316° W",
+    "activityType": "Commissariato Centrale di Polizia",
+    "description": "Centrale operativa del Dipartimento di Polizia di Vice City (controparte del Miami Police Dept di Flagler St). Garage con autopattuglie blindate ed elisuperficie.",
+    "reward": "Giubbotti Antiproiettile Pesanti & Veicoli VCPD",
+    "image": "/images/vice-city-downtown.jpg"
+  },
+  {
+    "id": "services-parker-police",
+    "name": "Port Gellhorn Police Station",
+    "irlName": "Parker Police Station, 1001 W Park St, Panama City, FL 32404",
+    "category": "services",
+    "categoryLabel": "Centrale di Polizia Locale",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 31.06,
+    "y": 40.68,
+    "ingameCoords": [
+      -6206,
+      3053
+    ],
+    "coords": "30.1294° N, 85.6048° W",
+    "activityType": "Presidio di Polizia Locale",
+    "description": "Commissariato costiero con sceriffi di contea. Deposito sequestri sul retro con motociclette di pattuglia e fuoristrada.",
+    "reward": "Ritiro Veicoli Sequestrati & Fucili a Pompa",
+    "image": "/images/port-gellhorn.jpg"
+  },
+  {
+    "id": "services-leonida-courthouse",
+    "name": "Leonida County Historic Courthouse",
+    "irlName": "Miami-Dade County Courthouse, 73 W Flagler St, Miami, FL 33130",
+    "category": "services",
+    "categoryLabel": "Tribunale di Giustizia",
+    "region": "vice-city",
+    "regionName": "Crosstown, Vice City",
+    "x": 47.42,
+    "y": 49.95,
+    "ingameCoords": [
+      -846,
+      16
+    ],
+    "coords": "25.7743° N, 80.1954° W",
+    "activityType": "Palazzo di Giustizia & Atti Pubblici",
+    "description": "Il maestoso grattacielo neoclassico del tribunale di contea (controparte del Miami-Dade County Courthouse del 1928).",
+    "reward": "Documenti Riservati & Fascicoli Fedina Penale",
+    "image": "/images/vice-city-downtown.jpg"
+  },
+  {
+    "id": "services-government-center",
+    "name": "Stephen Clark Government Center",
+    "irlName": "Stephen P. Clark Government Center, 111 NW 1st St, Miami, FL 33128",
+    "category": "services",
+    "categoryLabel": "Municipio & Centro Istituzionale",
+    "region": "vice-city",
+    "regionName": "Downtown Vice City",
+    "x": 47.04,
+    "y": 49.95,
+    "ingameCoords": [
+      -970,
+      15
+    ],
+    "coords": "25.7760° N, 80.1965° W",
+    "activityType": "Centro Amministrativo dello Stato",
+    "description": "Quartier generale degli uffici amministrativi statali di Leonida con piazza centrale e snodo della metropolitana di superficie.",
+    "reward": "Badge Accesso Uffici Statali",
+    "image": "/images/vice-city-downtown.jpg"
+  },
+  {
+    "id": "nature-lake-leonida",
+    "name": "Lake Leonida (Ambrosia Waters)",
+    "irlName": "Lake Okeechobee, FL",
+    "category": "nature",
+    "categoryLabel": "Bacino Idrico Principale",
+    "region": "ambrosia",
+    "regionName": "Ambrosia County",
+    "x": 42.37,
+    "y": 36.27,
+    "ingameCoords": [
+      -2500,
+      4500
+    ],
+    "coords": "26.9690° N, 80.7976° W",
+    "activityType": "Navigazione Lacustre & Pesca Sportiva",
+    "description": "Il gigantesco lago interno dello Stato di Leonida (controparte del Lago Okeechobee). Fitta vegetazione di canneti, moli per battelli a vapore e pesca al persico trota.",
+    "reward": "Motoscafo da Pesca Tradizionale & Fauna Rara",
+    "image": "/images/grassrivers.jpg"
+  },
+  {
+    "id": "nature-wayside-park",
+    "name": "Leslie Porter Wayside Park",
+    "irlName": "Leslie Porter Wayside Park, 200 Michigan Ave, Lynn Haven, FL 32444",
+    "category": "nature",
+    "categoryLabel": "Riserva Naturale Fluviale",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 29.84,
+    "y": 39.78,
+    "ingameCoords": [
+      -6606,
+      3350
+    ],
+    "coords": "30.2539° N, 85.6458° W",
+    "activityType": "Oasi Naturale & Sentieri nel Fango",
+    "description": "Parco naturale con pontili in legno su fiumi navigabili, aree picnic e punti di osservazione per uccelli migratori e lamantini.",
+    "reward": "Airboat da Palude & Guida Faunistica",
+    "image": "/images/grassrivers.jpg"
+  },
+  {
+    "id": "nature-keys-underwater-station",
+    "name": "Underwater Reef Research Station",
+    "irlName": "Aquarius Research Station, Key Largo, FL",
+    "category": "nature",
+    "categoryLabel": "Stazione Subacquea & Barriera Corallina",
+    "region": "keys",
+    "regionName": "The Leonida Keys",
+    "x": 43.9,
+    "y": 70.34,
+    "ingameCoords": [
+      -1999,
+      -6666
+    ],
+    "coords": "24.9501° N, 80.4536° W",
+    "activityType": "Esplorazione Sottomarina & Immersioni",
+    "description": "Laboratorio sottomarino permanente posizionato sul fondale corallino delle Keys (ispirato all'Aquarius Reef Base di Key Largo). Popolato da squali martello, razze e relitti sommersi.",
+    "reward": "Attrezzatura Subacquea Avanzata & Muta Neoprene",
+    "image": "/images/leonida-keys.jpg"
+  },
+  {
+    "id": "nature-bahia-honda-park",
+    "name": "Bahia Honda State Coastal Park",
+    "irlName": "Bahia Honda State Park, FL 33043",
+    "category": "nature",
+    "categoryLabel": "Spiaggia Naturale Tropicale",
+    "region": "keys",
+    "regionName": "Leonida Keys",
+    "x": 36.4,
+    "y": 71.77,
+    "ingameCoords": [
+      -4456,
+      -7135
+    ],
+    "coords": "24.6690° N, 81.2591° W",
+    "activityType": "Spiaggia Incontaminata & Campeggio",
+    "description": "Spiaggia dalle acque cristalline turchesi affiancata dai resti dello storico ponte ferroviario delle Keys. Un paradiso tropicale con nidi di tartarughe marine.",
+    "reward": "Punto di Avvistamento Delfini & Quad Fuoristrada",
+    "image": "/images/leonida-keys.jpg"
+  },
+  {
+    "id": "infra-seven-mile-bridge",
+    "name": "Seven Mile Bridge (Overseas Highway)",
+    "irlName": "Seven Mile Bridge, Florida",
+    "category": "infrastructure",
+    "categoryLabel": "Ponte Transoceanico",
+    "region": "keys",
+    "regionName": "Leonida Keys Highway",
+    "x": 38.73,
+    "y": 71.23,
+    "ingameCoords": [
+      -3694,
+      -6956
+    ],
+    "coords": "24.7024° N, 81.1550° W",
+    "activityType": "Autostrada Sull'Oceano ad Alta Velocità",
+    "description": "La spettacolare arteria stradale sospesa sull'Oceano Atlantico che unisce le isole Keys alla terraferma di Vice City. Lo scenario ideale per fughe ad alta velocità con vista sui tramonti caraibici.",
+    "reward": "Record di Velocità Supercar & Vista Mozzafiato",
+    "image": "/images/highway-sunset.jpg"
+  },
+  {
+    "id": "infra-bocamar-bridge",
+    "name": "Bocamar Sunshine Skyway Bridge",
+    "irlName": "Sunshine Skyway Bridge, St. Petersburg, FL 33711",
+    "category": "infrastructure",
+    "categoryLabel": "Ponte Strallato Monumentale",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn Bay",
+    "x": 29.12,
+    "y": 36.02,
+    "ingameCoords": [
+      -6843,
+      4580
+    ],
+    "coords": "27.6207° N, 82.6558° W",
+    "activityType": "Ponte Sospeso & Panorama Baia",
+    "description": "Il gigantesco ponte strallato con tiranti dorati (ispirato al Sunshine Skyway Bridge di Tampa Bay) che scavalca l'imboccatura della baia industriale.",
+    "reward": "Base Jump con Paracadute dal Punto Più Alto",
+    "image": "/images/port-gellhorn.jpg"
+  },
+  {
+    "id": "infra-gellhorn-raceway",
+    "name": "Port Gellhorn International Raceway",
+    "irlName": "Sebring International Raceway, 113 Midway Dr, Sebring, FL 33870",
+    "category": "infrastructure",
+    "categoryLabel": "Circuito Automobilistico Internazionale",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 29.5,
+    "y": 42.68,
+    "ingameCoords": [
+      -6716,
+      2397
+    ],
+    "coords": "27.4499° N, 81.3534° W",
+    "activityType": "Circuito Professionale Gran Turismo",
+    "description": "Pista automobilistica storica ricavata da un ex aeroporto militare (controparte del Sebring International Raceway). Gare di endurance 12 Ore, stock car e paddock aperti.",
+    "reward": "Gare su Pista & Supercar da Competizione Rara",
+    "image": "/images/action-supercar.jpg"
+  },
+  {
+    "id": "infra-turkey-point-power",
+    "name": "Hamlet Nuclear Power Generating Station",
+    "irlName": "Turkey Point Nuclear Power Station, Homestead, FL 33033",
+    "category": "infrastructure",
+    "categoryLabel": "Centrale Nucleare & Polo Energetico",
+    "region": "grassrivers",
+    "regionName": "Hamlet, Leonida",
+    "x": 43.69,
+    "y": 63.64,
+    "ingameCoords": [
+      -2069,
+      -4469
+    ],
+    "coords": "25.4345° N, 80.3311° W",
+    "activityType": "Complesso Industriale Altamente Sorvegliato",
+    "description": "Centrale termonucleare sulla costa meridionale (controparte di Turkey Point). Due reattori nucleari, canali di raffreddamento a circuito chiuso e recinzioni ad alto voltaggio.",
+    "reward": "Zona No-Fly & Tuta Protettiva Hazmat",
+    "image": "/images/highway-sunset.jpg"
+  },
+  {
+    "id": "infra-sombrero-lighthouse",
+    "name": "Sombrero Key Offshore Lighthouse",
+    "irlName": "Sombrero Key Light, Overseas Hwy",
+    "category": "infrastructure",
+    "categoryLabel": "Faro Storico in Mare Aperto",
+    "region": "keys",
+    "regionName": "Leonida Keys",
+    "x": 40.83,
+    "y": 72.15,
+    "ingameCoords": [
+      -3004,
+      -7257
+    ],
+    "coords": "24.6279° N, 81.1108° W",
+    "activityType": "Faro Storico & Relitto Corallino",
+    "description": "Faro monumentale ottagonale in ferro eretto nel 1858 in mezzo alla barriera corallina sommersa delle Keys. Raggiungibile unicamente via barca o elicottero.",
+    "reward": "Cassa di Contrabbando Sommersa (,000)",
+    "image": "/images/leonida-keys.jpg"
+  },
+  {
+    "id": "infra-cudjoe-blimp-base",
+    "name": "Cudjoe Radar Blimp Base",
+    "irlName": "Cudjoe Key Blimp, Blimp Rd, Cudjoe Key, FL 33042",
+    "category": "infrastructure",
+    "categoryLabel": "Base Dirigibile Radar di Sorveglianza",
+    "region": "keys",
+    "regionName": "Leonida Keys",
+    "x": 37.17,
+    "y": 70.43,
+    "ingameCoords": [
+      -4203,
+      -6695
+    ],
+    "coords": "24.6841° N, 81.4996° W",
+    "activityType": "Installazione Radar Aerostatica",
+    "description": "Base militare costiera per il dirigibile radar aerostatico tethered (\"Fat Albert\") impiegato per il monitoraggio aereo del narcotraffico nei Caraibi.",
+    "reward": "Pilotaggio Dirigibile Panoramico & Spionaggio",
+    "image": "/images/leonida-keys.jpg"
+  },
+  {
+    "id": "nature-mount-kalaga-peak",
+    "name": "Monte Kalaga National Park (Vetta)",
+    "irlName": "Mount Kalaga Wilderness Lookout",
+    "category": "nature",
+    "categoryLabel": "Parco Nazionale & Vetta",
+    "region": "mount-kalaga",
+    "regionName": "Monte Kalaga",
+    "x": 38.4,
+    "y": 26.2,
+    "ingameCoords": [
+      -3800,
+      7800
+    ],
+    "coords": "28.1250° N, 82.4500° W",
+    "activityType": "Punto Panoramico Più Alto dello Stato",
+    "description": "La cima montuosa più elevata dello Stato di Leonida. Foreste di conifere montane, avvistamento aquile dalla testa bianca, sentieri per trial fuoristrada e lancio col paracadute su tutta la mappa.",
+    "reward": "Paracadute Speciale & Panorama Completo Leonida",
+    "image": "/images/mount-kalaga.jpg"
+  },
+  {
+    "id": "nature-kalaga-ridge-trail",
+    "name": "Sentieri Fuoristrada Kalaga Ridge",
+    "irlName": "Mount Kalaga Off-Road Rally Trail",
+    "category": "nature",
+    "categoryLabel": "Sentieri Trail & Rally",
+    "region": "mount-kalaga",
+    "regionName": "Monte Kalaga",
+    "x": 40.24,
+    "y": 29.25,
+    "ingameCoords": [
+      -3200,
+      6800
+    ],
+    "coords": "27.9500° N, 82.3200° W",
+    "activityType": "Gare Rally & Guida Trial Estrema",
+    "description": "Pista fangosa su cresta rocciosa con curve a gomito e guadi fluviali. Il terreno di prova perfetto per veicoli 4x4, motocross e buggy da fuoristrada.",
+    "reward": "Spawn Buggy da Gara & Trofeo Fuoristrada",
+    "image": "/images/mount-kalaga.jpg"
+  },
+  {
+    "id": "infra-ambrosia-refinery",
+    "name": "Raffineria Canna da Zucchero Ambrosia",
+    "irlName": "United States Sugar Corporation, Clewiston, FL",
+    "category": "infrastructure",
+    "categoryLabel": "Polo Industriale Agricolo",
+    "region": "ambrosia",
+    "regionName": "Ambrosia",
+    "x": 44.51,
+    "y": 38.4,
+    "ingameCoords": [
+      -1800,
+      3800
+    ],
+    "coords": "26.7533° N, 80.9337° W",
+    "activityType": "Impianto di Lavorazione Zucchero & Silos",
+    "description": "L'immenso polo agroindustriale nel cuore dell'entroterra di Leonida (ispirato agli stabilimenti di canna da zucchero di Clewiston). Ciminiere fumanti, silos giganti e convogli merci.",
+    "reward": "Trattori Pesanti & Casse Materiale Agricolo",
+    "image": "/images/highway-sunset.jpg"
+  },
+  {
+    "id": "nature-grassrivers-alligator-docks",
+    "name": "Grassrivers Alligator & Airboat Docks",
+    "irlName": "Everglades Alligator Farm, Florida City, FL",
+    "category": "nature",
+    "categoryLabel": "Santuario Alligatori & Paludi",
+    "region": "grassrivers",
+    "regionName": "The Grassrivers",
+    "x": 43.15,
+    "y": 58.7,
+    "ingameCoords": [
+      -2244,
+      -2850
+    ],
+    "coords": "25.4392° N, 80.5786° W",
+    "activityType": "Tour in Idroscivolante & Fauna Pericolosa",
+    "description": "Molo turistico e di caccia nel cuore selvaggio delle paludi Grassrivers. Noleggio airboat veloci a elica, canali fangosi infestati da coccodrilli e fenicotteri rosa.",
+    "reward": "Airboat da Palude Potenziato & Caccia Rara",
+    "image": "/images/grassrivers.jpg"
+  },
+  {
+    "id": "residential-starfish-mansions",
+    "name": "Starfish Island Luxury Mansions",
+    "irlName": "Star Island & Venetian Islands, Miami Beach",
+    "category": "hotels",
+    "categoryLabel": "Ville di Lusso & Residenze VIP",
+    "region": "vice-city",
+    "regionName": "Starfish Island, Vice City",
+    "x": 51.88,
+    "y": 48.78,
+    "ingameCoords": [
+      600,
+      400
+    ],
+    "coords": "25.7781° N, 80.1530° W",
+    "activityType": "Enclave Privata & Residenze di Lusso",
+    "description": "L'isola privata più esclusiva di Vice City. Circondata dalle acque della baia con guardie armate all'ingresso, ville neoclassiche con piscina e motoscafi attraccati.",
+    "reward": "Supercar Parcheggiate & Bottino Gioielliere",
+    "image": "/images/vice-beach-day.jpg"
+  },
+  {
+    "id": "commercial-taco-bomb-kelly",
+    "name": "Taco Bomb Fast Food & Drive-Thru",
+    "irlName": "Taco Bell, 1620 S 6th St, Macclenny, FL",
+    "category": "commercial",
+    "categoryLabel": "Drive-Thru Fast Food & Rapina",
+    "region": "grassrivers",
+    "regionName": "Kelly County",
+    "x": 34.05,
+    "y": 39.27,
+    "ingameCoords": [
+      -5226,
+      3514
+    ],
+    "coords": "30.2700° N, 82.1200° W",
+    "activityType": "Rapina Veloce Drive-Thru",
+    "description": "Fast food messicano con corsia drive-thru. Locale periferico isolato con registratore di cassa e fuga immediata tra gli svincoli autostradali.",
+    "reward": "Incasso Notturno (,100) & Ricarica Energia",
+    "image": "/images/store-robbery.jpg"
+  },
+  {
+    "id": "commercial-alpha-gas-kelly",
+    "name": "Alpha Petroleum Highway Rest Stop",
+    "irlName": "Alpha Gas Station, 9826 FL-121, Macclenny, FL",
+    "category": "commercial",
+    "categoryLabel": "Stazione di Rifornimento Camion",
+    "region": "grassrivers",
+    "regionName": "Kelly County",
+    "x": 33.82,
+    "y": 39.05,
+    "ingameCoords": [
+      -5300,
+      3587
+    ],
+    "coords": "30.2850° N, 82.1350° W",
+    "activityType": "Punto di Sosta Camionisti & Rapina Cassa",
+    "description": "Autogrill per camionisti con doppi serbatoi di carburante, parcheggio per autoarticolati e negozio di ricambi auto.",
+    "reward": "Camion Cisterna Carburante & Cassa (,600)",
+    "image": "/images/highway-sunset.jpg"
+  },
+  {
+    "id": "infra-venetian-causeway",
+    "name": "Venetian Causeway Scenic Bridges",
+    "irlName": "Venetian Causeway, Miami Beach, FL",
+    "category": "infrastructure",
+    "categoryLabel": "Ponti Panoramici & Isole Residenziali",
+    "region": "vice-city",
+    "regionName": "Vice Bay",
+    "x": 53.71,
+    "y": 47.1,
+    "ingameCoords": [
+      1200,
+      950
+    ],
+    "coords": "25.7905° N, 80.1600° W",
+    "activityType": "Strada Panoramica a Pedaggio",
+    "description": "Serie di ponti storici ad arco che collegano le piccole isole artificiali residenziali tra la terraferma di Vice City e la spiaggia.",
+    "reward": "Punto Panoramico Tramonto Baia di Vice City",
+    "image": "/images/highway-sunset.jpg"
+  },
+  {
+    "id": "nightlife-boardwalk-ocean-beach",
+    "name": "Vice Beach Ocean Boardwalk",
+    "irlName": "Miami Beach Boardwalk, Ocean Dr, FL",
+    "category": "nightlife",
+    "categoryLabel": "Lungomare Pedonale & Fitness",
+    "region": "vice-city",
+    "regionName": "Ocean Beach",
+    "x": 55.95,
+    "y": 48.78,
+    "ingameCoords": [
+      1950,
+      400
+    ],
+    "coords": "25.7820° N, 80.1300° W",
+    "activityType": "Passeggiata a Mare & Spettacoli di Strada",
+    "description": "La celebre passeggiata pedonale in legno tra le palme e la sabbia dorata, gremita di bagnanti, pattinatori, auto decappottabili e spettacoli acrobatici.",
+    "reward": "Minigiochi Pattini a Rotelle & Spettacoli Live",
+    "image": "/images/vice-beach-day.jpg"
+  },
+  {
+    "id": "services-port-gellhorn-city-hall",
+    "name": "Port Gellhorn Municipal Civic Center",
+    "irlName": "Parker City Hall, 1001 W Park St, Panama City, FL",
+    "category": "services",
+    "categoryLabel": "Municipio & Uffici Pubblici",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 30.97,
+    "y": 40.67,
+    "ingameCoords": [
+      -6237,
+      3055
+    ],
+    "coords": "30.1305° N, 85.5990° W",
+    "activityType": "Centro Civico Municipale",
+    "description": "Sede dell'amministrazione cittadina di Port Gellhorn con archivi catastali, uffici per permessi commerciali e piazza commemorativa.",
+    "reward": "Piani Urbanistici di Port Gellhorn & Mappe Segrete",
+    "image": "/images/port-gellhorn.jpg"
+  },
+  {
+    "id": "transport-gellhorn-train-station",
+    "name": "Port Gellhorn Freight Rail Station",
+    "irlName": "Waldo Station, 14648 NE 147th Ave, Waldo, FL",
+    "category": "transport",
+    "categoryLabel": "Scalo Merci Ferroviario",
+    "region": "port-gellhorn",
+    "regionName": "Port Gellhorn",
+    "x": 29.89,
+    "y": 39.25,
+    "ingameCoords": [
+      -6589,
+      3521
+    ],
+    "coords": "29.7890° N, 82.1690° W",
+    "activityType": "Stazione Merci & Scalo Manovra Treni",
+    "description": "Scalo ferroviario storico per convogli merci pesanti che collegano le industrie pesanti di Port Gellhorn all'entroterra di Leonida.",
+    "reward": "Intercettazione Convoglio Merci con Materiali Preziosi",
+    "image": "/images/port-gellhorn.jpg"
+  },
+  {
+    "id": "hotels-carlyle-ocean-drive",
+    "name": "The Carlyle Art Déco Hotel",
+    "irlName": "The Carlyle South Beach, 1250 Ocean Dr, Miami Beach",
+    "category": "hotels",
+    "categoryLabel": "Hotel Art Déco Storico",
+    "region": "vice-city",
+    "regionName": "Vice Beach",
+    "x": 56.03,
+    "y": 47.45,
+    "ingameCoords": [
+      1975,
+      836
+    ],
+    "coords": "25.7836° N, 80.1303° W",
+    "activityType": "Hotel Storico & Ristorante Veranda",
+    "description": "Capolavoro dell'architettura Art Déco del 1939 con facciata a tre campane e accenti bianchi e turchesi. Reso leggendario nel cinema e nei classici di Vice City.",
+    "reward": "Cocktail Speciale Rinvigorente & Suite d'Epoca",
+    "image": "/images/vice-ocean-drive.jpg"
+  }
+]

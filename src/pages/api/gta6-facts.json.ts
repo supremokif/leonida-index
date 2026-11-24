@@ -20,11 +20,9 @@ export const GET: APIRoute = async ({ site }) => {
       publisher: db.releaseInfo.publisher,
       releaseDate: db.releaseInfo.releaseDate,
       releaseDateHuman: db.releaseInfo.releaseDateHuman,
-      isReleased: db.releaseInfo.isReleased,
-      statusLabel: db.releaseInfo.statusLabel,
-      currentPatch: db.releaseInfo.currentPatch,
-      metacriticScore: db.releaseInfo.metacriticScore,
-      ignScore: db.releaseInfo.ignScore,
+      preloadDate: db.releaseInfo.preloadDate,
+      preloadActive: new Date() >= new Date(db.releaseInfo.preloadDate),
+      preordersActive: true,
       platforms: db.releaseInfo.platforms,
       downloadSize: {
         ps5: db.releaseInfo.downloadSizePS5,
@@ -34,8 +32,6 @@ export const GET: APIRoute = async ({ site }) => {
       setting: db.releaseInfo.setting,
       unlockSchedule: db.releaseInfo.unlockSchedule,
     },
-    mapPoisCount: db.mapPois?.length || 0,
-    guidesCount: db.postLaunchGuides?.length || 0,
     trailersCount: db.trailers.length,
     trailers: db.trailers.map(t => ({
       number: t.number,

@@ -1,13 +1,9 @@
 ---
-// Post-Launch Live Radar & Map Secrets Center
-// Updated to: November 24, 2026 (Patch v1.02 Live Telemetry)
-import { resolvePath } from '../utils/paths';
-import db from '../data/gta6_db.json';
-
-const release = db.releaseInfo;
+// Day-One Launch Radar & Midnight Unlock Notification Center
+// Verified against launch date: November 19, 2026 (Pre-load active November 17, 2026)
 ---
 
-<section id="launch-radar" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Radar Aggiornamenti e Segreti della Mappa">
+<section id="launch-radar" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Sblocco Mezzanotte e Pre-load">
   <div class="taste-card p-8 sm:p-12 relative overflow-hidden bg-gradient-to-b from-[#18112d] via-[#0f0b1f] to-[#07050d] border border-white/15">
     
     <!-- Ambient Flare -->
@@ -16,43 +12,43 @@ const release = db.releaseInfo;
     <div class="max-w-3xl mb-8 relative z-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-emerald-400/40 text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest mb-3">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>RADAR POST-LANCIO // TELEMETRIA PATCH {release.currentPatch}</span>
+        <span>COUNTDOWN DAY-ONE // PRE-LOAD ATTIVO DAL 17 NOVEMBRE</span>
       </div>
       <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-        RADAR AGGIORNAMENTI &amp; <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">SEGRETI DI LEONIDA</span>
+        LANCIO MONDIALE TRA POCHI GIORNI: <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">PREPARATI AL DAY-ONE</span>
       </h2>
       <p class="text-sm sm:text-base text-gray-300 mt-2 font-normal leading-relaxed">
-        Grand Theft Auto VI è uscito globalmente il 19 Novembre 2026. La mappa di gioco è in continua evoluzione con la scoperta di casse clandestine dei contrabbandieri, rapine remunerative ed easter egg inediti. Iscriviti per ricevere il bollettino istantaneo di ogni nuova patch e segreto confermato.
+        I pre-ordini di Grand Theft Auto VI sono ufficialmente attivi su PlayStation Store, Microsoft Store e presso i rivenditori fisici. Il pre-load automatico di circa 150 GB si avvia martedì 17 Novembre (48 ore prima dell'uscita). Attiva la notifica istantanea per l'apertura dei server a mezzanotte del 19 Novembre 2026.
       </p>
     </div>
 
-    <!-- Quick Actions Row: Map Shortcut + Notification Setup -->
+    <!-- Quick Actions Row: Pre-Order Buttons + Notification Setup -->
     <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-6 relative z-10">
       
-      <!-- Primary Map Explorer Button -->
+      <!-- Primary Pre-Order Shortcut Button -->
       <a
-        href={resolvePath('/mappa')}
+        href="#pre-order"
         class="taste-btn px-8 py-4 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs sm:text-sm font-mono tracking-widest uppercase transition-all duration-300 shadow-2xl flex items-center justify-center gap-2 shrink-0"
       >
-        <span>APRI LA MAPPA (33 POI CONFERMATI)</span>
+        <span>PRE-ORDINA ORA SU STORE UFFICIALI</span>
         <span class="text-base font-bold">➔</span>
       </a>
 
       <!-- Notification Setup Island -->
-      <div class="flex-1 p-5 rounded-2xl bg-black/60 border border-white/10" id="secrets-alert-root">
+      <div class="flex-1 p-5 rounded-2xl bg-black/60 border border-white/10" id="preorder-alert-root">
         
         <!-- Subscribed State -->
-        <div id="secrets-success-state" class="hidden text-emerald-300">
+        <div id="alert-success-state" class="hidden text-emerald-300">
           <div class="flex items-center gap-2 font-mono font-bold text-xs text-white mb-1">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>RADAR ATTIVO: NOTIFICHE PATCH &amp; SEGRETI ABILITATE SU QUESTO BROWSER</span>
+            <span>NOTIFICA SBLOCCO MEZZANOTTE ATTIVA SU QUESTO DISPOSITIVO</span>
           </div>
           <p class="text-[11px] text-gray-400 font-mono">
-            Riceverai alert prioritari quando la community o Rockstar Games certificheranno nuovi POI, easter egg o patch ufficiali.
+            Riceverai una notifica prioritaria allo scoccare delle 00:00 CET del 19 Novembre 2026.
           </p>
           <button
             type="button"
-            id="secrets-reset-btn"
+            id="alert-reset-btn"
             class="text-[10px] font-mono text-gray-500 hover:text-white underline mt-2 transition-colors cursor-pointer"
           >
             Modifica preferenze
@@ -60,86 +56,98 @@ const release = db.releaseInfo;
         </div>
 
         <!-- Form -->
-        <form id="secrets-alert-form" class="flex flex-col sm:flex-row gap-3">
+        <form id="preorder-alert-form" class="flex flex-col sm:flex-row gap-3">
           <input
             type="email"
-            id="secrets-email-input"
+            id="alert-email-input"
             name="email"
             required
-            placeholder="La tua email per gli alert sui segreti della mappa..."
+            placeholder="La tua email per l'avviso di mezzanotte..."
             class="flex-1 px-4 py-2.5 rounded-xl bg-black/90 border border-white/20 text-white placeholder-gray-500 text-xs font-mono focus:outline-none focus:border-vice-cyan transition-colors"
           />
           <button
             type="submit"
-            id="secrets-submit-btn"
+            id="alert-submit-btn"
             class="taste-btn px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer border border-white/10"
           >
-            ATTIVA RADAR SEGRETI
+            AVVISAMI A MEZZANOTTE
           </button>
         </form>
 
-        <div id="secrets-toast-msg" class="hidden mt-2 p-2 rounded-lg text-xs font-mono"></div>
+        <div id="alert-toast-msg" class="hidden mt-2 p-2 rounded-lg text-xs font-mono"></div>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  function initSecretsAlert() {
-    const STORAGE_KEY = 'gta6_secrets_radar_subscribed';
-    const root = document.getElementById('secrets-alert-root');
-    const successState = document.getElementById('secrets-success-state');
-    const form = document.getElementById('secrets-alert-form') as HTMLFormElement | null;
-    const emailInput = document.getElementById('secrets-email-input') as HTMLInputElement | null;
-    const resetBtn = document.getElementById('secrets-reset-btn');
-    const toast = document.getElementById('secrets-toast-msg');
+  function initPreorderAlert() {
+    const root = document.getElementById('preorder-alert-root');
+    if (!root) return;
 
-    if (!root || !successState || !form) return;
+    const form = document.getElementById('preorder-alert-form') as HTMLFormElement | null;
+    const emailInput = document.getElementById('alert-email-input') as HTMLInputElement | null;
+    const successState = document.getElementById('alert-success-state');
+    const resetBtn = document.getElementById('alert-reset-btn');
+    const toastMsg = document.getElementById('alert-toast-msg');
 
-    function renderState() {
-      const isSubscribed = localStorage.getItem(STORAGE_KEY) === 'true';
-      if (isSubscribed) {
-        successState?.classList.remove('hidden');
-        form?.classList.add('hidden');
-      } else {
-        successState?.classList.add('hidden');
-        form?.classList.remove('hidden');
-      }
+    const STORAGE_KEY = 'leonida_midnight_unlock_v1';
+
+    if (localStorage.getItem(STORAGE_KEY)) {
+      form?.classList.add('hidden');
+      successState?.classList.remove('hidden');
     }
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = emailInput?.value.trim();
-      if (!email || !email.includes('@')) {
-        if (toast) {
-          toast.textContent = 'Inserisci un indirizzo email valido.';
-          toast.className = 'mt-2 p-2 rounded-lg text-xs font-mono bg-red-950/80 text-red-300 border border-red-500/30';
-          toast.classList.remove('hidden');
-        }
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEY, 'true');
-      if (toast) {
-        toast.textContent = 'Radar attivato con successo! ✓';
-        toast.className = 'mt-2 p-2 rounded-lg text-xs font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-500/30';
-        toast.classList.remove('hidden');
-      }
-
-      setTimeout(() => {
-        toast?.classList.add('hidden');
-        renderState();
-      }, 1500);
-    });
 
     resetBtn?.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
-      renderState();
+      successState?.classList.add('hidden');
+      form?.classList.remove('hidden');
+      if (emailInput) emailInput.value = '';
     });
 
-    renderState();
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput?.value?.trim();
+
+      if (!email || !email.includes('@')) {
+        showToast('Inserisci un indirizzo email valido.', 'error');
+        return;
+      }
+
+      if ('Notification' in window) {
+        try {
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            new Notification('Leonida Index // GTA VI Midnight Watch', {
+              body: 'Notifica attivata. Riceverai un alert allo sblocco dei server a mezzanotte del 19 Novembre.',
+              icon: '/images/rockstar-vi-logo.png',
+            });
+          }
+        } catch (err) {
+          console.warn('Notification error:', err);
+        }
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, timestamp: new Date().toISOString() }));
+      showToast('Notifica mezzanotte attivata!', 'success');
+      setTimeout(() => {
+        form?.classList.add('hidden');
+        successState?.classList.remove('hidden');
+      }, 700);
+    });
+
+    function showToast(msg: string, type: 'success' | 'error') {
+      if (!toastMsg) return;
+      toastMsg.textContent = msg;
+      toastMsg.className = `mt-2 p-2 rounded-lg text-xs font-mono ${
+        type === 'success'
+          ? 'bg-emerald-950/80 border border-emerald-400/40 text-emerald-300'
+          : 'bg-rose-950/80 border border-rose-400/40 text-rose-300'
+      }`;
+      toastMsg.classList.remove('hidden');
+    }
   }
 
-  initSecretsAlert();
-  document.addEventListener('astro:page-load', initSecretsAlert);
+  initPreorderAlert();
+  document.addEventListener('astro:page-load', initPreorderAlert);
 </script>

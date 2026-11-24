@@ -14,10 +14,10 @@
       <span>DIAGNOSTICA SSD CONSOLE // REQUISITI I/O GTA VI</span>
     </div>
     <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase">
-      LA TUA CONSOLE È PRONTA PER <span class="bg-gradient-to-r from-vice-pink to-vice-cyan bg-clip-text text-transparent">L'INSTALLAZIONE</span>?
+      LA TUA CONSOLE È PRONTA PER IL <span class="bg-gradient-to-r from-vice-pink to-vice-cyan bg-clip-text text-transparent">PRE-LOAD</span>?
     </h2>
     <p class="text-sm text-gray-300 mt-2 font-normal leading-relaxed">
-      Verifica in tempo reale lo spazio residuo del tuo SSD console per accogliere le dimensioni di GTA VI e della patch v1.02 ed evitare blocchi del sistema.
+      Verifica in tempo reale lo spazio residuo del tuo SSD console per accogliere le dimensioni di un titolo open-world di nuova generazione ed evitare blocchi al momento del download.
     </p>
   </div>
 
@@ -81,10 +81,10 @@
   <div class="p-6 sm:p-8 rounded-3xl bg-[#0e0a1a] border border-white/[0.1] shadow-2xl mb-8 relative z-10">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
       <div>
-        <span class="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider block">VERDETTO SPAZIO DISCO</span>
+        <span class="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider block">VERDETTO MEMORIA PRE-LOAD</span>
         <div id="calc-status-badge" class="mt-1.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-emerald-950/80 border border-emerald-500 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="calc-status-text">SPAZIO SUFFICIENTE PER L'INSTALLAZIONE</span>
+          <span id="calc-status-text">SPAZIO SUFFICIENTE PER IL PRE-LOAD</span>
         </div>
       </div>
       <div class="sm:text-right">
@@ -102,13 +102,13 @@
       
       <div class="w-full h-5 rounded-xl bg-[#07050d] overflow-hidden flex border border-white/[0.1] p-[2px] shadow-inner">
         <div id="bar-used" class="h-full bg-slate-600 rounded-l-lg transition-all duration-300" style="width: 52%;" title="Giochi Già Installati"></div>
-        <div id="bar-gta" class="h-full bg-gradient-to-r from-vice-pink to-vice-orange transition-all duration-300 shadow-[0_0_10px_rgba(255,0,122,0.8)]" style="width: 25%;" title="GTA VI & Patch v1.02 (~150-155 GB)"></div>
+        <div id="bar-gta" class="h-full bg-gradient-to-r from-vice-pink to-vice-orange transition-all duration-300 shadow-[0_0_10px_rgba(255,0,122,0.8)]" style="width: 25%;" title="Pre-load GTA VI (~150-155 GB)"></div>
         <div id="bar-free" class="h-full bg-emerald-500 rounded-r-lg transition-all duration-300 shadow-[0_0_10px_rgba(16,185,129,0.8)]" style="width: 23%;" title="Spazio Libero"></div>
       </div>
 
       <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-gray-300 mt-4">
         <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-md bg-slate-600 inline-block"></span> Altri Giochi</span>
-        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-md bg-gradient-to-r from-vice-pink to-vice-orange inline-block"></span> GTA VI &amp; Patch v1.02 (~150-155 GB)</span>
+        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-md bg-gradient-to-r from-vice-pink to-vice-orange inline-block"></span> GTA VI Pre-load (~150 GB PS5 / ~155 GB Xbox)</span>
         <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-md bg-emerald-500 inline-block"></span> Spazio Libero Rimanente</span>
       </div>
     </div>
@@ -193,7 +193,7 @@
         }
         if (statusBadge && statusText) {
           statusBadge.className = 'mt-1.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-emerald-950/80 border border-emerald-500 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.3)]';
-          statusText.textContent = 'SPAZIO AMPIAMENTE SUFFICIENTE PER L\'INSTALLAZIONE';
+          statusText.textContent = 'SPAZIO AMPIAMENTE SUFFICIENTE PER IL PRE-LOAD';
         }
       } else if (remaining >= 0) {
         if (remainingVal) {

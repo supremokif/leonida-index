@@ -1,10 +1,7 @@
 ---
-// Rockstar Games Official Hero Section - Worldwide Post-Launch Celebration
+// Rockstar Games Official Hero Section with Live Countdown Timer
 import { resolvePath } from '../utils/paths';
 import ViralShareBar from './ViralShareBar.astro';
-import db from '../data/gta6_db.json';
-
-const release = db.releaseInfo;
 ---
 
 <section id="hero-section" data-enter class="relative w-full min-h-[90vh] sm:min-h-[95vh] flex flex-col items-center justify-between overflow-hidden bg-black text-white select-none">
@@ -23,27 +20,20 @@ const release = db.releaseInfo;
   <!-- Top Spacing -->
   <div class="pt-8 relative z-10"></div>
 
-  <!-- Center Content: Logo, Tagline, Post-Launch Celebration Banner, CTAs -->
+  <!-- Center Content: Logo, Tagline, Live Countdown, CTAs -->
   <div class="relative z-10 px-4 py-8 flex flex-col items-center text-center max-w-4xl mx-auto">
-    
-    <!-- Top System Live Badge -->
-    <div class="mb-4 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/85 border border-emerald-400/40 text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-widest backdrop-blur-xl shadow-[0_0_20px_rgba(16,185,129,0.25)]">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span data-i18n="hero.server_status">● SERVER ROCKSTAR ONLINE // PATCH 1.02 ATTIVA // 60 FPS PSSR SU PS5 PRO</span>
-    </div>
-
     <!-- Official VI Logo from rockstargames.com -->
-    <div class="w-full max-w-xs sm:max-w-md mb-4 transform hover:scale-105 transition-transform duration-500">
+    <div class="w-full max-w-xs sm:max-w-md mb-6 transform hover:scale-105 transition-transform duration-500">
       <img
         src={resolvePath('/images/rockstar-vi-logo.png')}
         alt="Grand Theft Auto VI"
-        class="w-full h-auto max-h-52 object-contain drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)] mx-auto"
+        class="w-full h-auto max-h-56 object-contain drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)] mx-auto"
       />
     </div>
 
-    <!-- Official Post-Launch Headline -->
-    <div data-i18n="hero.launch_headline" class="text-xs sm:text-base font-mono font-black tracking-[0.3em] uppercase text-white/95 mb-2 drop-shadow bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">
-      DISPONIBILE ORA IN TUTTO IL MONDO
+    <!-- Official Date Tagline -->
+    <div data-i18n="hero.coming_date" class="text-xs sm:text-base font-mono font-bold tracking-[0.3em] uppercase text-white/90 mb-2 drop-shadow">
+      IN ARRIVO IL 19 NOVEMBRE 2026
     </div>
 
     <!-- Official Rockstar Synopsis Quote -->
@@ -51,110 +41,150 @@ const release = db.releaseInfo;
       Vice City, USA. Jason e Lucia sanno bene che la fortuna non è mai dalla loro parte. Ma quando un colpo apparentemente facile va storto, si ritrovano catapultati nel lato più oscuro e pericoloso del luogo più soleggiato d'America.
     </p>
 
-    <!-- Post-Launch Critical Acclaim & Live Status Card -->
-    <div class="taste-card mb-8 p-5 sm:p-7 rounded-3xl bg-black/85 border border-white/20 backdrop-blur-2xl shadow-[0_0_40px_rgba(0,0,0,0.95)] w-full max-w-2xl mx-auto" id="launch-celebration-card">
-      
-      <!-- Card Top Bar: Global Release Milestone -->
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10 text-[10px] font-mono">
+    <!-- Interactive Live Real-Time Countdown to Worldwide Launch -->
+    <div class="taste-card mb-8 p-4 sm:p-6 rounded-3xl bg-black/80 border border-white/15 backdrop-blur-2xl shadow-[0_0_35px_rgba(0,0,0,0.9)] w-full max-w-xl mx-auto" id="launch-countdown">
+      <div class="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/10 text-[10px] font-mono">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span data-i18n="hero.milestone_title" class="font-bold tracking-[0.2em] text-[#fdb813] uppercase">
-            LANCIO MONDIALE CONFERMATO • 19 NOVEMBRE 2026
-          </span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="hero.countdown_title" class="font-bold tracking-[0.2em] text-[#fdb813] uppercase">CONTO ALLA ROVESCIA AL LANCIO MONDIALE</span>
         </div>
-        <span class="text-emerald-400 font-bold uppercase tracking-wider">{release.currentPatch}</span>
+        <span class="text-gray-400 font-semibold">19 NOV 2026 // 00:00 CET</span>
       </div>
 
-      <!-- Critical Acclaim Numbers Grid -->
-      <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
-        <!-- Metacritic Score -->
-        <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center shadow-inner group hover:border-[#fdb813]/40 transition-colors">
-          <span class="text-2xl sm:text-4xl font-black font-mono text-[#fdb813] tracking-tight">98</span>
-          <span class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-gray-300 mt-1">METACRITIC</span>
-          <span class="text-[8px] font-mono text-gray-500 hidden sm:block">Universal Acclaim</span>
+      <!-- 4 Numeric Blocks -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+        <!-- Days -->
+        <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center shadow-inner">
+          <span id="hero-cd-days" class="text-2xl sm:text-4xl font-black font-mono text-white tracking-tight">---</span>
+          <span data-i18n="hero.days" class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 mt-1">GIORNI</span>
         </div>
-
-        <!-- IGN Masterpiece -->
-        <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center shadow-inner group hover:border-vice-pink/40 transition-colors">
-          <span class="text-2xl sm:text-4xl font-black font-mono text-vice-pink tracking-tight">10/10</span>
-          <span class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-gray-300 mt-1">IGN REVIEW</span>
-          <span class="text-[8px] font-mono text-gray-500 hidden sm:block">Capolavoro Assoluto</span>
+        <!-- Hours -->
+        <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center shadow-inner">
+          <span id="hero-cd-hours" class="text-2xl sm:text-4xl font-black font-mono text-white tracking-tight">--</span>
+          <span data-i18n="hero.hours" class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 mt-1">ORE</span>
         </div>
-
-        <!-- GOTY 2026 Status -->
-        <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center shadow-inner group hover:border-vice-cyan/40 transition-colors">
-          <span class="text-2xl sm:text-4xl font-black font-mono text-vice-cyan tracking-tight">GOTY</span>
-          <span class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-gray-300 mt-1">GIOCO DELL'ANNO</span>
-          <span class="text-[8px] font-mono text-gray-500 hidden sm:block">Unanimità Critica</span>
+        <!-- Minutes -->
+        <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center shadow-inner">
+          <span id="hero-cd-minutes" class="text-2xl sm:text-4xl font-black font-mono text-white tracking-tight">--</span>
+          <span data-i18n="hero.minutes" class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 mt-1">MINUTI</span>
+        </div>
+        <!-- Seconds -->
+        <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.04] border border-[#fdb813]/30 flex flex-col items-center shadow-[0_0_15px_rgba(253,184,19,0.15)]">
+          <span id="hero-cd-seconds" class="text-2xl sm:text-4xl font-black font-mono text-[#fdb813] tracking-tight">--</span>
+          <span data-i18n="hero.seconds" class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-[#fdb813] mt-1">SECONDI</span>
         </div>
       </div>
 
-      <!-- Live Server Footnote -->
-      <div class="mt-4 pt-3 flex items-center justify-between text-[10px] font-mono text-gray-400 px-1 border-t border-white/[0.06]">
-        <span class="flex items-center gap-1.5 text-gray-300">
+      <div class="mt-3 pt-2 flex items-center justify-between text-[9px] font-mono text-gray-400 px-1">
+        <span data-i18n="hero.unlock_label">SBLOCCO ORE 00:00 (FUSO ORARIO ITALIANO)</span>
+        <span class="text-emerald-400 font-bold flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span>DISPONIBILE SU PLAYSTATION 5, PS5 PRO &amp; XBOX SERIES X|S</span>
+          <span data-i18n="hero.sync_active">SINCRONIZZAZIONE ATTIVA</span>
         </span>
-        <span class="text-emerald-400 font-bold uppercase">GIOCA ORA</span>
       </div>
     </div>
 
     <!-- Viral Community Share Bar -->
-    <ViralShareBar title="CONDIVIDI IL LANCIO MONDIALE DI GTA VI" />
+    <ViralShareBar />
 
-    <!-- CTAs: Explore Interactive Map & View 100% Guides -->
-    <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+    <!-- CTAs: Explore Interactive Map, Pre-Order Now & Watch Trailer -->
+    <div class="flex flex-wrap items-center justify-center gap-3.5 mb-8">
       <a
         href={resolvePath('/mappa')}
-        data-i18n="hero.cta_map"
-        class="taste-btn px-8 py-4 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs sm:text-sm font-mono tracking-widest uppercase shadow-2xl flex items-center gap-2 transition-all duration-300 hover:scale-105"
+        class="taste-btn inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-vice-pink via-[#fdb813] to-vice-cyan text-white font-black text-xs sm:text-sm font-mono tracking-widest uppercase shadow-[0_0_25px_rgba(0,240,255,0.3)] hover:opacity-95"
       >
-        <span>ESPLORA LA MAPPA INTERATTIVA (33+ POI)</span>
-        <span class="text-base font-bold">➔</span>
+        <span>🗺️</span>
+        <span>ESPLORA LA MAPPA INTERATTIVA</span>
       </a>
-
       <a
-        href="#guide-post-lancio"
-        data-i18n="hero.cta_guides"
-        class="taste-btn inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-black/80 hover:bg-white/10 text-white font-bold text-xs sm:text-sm font-mono tracking-widest uppercase border border-white/20 hover:border-white backdrop-blur-md transition-all duration-200"
+        href="#pre-order"
+        data-i18n="hero.cta_preorder"
+        class="taste-btn px-7 py-4 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs sm:text-sm font-mono tracking-widest uppercase shadow-2xl"
       >
-        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-        </svg>
-        <span>GUIDE &amp; STRATEGIE 100%</span>
+        PRE-ORDINA ORA
+      </a>
+      <a
+        href="#trailer"
+        class="taste-btn inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-black/80 hover:bg-white/10 text-white font-bold text-xs sm:text-sm font-mono tracking-widest uppercase border border-white/20 hover:border-white backdrop-blur-md"
+      >
+        <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span data-i18n="hero.cta_trailer">GUARDA IL TRAILER 1</span>
       </a>
     </div>
 
-    <!-- Official Platforms & "Plays Best On PS5 Pro" Badge -->
+    <!-- Official Platforms & "Plays Best On PS5" Badge -->
     <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-gray-300">
       <div class="flex items-center gap-4">
         <span class="tracking-widest uppercase font-bold text-white">PlayStation® 5</span>
         <span class="text-gray-600">•</span>
-        <span class="tracking-widest uppercase font-bold text-white">PS5 Pro Enhanced</span>
-        <span class="text-gray-600">•</span>
         <span class="tracking-widest uppercase font-bold text-white">Xbox Series X|S</span>
       </div>
       
-      <!-- Plays Best On PS5 Pro Badge -->
-      <div class="flex items-center gap-2 px-3 py-1 rounded bg-black/70 border border-emerald-400/30 backdrop-blur-md">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-[10px] font-mono tracking-wider text-gray-400">OTTIMIZZATO</span>
-        <span class="text-[11px] font-bold text-white">4K 60FPS CON PSSR</span>
+      <!-- Plays Best On PS5 Badge -->
+      <div class="flex items-center gap-2 px-3 py-1 rounded bg-black/70 border border-white/15 backdrop-blur-md">
+        <span data-i18n="hero.plays_best_label" class="text-[10px] font-mono tracking-wider text-gray-400">OTTIMIZZATO PER</span>
+        <span class="text-[11px] font-bold text-white">PLAYSTATION 5</span>
       </div>
     </div>
   </div>
 
   <!-- Bottom Scroll Bar -->
   <a
-    href="#guide-post-lancio"
+    href="#trailer"
     class="relative z-10 pb-6 flex flex-col items-center text-gray-500 hover:text-white transition-colors cursor-pointer group select-none"
     aria-label="Scorri ai contenuti successivi"
   >
-    <span class="text-[10px] font-mono tracking-[0.25em] uppercase mb-1.5 group-hover:text-[#fdb813] transition-colors">
-      SCORRI PER LE GUIDE E LA MAPPA
+    <span data-i18n="hero.scroll_label" class="text-[10px] font-mono tracking-[0.25em] uppercase mb-1.5 group-hover:text-[#fdb813] transition-colors">
+      SCORRI PER ALTRI CONTENUTI
     </span>
     <svg class="w-4 h-4 animate-bounce text-gray-400 group-hover:text-[#fdb813] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
     </svg>
   </a>
 </section>
+
+<script>
+  function initLaunchCountdown() {
+    // Official Launch Target: November 19, 2026 at 00:00:00 CET (UTC+1)
+    const targetDate = new Date('2026-11-19T00:00:00+01:00').getTime();
+
+    const daysEl = document.getElementById('hero-cd-days');
+    const hoursEl = document.getElementById('hero-cd-hours');
+    const minutesEl = document.getElementById('hero-cd-minutes');
+    const secondsEl = document.getElementById('hero-cd-seconds');
+
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    function update() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl!.textContent = '00';
+        hoursEl!.textContent = '00';
+        minutesEl!.textContent = '00';
+        secondsEl!.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      daysEl!.textContent = days.toString().padStart(3, '0');
+      hoursEl!.textContent = hours.toString().padStart(2, '0');
+      minutesEl!.textContent = minutes.toString().padStart(2, '0');
+      secondsEl!.textContent = seconds.toString().padStart(2, '0');
+    }
+
+    update();
+    const interval = setInterval(update, 1000);
+
+    // Clean up interval on Astro page navigation if needed
+    document.addEventListener('astro:before-swap', () => clearInterval(interval), { once: true });
+  }
+
+  initLaunchCountdown();
+  document.addEventListener('astro:page-load', initLaunchCountdown);
+</script>

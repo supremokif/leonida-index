@@ -1,42 +1,81 @@
 ---
 // Interactive Exploration & Diagnostics Hub Showcase
-// Links the two flagship utility applications of Leonida Index directly from the homepage.
+// Links the three flagship utility applications of Leonida Index directly from the homepage.
 import { resolvePath } from '../utils/paths';
 import db from '../data/gta6_db.json';
+import poisData from '../data/leonida_pois.json';
 
 const totalCollectibles = db.locations.reduce((acc, r) => acc + r.collectibles.length, 0);
+const totalPois = poisData.length;
 ---
 
 <section id="interactive-tools" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Strumenti Interattivi Leonida">
   <!-- Section Title -->
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10">
     <div>
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-vice-pink/40 text-[11px] font-mono font-bold text-vice-pink uppercase tracking-widest mb-3">
-        <span class="w-2 h-2 rounded-full bg-vice-pink animate-pulse"></span>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-300 uppercase tracking-widest mb-3">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
         <span>UTILITY WEB-APP // STRUMENTI INTERATTIVI VERIFICATI</span>
       </div>
       <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-        HUB ESPLORATIVO &amp; <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">DIAGNOSTICA</span>
+        HUB CARTOGRAFICO &amp; <span class="bg-gradient-to-r from-vice-pink via-[#fdb813] to-vice-cyan bg-clip-text text-transparent">DIAGNOSTICA</span>
       </h2>
       <p class="text-sm sm:text-base text-gray-300 mt-2 max-w-2xl font-normal leading-relaxed">
-        Applicazioni interattive integrate nel portale: traccia il completamento 100% dello Stato di Leonida e calcola lo spazio residuo per GTA VI e la patch v1.02.
+        Tre applicazioni interattive indipendenti: naviga la cartografia satellitare HD dello Stato di Leonida, compila la checklist del Trailer 1 e calcola i requisiti SSD per la tua console.
       </p>
     </div>
 
     <div class="flex items-center gap-2 text-xs font-mono text-gray-400">
-      <span>2 WEB-APP INDIPENDENTI</span>
+      <span>3 WEB-APP INDIPENDENTI</span>
       <span>•</span>
       <span class="text-emerald-400 font-bold">100% GRATUITE</span>
     </div>
   </div>
 
-  <!-- 2-Card Grid -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <!-- 3-Card Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     
-    <!-- Tool 1: Tracker Esplorativo -->
+    <!-- Tool 1: Mappa Reale Satellitare -->
+    <a
+      href={resolvePath('/mappa')}
+      class="taste-card group p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative border border-white/15 hover:border-cyan-400/60 transition-all duration-300 bg-gradient-to-b from-[#0c0919] to-black"
+    >
+      <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/15 rounded-full blur-[80px] pointer-events-none"></div>
+
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-[10px] uppercase tracking-widest border border-cyan-400/40">
+            {totalPois} ATTIVITÀ &amp; POI
+          </span>
+          <span class="text-xs font-mono text-gray-400">SATELLITE HD</span>
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-cyan-300 transition-colors uppercase mb-3">
+          MAPPA SATELLITARE INTERATTIVA
+        </h3>
+
+        <p class="text-xs text-gray-300 leading-relaxed font-normal mb-6">
+          Cartografia satellitare completa di Leonida: pan &amp; zoom fluido, 52 POI con coordinate GPS in tempo reale, controparti reali Miami Beach e salvataggio dei luoghi scoperti.
+        </p>
+
+        <!-- Feature Tags -->
+        <div class="flex flex-wrap gap-1.5 text-[10px] font-mono mb-6">
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Pan &amp; Zoom Fluido</span>
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Filtro 7 Categorie</span>
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Coordinate GPS</span>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+        <span class="text-gray-400 group-hover:text-white transition-colors">Apri Mappa Satellitare</span>
+        <span class="text-cyan-400 font-bold group-hover:translate-x-1 transition-transform">ESPLORA ➔</span>
+      </div>
+    </a>
+
+    <!-- Tool 2: Tracker Esplorativo -->
     <a
       href={resolvePath('/tracker')}
-      class="taste-card group p-8 sm:p-10 flex flex-col justify-between overflow-hidden relative border border-white/15 hover:border-vice-pink/50 transition-all duration-300"
+      class="taste-card group p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative border border-white/15 hover:border-vice-pink/50 transition-all duration-300 bg-gradient-to-b from-[#0c0919] to-black"
     >
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-vice-pink/15 rounded-full blur-[80px] pointer-events-none"></div>
 
@@ -45,65 +84,65 @@ const totalCollectibles = db.locations.reduce((acc, r) => acc + r.collectibles.l
           <span class="px-3 py-1 rounded-full bg-vice-pink/20 text-vice-pink font-mono font-bold text-[10px] uppercase tracking-widest border border-vice-pink/40">
             {totalCollectibles} PUNTI DI INTERESSE
           </span>
-          <span class="text-xs font-mono text-gray-400">LOCAL STORAGE PRIVACY</span>
+          <span class="text-xs font-mono text-gray-400">LOCAL STORAGE</span>
         </div>
 
-        <h3 class="text-2xl sm:text-3xl font-black text-white group-hover:text-vice-pink transition-colors uppercase mb-3">
+        <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-vice-pink transition-colors uppercase mb-3">
           TRACKER ESPLORATIVO LEONIDA
         </h3>
 
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal mb-6">
-          Dossier interattivo completo per spuntare in tempo reale gli scorci urbani, le autostrade oceaniche e le paludi dello Stato di Leonida confermati nel Trailer 1. Salva i progressi direttamente nel tuo browser.
+        <p class="text-xs text-gray-300 leading-relaxed font-normal mb-6">
+          Dossier per spuntare in tempo reale scorci urbani, autostrade oceaniche e paludi confermate nel Trailer 1. Salva i progressi direttamente nel browser senza cookie.
         </p>
 
         <!-- Feature Tags -->
-        <div class="flex flex-wrap gap-2 text-[11px] font-mono mb-6">
-          <span class="px-2.5 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Filtro per 5 Regioni</span>
-          <span class="px-2.5 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Barra Percentuale Live</span>
-          <span class="px-2.5 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Fonti Trailer 1</span>
+        <div class="flex flex-wrap gap-1.5 text-[10px] font-mono mb-6">
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Filtro 6 Regioni</span>
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Barra Progresso</span>
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Fonti Trailer 1</span>
         </div>
       </div>
 
       <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-        <span class="text-gray-400 group-hover:text-white transition-colors">Apri Tracker Interattivo</span>
-        <span class="text-vice-pink font-bold group-hover:translate-x-1 transition-transform">AVVIA APPLICAZIONE ➔</span>
+        <span class="text-gray-400 group-hover:text-white transition-colors">Apri Tracker Checklist</span>
+        <span class="text-vice-pink font-bold group-hover:translate-x-1 transition-transform">AVVIA ➔</span>
       </div>
     </a>
 
-    <!-- Tool 2: Calcolatore Spazio SSD -->
+    <!-- Tool 3: Calcolatore Spazio SSD -->
     <a
       href={resolvePath('/storage-calculator')}
-      class="taste-card group p-8 sm:p-10 flex flex-col justify-between overflow-hidden relative border border-white/15 hover:border-vice-cyan/50 transition-all duration-300"
+      class="taste-card group p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative border border-white/15 hover:border-[#fdb813]/50 transition-all duration-300 bg-gradient-to-b from-[#0c0919] to-black"
     >
-      <div class="absolute -right-16 -top-16 w-56 h-56 bg-vice-cyan/15 rounded-full blur-[80px] pointer-events-none"></div>
+      <div class="absolute -right-16 -top-16 w-56 h-56 bg-amber-500/15 rounded-full blur-[80px] pointer-events-none"></div>
 
       <div>
         <div class="flex items-center justify-between gap-2 mb-4">
-          <span class="px-3 py-1 rounded-full bg-vice-cyan/20 text-vice-cyan font-mono font-bold text-[10px] uppercase tracking-widest border border-vice-cyan/40">
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px] uppercase tracking-widest border border-amber-400/40">
             DIAGNOSTICA CONSOLE
           </span>
-          <span class="text-xs font-mono text-gray-400">PS5 &amp; XBOX SERIES X|S</span>
+          <span class="text-xs font-mono text-gray-400">PS5 &amp; XBOX</span>
         </div>
 
-        <h3 class="text-2xl sm:text-3xl font-black text-white group-hover:text-vice-cyan transition-colors uppercase mb-3">
-          CALCOLATORE SPAZIO SSD &amp; PATCH v1.02
+        <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-amber-300 transition-colors uppercase mb-3">
+          CALCOLATORE SPAZIO SSD PRE-LOAD
         </h3>
 
-        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal mb-6">
-          Seleziona il modello esatto della tua console e i titoli attualmente installati (Warzone, GTA V, ecc.) per verificare se il tuo disco interno ha lo spazio sufficiente per ospitare l'installazione completa di GTA VI (~152 GB).
+        <p class="text-xs text-gray-300 leading-relaxed font-normal mb-6">
+          Seleziona il tuo modello di console e i giochi installati per verificare se il disco interno ha lo spazio sufficiente (~150 GB) per il pre-load di GTA VI.
         </p>
 
         <!-- Feature Tags -->
-        <div class="flex flex-wrap gap-2 text-[11px] font-mono mb-6">
-          <span class="px-2.5 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">PS5 Slim &amp; Pro 2TB</span>
-          <span class="px-2.5 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Specifiche Ufficiali Sony</span>
-          <span class="px-2.5 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Guida Heatsink M.2</span>
+        <div class="flex flex-wrap gap-1.5 text-[10px] font-mono mb-6">
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">PS5 Slim &amp; Pro 2TB</span>
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Pre-Load 150 GB</span>
+          <span class="px-2 py-1 rounded-lg bg-[#140f26] text-gray-200 border border-white/10">Guida Heatsink M.2</span>
         </div>
       </div>
 
       <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
         <span class="text-gray-400 group-hover:text-white transition-colors">Esegui Test Diagnostico</span>
-        <span class="text-vice-cyan font-bold group-hover:translate-x-1 transition-transform">CALCOLA SPAZIO ➔</span>
+        <span class="text-amber-400 font-bold group-hover:translate-x-1 transition-transform">CALCOLA ➔</span>
       </div>
     </a>
 

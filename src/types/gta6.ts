@@ -17,11 +17,6 @@ export interface ReleaseInfo {
   publisher: string;
   releaseDate: string;
   releaseDateHuman: string;
-  isReleased: boolean;
-  statusLabel: string;
-  currentPatch: string;
-  metacriticScore: string;
-  ignScore: string;
   preloadDate: string;
   preloadDateHuman: string;
   platforms: string[];
@@ -133,40 +128,10 @@ export interface HardwareDeal {
   storageCapacityGb: number;
 }
 
-export interface MapPoi {
-  id: string;
-  name: string;
-  category: 'districts' | 'collectibles' | 'activities' | 'services' | 'wildlife';
-  categoryLabel: string;
-  region: string;
-  regionName: string;
-  x: number;
-  y: number;
-  coords: string;
-  description: string;
-  reward: string;
-  image: string;
-}
-
-export interface PostLaunchGuide {
-  id: string;
-  title: string;
-  category: string;
-  readTime: string;
-  badge: string;
-  summary: string;
-  keySteps: string[];
-  image: string;
-  author: string;
-  lastUpdated: string;
-}
-
 export interface GTA6Database {
   releaseInfo: ReleaseInfo;
   trailers: Trailer[];
   locations: LocationRegion[];
   protagonists: Protagonist[];
   hardwareDeals: HardwareDeal[];
-  mapPois: MapPoi[];
-  postLaunchGuides: PostLaunchGuide[];
 }

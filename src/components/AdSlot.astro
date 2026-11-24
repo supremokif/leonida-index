@@ -1,6 +1,6 @@
 ---
 // Editorial Partner & Ad Slot Component
-// Displays real editorial sponsorship and post-launch notices when ad units are pending, and renders Google AdSense when clientAdUnit is configured.
+// Displays real editorial sponsorship and pre-load notices when ad units are pending, and renders Google AdSense when clientAdUnit is configured.
 import { resolvePath } from '../utils/paths';
 
 interface Props {
@@ -45,21 +45,21 @@ if (format === 'leaderboard') {
           <div class="flex items-center gap-2 mb-0.5">
             <span class="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              DISPONIBILE ORA // PATCH v1.02 ATTIVA
+              DAY-ONE IN ARRIVO // 19 NOV 2026
             </span>
           </div>
           <p class="text-xs text-gray-300 font-normal leading-snug">
-            Grand Theft Auto VI è disponibile in tutto il mondo. Consulta la mappa interattiva (33 POI) e le guide strategiche 100%.
+            Pre-load attivo da martedì 17 Novembre (~150 GB). Verifica i requisiti del tuo disco prima dello sblocco.
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2.5 shrink-0 z-10 w-full sm:w-auto justify-end">
         <a
-          href={resolvePath('/mappa')}
-          class="taste-btn px-4 py-2 rounded-xl bg-white hover:bg-[#fdb813] text-black text-xs font-mono font-black uppercase tracking-wider transition-all"
+          href={resolvePath('/storage-calculator')}
+          class="taste-btn px-4 py-2 rounded-xl bg-white hover:bg-vice-cyan text-black text-xs font-mono font-black uppercase tracking-wider transition-all"
         >
-          MAPPA LEONIDA &rarr;
+          TEST SSD CONSOLE &rarr;
         </a>
       </div>
     </div>
