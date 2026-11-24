@@ -5,6 +5,7 @@ import AdSlot from '../components/AdSlot.astro';
 import poisData from '../data/leonida_pois.json';
 
 const pois = poisData;
+const totalCount = pois.length;
 const hotelsCount = pois.filter(p => p.category === 'hotels').length;
 const commercialCount = pois.filter(p => p.category === 'commercial').length;
 const nightlifeCount = pois.filter(p => p.category === 'nightlife').length;
@@ -12,11 +13,12 @@ const transportCount = pois.filter(p => p.category === 'transport').length;
 const servicesCount = pois.filter(p => p.category === 'services').length;
 const natureCount = pois.filter(p => p.category === 'nature').length;
 const infraCount = pois.filter(p => p.category === 'infrastructure').length;
+const residentialCount = pois.filter(p => p.category === 'residential').length;
 ---
 
 <BaseLayout
   title="Mappa Interattiva GTA 6: Stato di Leonida Satellitare, Attività & POI | Leonida Hub"
-  description="Mappa cartografica satellitare ad alta risoluzione dello Stato di Leonida di Grand Theft Auto VI. Esplora 52 attività e punti di interesse verificati: Vice City, The Keys, paludi Grassrivers, Port Gellhorn, Ambrosia e Monte Kalaga con coordinate GPS e tracciamento scoperte."
+  description="Mappa cartografica satellitare e radar ad alta definizione dello Stato di Leonida di Grand Theft Auto VI. Esplora 695 attività e punti di interesse verificati della community: Vice City, The Keys, paludi Grassrivers, Port Gellhorn, Ambrosia e Monte Kalaga."
   canonicalPath="/mappa"
   breadcrumbs={[{ name: 'Mappa Interattiva Leonida', url: '/mappa' }]}
 >
@@ -24,46 +26,50 @@ const infraCount = pois.filter(p => p.category === 'infrastructure').length;
   <div class="max-w-5xl mx-auto text-center my-8">
     <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1b1433] border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-300 uppercase tracking-widest mb-3 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
       <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-      <span>CARTOGRAFIA SATELLITARE HD // GTA VI MAPPING PROJECT</span>
+      <span>CARTOGRAFIA COMPLETA // {totalCount} POI DELLA COMMUNITY</span>
     </div>
     
     <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight uppercase mb-4 leading-none font-sans">
-      MAPPA REALE INTERATTIVA <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">STATO DI LEONIDA</span>
+      MAPPA REALE INTERATTIVA <span class="bg-gradient-to-r from-vice-pink via-[#fdb813] to-vice-cyan bg-clip-text text-transparent">STATO DI LEONIDA</span>
     </h1>
 
     <p class="text-xs sm:text-base text-gray-300 max-w-3xl mx-auto leading-relaxed font-normal">
-      Naviga sulla mappa cartografica satellitare ufficiale della community (GTA VI Mapping Project - DuPz0r / GTAForums). Esplora le 6 regioni canoniche di Leonida: dai boulevard Art Déco di Vice City all'arcipelago corallino delle Keys, fino alle paludi delle Grassrivers, al porto industriale di Port Gellhorn e alla vetta di Monte Kalaga. Clicca sui marker per consultare le coordinate GPS, la controparte reale di Miami/Florida, il contesto di gioco e salvare i tuoi progressi.
+      Naviga sulla cartografia ufficiale ad alta risoluzione del GTA VI Mapping Project (DuPz0r, Yanis e la community di GTAForums). Passa istantaneamente dalla modalità <strong>Satellite HD</strong> alla modalità <strong>Atlas Radar</strong>: esplora 695 luoghi georeferenziati, hotel Art Déco, diner da rapinare, club, porti industriali, carceri di stato e spiagge caraibiche.
     </p>
 
     <!-- Stat Highlights Bar -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mt-6 max-w-5xl mx-auto text-left font-mono">
-      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-cyan-400/30">
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mt-6 max-w-5xl mx-auto text-left font-mono">
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-cyan-400/30">
         <span class="text-[9px] text-gray-400 uppercase tracking-widest block">HOTEL</span>
-        <span class="text-lg font-bold text-cyan-300">{hotelsCount} Luoghi</span>
+        <span class="text-base sm:text-lg font-bold text-cyan-300">{hotelsCount}</span>
       </div>
-      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-[#fdb813]/30">
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-[#fdb813]/30">
         <span class="text-[9px] text-gray-400 uppercase tracking-widest block">RAPINE</span>
-        <span class="text-lg font-bold text-[#fdb813]">{commercialCount} Colpi</span>
+        <span class="text-base sm:text-lg font-bold text-[#fdb813]">{commercialCount}</span>
       </div>
-      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-vice-pink/30">
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-vice-pink/30">
         <span class="text-[9px] text-gray-400 uppercase tracking-widest block">NIGHTLIFE</span>
-        <span class="text-lg font-bold text-vice-pink">{nightlifeCount} Club</span>
+        <span class="text-base sm:text-lg font-bold text-vice-pink">{nightlifeCount}</span>
       </div>
-      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-sky-400/30">
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-sky-400/30">
         <span class="text-[9px] text-gray-400 uppercase tracking-widest block">TRASPORTI</span>
-        <span class="text-lg font-bold text-sky-400">{transportCount} Hub</span>
+        <span class="text-base sm:text-lg font-bold text-sky-400">{transportCount}</span>
       </div>
-      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-red-400/30">
-        <span class="text-[9px] text-gray-400 uppercase tracking-widest block">SERVIZI</span>
-        <span class="text-lg font-bold text-red-400">{servicesCount} Presidi</span>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-red-400/30">
+        <span class="text-[9px] text-gray-400 uppercase tracking-widest block">POLIZIA</span>
+        <span class="text-base sm:text-lg font-bold text-red-400">{servicesCount}</span>
       </div>
-      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-emerald-400/30">
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-emerald-400/30">
         <span class="text-[9px] text-gray-400 uppercase tracking-widest block">NATURA</span>
-        <span class="text-lg font-bold text-emerald-400">{natureCount} Riserve</span>
+        <span class="text-base sm:text-lg font-bold text-emerald-400">{natureCount}</span>
       </div>
-      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-purple-400/30 col-span-2 sm:col-span-1">
-        <span class="text-[9px] text-gray-400 uppercase tracking-widest block">PONTI</span>
-        <span class="text-lg font-bold text-purple-400">{infraCount} Opere</span>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-purple-400/30">
+        <span class="text-[9px] text-gray-400 uppercase tracking-widest block">INFRASTR.</span>
+        <span class="text-base sm:text-lg font-bold text-purple-400">{infraCount}</span>
+      </div>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-indigo-400/30">
+        <span class="text-[9px] text-gray-400 uppercase tracking-widest block">VILLE VIP</span>
+        <span class="text-base sm:text-lg font-bold text-indigo-400">{residentialCount}</span>
       </div>
     </div>
   </div>
@@ -89,7 +95,7 @@ const infraCount = pois.filter(p => p.category === 'infrastructure').length;
           COME È STATA REALIZZATA LA MAPPA DI LEONIDA
         </h2>
         <p class="text-xs sm:text-sm text-gray-300 mt-2 font-normal leading-relaxed">
-          I dati cartografici di Leonida Hub integrano il lavoro del GTA VI Mapping Project coordinato su GTAForums da DuPz0r, Yanis e centinaia di ricercatori della community, basato sulla fotogrammetria dei trailer ufficiali Rockstar Games e sulle controparti reali della Florida.
+          I dati cartografici di Leonida Hub integrano il lavoro del GTA VI Mapping Project coordinato su GTAForums da DuPz0r, Yanis, RickRick, Vlad, AIWE, MartiPK e centinaia di ricercatori della community, basato sulla fotogrammetria dei trailer ufficiali Rockstar Games e sulle controparti reali della Florida.
         </p>
       </div>
 
@@ -98,24 +104,24 @@ const infraCount = pois.filter(p => p.category === 'infrastructure').length;
         <!-- Box 1 -->
         <div class="p-6 rounded-2xl bg-black/60 border border-white/10 hover:border-cyan-400/50 transition-colors">
           <div class="flex items-center justify-between mb-3 text-xs font-mono font-bold text-cyan-300 uppercase">
-            <span>SATELLITARE AD ALTA DEFINIZIONE</span>
+            <span>DOPPIA MODALITÀ SATELLITE &amp; ATLAS</span>
             <span>01</span>
           </div>
-          <h3 class="font-bold text-white text-base mb-2">Tile Satellitari Verificate</h3>
+          <h3 class="font-bold text-white text-base mb-2">Composizione a Doppio Livello HD</h3>
           <p class="text-xs text-gray-400 leading-relaxed font-normal">
-            La mappa utilizza la composizione aerea satellitare fotorealistica derivata dai rilievi topografici di Vice City e della penisola della Florida meridionale, rispecchiando fedelmente l'orientamento delle coste, dei canali e delle isole barriera.
+            Scegli tra la cartografia aerea satellitare fotorealistica e la vista Atlas Radar scura in stile menu di pausa Rockstar. Entrambe le viste mantengono allineamento e coordinate al pixel.
           </p>
         </div>
 
         <!-- Box 2 -->
         <div class="p-6 rounded-2xl bg-black/60 border border-white/10 hover:border-[#fdb813]/50 transition-colors">
           <div class="flex items-center justify-between mb-3 text-xs font-mono font-bold text-[#fdb813] uppercase">
-            <span>CORRISPONDENZA MIAMI & IRL</span>
+            <span>695 POI GEOREFERENZIATI</span>
             <span>02</span>
           </div>
-          <h3 class="font-bold text-white text-base mb-2">Controparti Reali Georeferenziate</h3>
+          <h3 class="font-bold text-white text-base mb-2">Controparti Reali di Miami &amp; Florida</h3>
           <p class="text-xs text-gray-400 leading-relaxed font-normal">
-            Ogni punto d'interesse include la corrispondenza con il luogo reale di Miami Beach, Panama City o delle Florida Keys: dal Clevelander (Ocean View Hotel) al Cardozo (Dominion Hotel), fino all'E11EVEN (NINE1NINE) e al Seven Mile Bridge.
+            Ogni punto d'interesse include la corrispondenza con il luogo reale della Florida: dal Clevelander (Ocean View Hotel) al Cardozo (Dominion Hotel), fino all'E11EVEN (NINE1NINE), a Sebring (Raceway) e al Seven Mile Bridge.
           </p>
         </div>
 

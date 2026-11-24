@@ -8,6 +8,7 @@ import InteractiveToolsShowcase from '../components/InteractiveToolsShowcase.ast
 import RockstarPillars from '../components/RockstarPillars.astro';
 import ConsoleHardwareGuide from '../components/ConsoleHardwareGuide.astro';
 import ScreenshotGallery from '../components/ScreenshotGallery.astro';
+import InteractiveLeonidaMap from '../components/InteractiveLeonidaMap.astro';
 import db from '../data/gta6_db.json';
 import { resolvePath } from '../utils/paths';
 
@@ -103,6 +104,19 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
       </div>
+    </div>
+
+    <!-- Mappa Reale Interattiva Incorporata -->
+    <div class="mb-14 w-full">
+      <InteractiveLeonidaMap />
+    </div>
+
+    <!-- Titolo Approfondimento 6 Regioni -->
+    <div class="mb-6 flex items-center justify-between">
+      <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight font-sans">
+        APPROFONDIMENTO FOTOGRAFICO DELLE 6 REGIONI CANONICHE
+      </h3>
+      <span class="text-xs font-mono text-gray-400 hidden sm:inline">6 DOSSIER TERRITORIALI</span>
     </div>
 
     <!-- 6 Photographic Region Cards -->
