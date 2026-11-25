@@ -29,7 +29,7 @@ const { fullScreenPage = false } = Astro.props;
 
 const pois: POI[] = poisData as POI[];
 
-// GTABase 5 Macro-Groups Organization
+// GTABase 5 Macro-Groups Organization with live POI counts
 const filterGroups = [
   {
     id: 'shops',
@@ -147,6 +147,7 @@ const regions = [
           type="button"
           id="btn-show-all"
           class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition-all text-center cursor-pointer border border-white/10"
+          title="Attiva tutte le categorie sulla mappa"
         >
           MOSTRA TUTTI
         </button>
@@ -154,6 +155,7 @@ const regions = [
           type="button"
           id="btn-hide-all"
           class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white font-bold transition-all text-center cursor-pointer border border-white/10"
+          title="Disattiva tutte le categorie"
         >
           NASCONDI
         </button>
@@ -161,8 +163,23 @@ const regions = [
           type="button"
           id="btn-reset-found"
           class="px-2 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 font-bold transition-all text-center cursor-pointer border border-red-500/30"
+          title="Azzera la lista dei luoghi trovati"
         >
           RESET
+        </button>
+      </div>
+
+      <!-- Primary Filter: Nascondi Trovati Toggle Button -->
+      <div class="mt-2">
+        <button
+          type="button"
+          id="btn-toggle-hide-found"
+          class="w-full px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 hover:text-white text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+          title="Filtra via dalla mappa tutti i marker già scoperti"
+        >
+          <span id="hide-found-icon">👁️</span>
+          <span id="hide-found-text">NASCONDI TROVATI</span>
+          <span id="hide-found-badge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">ATTIVO</span>
         </button>
       </div>
 
@@ -171,7 +188,7 @@ const regions = [
         <input
           type="text"
           id="gtab-search-input"
-          placeholder="Cerca luoghi, negozi, armi..."
+          placeholder="Cerca luoghi, negozi, hotel..."
           class="w-full px-3 py-2 pl-8 rounded-xl bg-black/80 border border-white/15 text-xs text-white placeholder-gray-500 font-mono focus:outline-none focus:border-cyan-400 transition-colors"
         />
         <svg class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -189,50 +206,72 @@ const regions = [
 
     <!-- Category Groups Accordion List (Scrollable) -->
     <div class="flex-1 overflow-y-auto p-3 space-y-3 font-mono text-xs scrollbar-thin scrollbar-thumb-white/10">
-      {filterGroups.map(group => (
-        <div class="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden">
-          <!-- Group Title Bar -->
-          <div class="px-3.5 py-2.5 bg-black/40 border-b border-white/10 flex items-center justify-between text-[11px] font-bold text-gray-300">
-            <span class="flex items-center gap-1.5">
-              <span>{group.icon}</span>
-              <span class="uppercase tracking-wider">{group.name}</span>
-            </span>
-          </div>
+      {filterGroups.map(group => {
+        const groupCount = group.categories.reduce((acc, c) => acc + c.count, 0);
+        return (
+          <div class="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden">
+            <!-- Collapsible Group Header -->
+            <div
+              class="gtab-group-header px-3.5 py-2.5 bg-black/40 hover:bg-black/60 border-b border-white/10 flex items-center justify-between text-[11px] font-bold text-gray-300 cursor-pointer select-none transition-colors"
+              data-group-id={group.id}
+            >
+              <div class="flex items-center gap-2">
+                <span class="gtab-group-chevron text-[10px] text-cyan-400 transition-transform duration-200 transform inline-block" id={`chevron-${group.id}`}>▼</span>
+                <span>{group.icon}</span>
+                <span class="uppercase tracking-wider text-white font-sans">{group.name}</span>
+              </div>
 
-          <!-- Group Categories -->
-          <div class="divide-y divide-white/[0.04]">
-            {group.categories.map(cat => (
-              <div
-                class="gtab-cat-row px-3.5 py-2.5 flex items-center justify-between hover:bg-white/[0.04] transition-colors cursor-pointer select-none"
-                data-category={cat.id}
-              >
-                <div class="flex items-center gap-2.5">
-                  <span
-                    class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] shadow-sm shrink-0"
-                    style={`background-color: ${cat.color}; color: #000;`}
-                  >
-                    {cat.glyph}
-                  </span>
-                  <span class="text-xs text-white font-medium">{cat.label}</span>
-                </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-mono text-gray-400 px-1.5 py-0.5 rounded bg-white/5 border border-white/10">
+                  {groupCount}
+                </span>
+                <!-- Group Eye Toggle -->
+                <button
+                  type="button"
+                  class="gtab-group-toggle-btn w-6 h-6 rounded bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer"
+                  data-group-toggle={group.id}
+                  title="Mostra / Nascondi intero gruppo"
+                >
+                  👁️
+                </button>
+              </div>
+            </div>
 
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] text-gray-400" id={`cat-count-${cat.id}`}>
-                    0/{cat.count}
-                  </span>
-                  <!-- Checkbox Switch -->
-                  <div
-                    class="gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-cyan-400 border-cyan-400 text-black active-checkbox"
-                    data-cat-toggle={cat.id}
-                  >
-                    ✓
+            <!-- Group Categories (Collapsible Body) -->
+            <div class="gtab-group-body divide-y divide-white/[0.04]" id={`group-body-${group.id}`}>
+              {group.categories.map(cat => (
+                <div
+                  class="gtab-cat-row px-3.5 py-2.5 flex items-center justify-between hover:bg-white/[0.04] transition-colors cursor-pointer select-none"
+                  data-category={cat.id}
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span
+                      class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] shadow-sm shrink-0"
+                      style={`background-color: ${cat.color}; color: #000;`}
+                    >
+                      {cat.glyph}
+                    </span>
+                    <span class="text-xs text-white font-medium">{cat.label}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] text-gray-400" id={`cat-count-${cat.id}`}>
+                      0/{cat.count}
+                    </span>
+                    <!-- Checkbox Switch -->
+                    <div
+                      class="gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-cyan-400 border-cyan-400 text-black active-checkbox"
+                      data-cat-toggle={cat.id}
+                    >
+                      ✓
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
 
     <!-- Sidebar Footer -->
@@ -305,6 +344,56 @@ const regions = [
       <span>ZOOM: <strong id="gtab-hud-zoom" class="text-white">100%</strong></span>
     </div>
 
+    <!-- Floating GTABase Control Dock Bottom-Right -->
+    <div class="absolute bottom-4 right-4 z-[500] flex flex-col gap-1.5 shadow-2xl">
+      <!-- Fullscreen Toggle -->
+      <button
+        type="button"
+        id="btn-ctrl-fullscreen"
+        title="Schermo intero (F)"
+        class="w-9 h-9 rounded-xl bg-black/85 hover:bg-[#1a1233] text-white border border-white/15 hover:border-cyan-400 flex items-center justify-center text-sm font-mono backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95"
+      >
+        ⛶
+      </button>
+      <!-- Reset View -->
+      <button
+        type="button"
+        id="btn-ctrl-reset"
+        title="Ripristina visuale (0)"
+        class="w-9 h-9 rounded-xl bg-black/85 hover:bg-[#1a1233] text-white border border-white/15 hover:border-cyan-400 flex items-center justify-center text-sm font-mono backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95"
+      >
+        ↺
+      </button>
+      <!-- Vice City Focus -->
+      <button
+        type="button"
+        id="btn-ctrl-vice-city"
+        title="Centra su Vice City"
+        class="w-9 h-9 rounded-xl bg-black/85 hover:bg-[#1a1233] text-cyan-400 border border-white/15 hover:border-cyan-400 flex items-center justify-center text-xs font-mono font-bold backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95"
+      >
+        VC
+      </button>
+      <div class="h-[1px] bg-white/15 my-0.5"></div>
+      <!-- Zoom In -->
+      <button
+        type="button"
+        id="btn-ctrl-zoomin"
+        title="Zoom In (+)"
+        class="w-9 h-9 rounded-xl bg-black/85 hover:bg-[#1a1233] text-white border border-white/15 hover:border-cyan-400 flex items-center justify-center text-base font-bold font-mono backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95"
+      >
+        +
+      </button>
+      <!-- Zoom Out -->
+      <button
+        type="button"
+        id="btn-ctrl-zoomout"
+        title="Zoom Out (−)"
+        class="w-9 h-9 rounded-xl bg-black/85 hover:bg-[#1a1233] text-white border border-white/15 hover:border-cyan-400 flex items-center justify-center text-base font-bold font-mono backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95"
+      >
+        −
+      </button>
+    </div>
+
     <!-- Leaflet Interactive Canvas Container -->
     <div id="gtab-leaflet-map" class="w-full h-full bg-[#05040a]"></div>
 
@@ -316,9 +405,92 @@ const regions = [
 
   </main>
 
+  <!-- 3. In-Map Lightbox Modal Overlay -->
+  <div
+    id="gtab-lightbox"
+    class="hidden absolute inset-0 z-[2000] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+  >
+    <div class="relative max-w-4xl w-full bg-[#0c0919] border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <!-- Lightbox Header -->
+      <div class="p-3 sm:p-4 bg-[#140f28] border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-hidden">
+          <span id="lightbox-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase shrink-0"></span>
+          <h3 id="lightbox-title" class="text-xs sm:text-sm font-bold text-white uppercase font-sans truncate"></h3>
+        </div>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-mono cursor-pointer shrink-0 transition-colors"
+          aria-label="Chiudi visualizzatore"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Lightbox Image Stage -->
+      <div class="relative flex-1 bg-black flex items-center justify-center min-h-[220px] max-h-[55vh] overflow-hidden p-2">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[50vh] object-contain rounded-lg" />
+      </div>
+
+      <!-- Lightbox Footer Info -->
+      <div class="p-3 sm:p-4 bg-[#0c0919] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-gray-300">
+        <div class="max-w-xl">
+          <div class="flex items-center gap-2 text-[11px]">
+            <span id="lightbox-irl" class="text-cyan-400 font-bold"></span>
+            <span>•</span>
+            <span id="lightbox-region" class="text-gray-400"></span>
+          </div>
+          <p id="lightbox-desc" class="text-[11px] text-gray-300 mt-1 font-sans line-clamp-2 leading-relaxed"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="lightbox-coords" class="px-2.5 py-1.5 rounded-lg bg-black/60 border border-white/15 text-cyan-300 text-[11px] font-mono"></span>
+          <button
+            type="button"
+            id="lightbox-copy-coords"
+            class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold cursor-pointer transition-colors"
+          >
+            COPIA GPS
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Safe JSON Payload -->
   <script id="gtab-pois-json" type="application/json" set:html={JSON.stringify(pois)} />
 </div>
+
+<style>
+  :global(.gtab-fullscreen-fixed) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+  :global(.leaflet-popup-content-wrapper) {
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 14px !important;
+  }
+  :global(.leaflet-popup-content) {
+    margin: 0 !important;
+    line-height: inherit !important;
+  }
+  :global(.leaflet-popup-tip) {
+    background: #0c0919 !important;
+  }
+  :global(.leaflet-container) {
+    background: #05040a !important;
+    outline: none !important;
+  }
+</style>
 
 <script>
   import L from 'leaflet';
@@ -355,6 +527,14 @@ const regions = [
     landmarks: { bg: '#f1f5f9', border: '#111827', glow: 'rgba(255,255,255,0.4)', glyph: '⭐' },
   };
 
+  const macroGroupMap: Record<string, string[]> = {
+    shops: ['commercial'],
+    properties: ['hotels', 'residential'],
+    activities: ['nightlife', 'nature'],
+    transport: ['transport', 'infrastructure'],
+    places: ['services', 'landmarks'],
+  };
+
   let globalGtabMap: L.Map | null = null;
 
   function initGtabStyleMap() {
@@ -387,6 +567,7 @@ const regions = [
       maxZoom: 3,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
+      zoomControl: false, // Replaced by our custom bottom-right control dock
       maxBounds: new L.LatLngBounds([-300, -300], [MAP_EXTENT + 300, MAP_EXTENT + 300]),
       attributionControl: false,
     });
@@ -402,6 +583,8 @@ const regions = [
 
     // LocalStorage for Found / Discovered
     const FOUND_KEY = 'gtab_found_pois_v4';
+    const HIDE_FOUND_KEY = 'gtab_hide_found_v4';
+
     function getFound(): string[] {
       try {
         const raw = localStorage.getItem(FOUND_KEY);
@@ -418,32 +601,14 @@ const regions = [
       }
     }
 
-    // UI Progress update
-    const progressText = document.getElementById('gtab-progress-text');
-    const progressFill = document.getElementById('gtab-progress-fill');
-
-    function updateCounters() {
-      const foundList = getFound();
-      const total = pois.length;
-      const foundCount = foundList.length;
-      const pct = total > 0 ? Math.round((foundCount / total) * 100) : 0;
-
-      if (progressText) progressText.textContent = `${foundCount} / ${total} (${pct}%)`;
-      if (progressFill) progressFill.style.width = `${pct}%`;
-
-      // Update per-category counters
-      Object.keys(categoryColorPalette).forEach(cat => {
-        const el = document.getElementById(`cat-count-${cat}`);
-        if (el) {
-          const catPois = pois.filter(p => p.category === cat);
-          const catFound = catPois.filter(p => foundList.includes(p.id)).length;
-          el.textContent = `${catFound}/${catPois.length}`;
-        }
-      });
+    let hideFoundState = false;
+    try {
+      hideFoundState = localStorage.getItem(HIDE_FOUND_KEY) === 'true';
+    } catch {
+      hideFoundState = false;
     }
-    updateCounters();
 
-    // Layers per category
+    // Layer groups per category
     const categoryLayers: Record<string, L.LayerGroup> = {
       commercial: L.layerGroup().addTo(map),
       hotels: L.layerGroup().addTo(map),
@@ -458,17 +623,13 @@ const regions = [
 
     const markerStore = new Map<string, { marker: L.Marker; poi: PoiItem }>();
 
-    pois.forEach(poi => {
-      const lat = (1 - (poi.y / 100)) * MAP_EXTENT;
-      const lng = (poi.x / 100) * MAP_EXTENT;
+    // Helper to generate marker HTML
+    function buildMarkerHtml(poi: PoiItem, isFound: boolean) {
       const style = categoryColorPalette[poi.category] || categoryColorPalette.landmarks;
       const isIconic = poi.isIconic || poi.category === 'hotels' || poi.category === 'nightlife' || poi.category === 'services';
       const size = isIconic ? 28 : 22;
 
-      const foundList = getFound();
-      const isFound = foundList.includes(poi.id);
-
-      const pinHtml = `
+      return `
         <div class="gtab-pin-wrapper relative flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-130 ${isFound ? 'opacity-60' : ''}" style="width: ${size}px; height: ${size}px;" data-poi-id="${poi.id}">
           <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
             <span style="font-size: ${isIconic ? '13px' : '10px'};">${style.glyph}</span>
@@ -476,31 +637,32 @@ const regions = [
           ${isFound ? '<div class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border border-white text-[8px] font-black text-white flex items-center justify-center">✓</div>' : ''}
         </div>
       `;
+    }
 
-      const pinIcon = L.divIcon({
-        html: pinHtml,
-        className: 'gtab-custom-marker',
-        iconSize: [size, size],
-        iconAnchor: [size / 2, size / 2],
-        popupAnchor: [0, -size / 2],
-      });
-
-      const marker = L.marker([lat, lng], { icon: pinIcon });
-
+    // Helper to generate popup HTML
+    function buildPopupHtml(poi: PoiItem, isFound: boolean) {
+      const style = categoryColorPalette[poi.category] || categoryColorPalette.landmarks;
       const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       const imgPath = poi.image.startsWith('http') ? poi.image : `${base}${poi.image.startsWith('/') ? poi.image : `/${poi.image}`}`;
 
-      const popupHtml = `
-        <div class="gtab-popup-box font-sans text-xs text-white" style="width: 260px; background: #0c0919; border-radius: 14px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.9);">
-          <div style="position: relative; width: 100%; height: 120px; background: #000;">
-            <img src="${imgPath}" alt="${poi.name}" style="width: 100%; height: 100%; object-fit: cover;" />
-            <div style="position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 6px; font-size: 9px; font-family: monospace; font-weight: bold; text-transform: uppercase; background: rgba(0,0,0,0.85); color: ${style.bg}; border: 1px solid rgba(255,255,255,0.15);">
-              ${poi.categoryLabel}
+      return `
+        <div class="gtab-popup-box font-sans text-xs text-white" style="width: 270px; background: #0c0919; border-radius: 14px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.9);">
+          <!-- Clickable Image Thumbnail to open In-Map Lightbox -->
+          <div class="gtab-popup-img-wrapper cursor-pointer group" data-poi-id="${poi.id}" style="position: relative; width: 100%; height: 125px; background: #000; overflow: hidden;" title="Clicca per ingrandire foto">
+            <img src="${imgPath}" alt="${poi.name}" style="width: 100%; height: 100%; object-fit: cover;" class="transition-transform duration-300 group-hover:scale-105" />
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 40%); display: flex; align-items: flex-end; justify-content: space-between; padding: 6px 8px;">
+              <span style="font-size: 9px; font-family: monospace; font-weight: bold; text-transform: uppercase; background: rgba(0,0,0,0.85); color: ${style.bg}; border: 1px solid rgba(255,255,255,0.15); padding: 2px 6px; border-radius: 4px;">
+                ${poi.categoryLabel}
+              </span>
+              <span style="font-size: 9px; font-family: monospace; color: #cbd5e1; background: rgba(0,0,0,0.7); padding: 2px 6px; border-radius: 4px; display: flex; items-center gap: 2px;">
+                🔍 INGRANDISCI
+              </span>
             </div>
-            <div style="position: absolute; bottom: 6px; right: 8px; font-size: 9px; font-family: monospace; color: #cbd5e1; background: rgba(0,0,0,0.7); padding: 1px 6px; border-radius: 4px;">
+            <div style="position: absolute; top: 6px; right: 8px; font-size: 9px; font-family: monospace; color: #cbd5e1; background: rgba(0,0,0,0.7); padding: 1px 6px; border-radius: 4px;">
               ${poi.regionName}
             </div>
           </div>
+
           <div style="padding: 12px;">
             <h4 style="font-size: 14px; font-weight: 900; text-transform: uppercase; margin: 0 0 4px; line-height: 1.2;">
               ${poi.name}
@@ -523,16 +685,181 @@ const regions = [
           </div>
         </div>
       `;
+    }
 
-      marker.bindPopup(popupHtml, { maxWidth: 280 });
+    // Build markers once and store
+    pois.forEach(poi => {
+      const lat = (1 - (poi.y / 100)) * MAP_EXTENT;
+      const lng = (poi.x / 100) * MAP_EXTENT;
+      const isIconic = poi.isIconic || poi.category === 'hotels' || poi.category === 'nightlife' || poi.category === 'services';
+      const size = isIconic ? 28 : 22;
 
-      const lyr = categoryLayers[poi.category] || categoryLayers.landmarks;
-      lyr.addLayer(marker);
+      const foundList = getFound();
+      const isFound = foundList.includes(poi.id);
+
+      const pinIcon = L.divIcon({
+        html: buildMarkerHtml(poi, isFound),
+        className: 'gtab-custom-marker',
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        popupAnchor: [0, -size / 2],
+      });
+
+      const marker = L.marker([lat, lng], { icon: pinIcon });
+      marker.bindPopup(buildPopupHtml(poi, isFound), { maxWidth: 290 });
+
       markerStore.set(poi.id, { marker, poi });
     });
 
-    // Delegated click for popup buttons
+    // Synchronize markers into layer groups based on current search & hideFoundState
+    const searchInput = document.getElementById('gtab-search-input') as HTMLInputElement | null;
+    const searchClear = document.getElementById('gtab-search-clear');
+
+    function syncMarkersToLayers() {
+      const foundList = getFound();
+      const q = searchInput?.value.trim().toLowerCase() || '';
+
+      // Clear all layer groups
+      Object.values(categoryLayers).forEach(layer => layer.clearLayers());
+
+      pois.forEach(poi => {
+        // If hideFoundState is true and marker is discovered, exclude it from canvas
+        if (hideFoundState && foundList.includes(poi.id)) {
+          return;
+        }
+
+        // If active search query, test match
+        if (q.length > 0) {
+          const match = poi.name.toLowerCase().includes(q) ||
+                        (poi.irlName && poi.irlName.toLowerCase().includes(q)) ||
+                        poi.categoryLabel.toLowerCase().includes(q) ||
+                        poi.regionName.toLowerCase().includes(q);
+          if (!match) return;
+        }
+
+        const item = markerStore.get(poi.id);
+        if (item) {
+          const lyr = categoryLayers[poi.category] || categoryLayers.landmarks;
+          lyr.addLayer(item.marker);
+        }
+      });
+
+      updateActivePinBadge();
+    }
+
+    // UI Progress updates
+    const progressText = document.getElementById('gtab-progress-text');
+    const progressFill = document.getElementById('gtab-progress-fill');
+
+    function updateCounters() {
+      const foundList = getFound();
+      const total = pois.length;
+      const foundCount = foundList.length;
+      const pct = total > 0 ? Math.round((foundCount / total) * 100) : 0;
+
+      if (progressText) progressText.textContent = `${foundCount} / ${total} (${pct}%)`;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+
+      // Update per-category counters
+      Object.keys(categoryColorPalette).forEach(cat => {
+        const el = document.getElementById(`cat-count-${cat}`);
+        if (el) {
+          const catPois = pois.filter(p => p.category === cat);
+          const catFound = catPois.filter(p => foundList.includes(p.id)).length;
+          el.textContent = `${catFound}/${catPois.length}`;
+        }
+      });
+    }
+
+    function updateActivePinBadge() {
+      const badge = document.getElementById('btn-sidebar-badge');
+      if (!badge) return;
+      let count = 0;
+      Object.entries(categoryLayers).forEach(([, layer]) => {
+        if (map.hasLayer(layer)) {
+          count += layer.getLayers().length;
+        }
+      });
+      badge.textContent = `${count}`;
+    }
+
+    // Initial population
+    syncMarkersToLayers();
+    updateCounters();
+
+    // In-Map Lightbox Controller
+    const lightboxModal = document.getElementById('gtab-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxBadge = document.getElementById('lightbox-badge');
+    const lightboxIrl = document.getElementById('lightbox-irl');
+    const lightboxRegion = document.getElementById('lightbox-region');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxCoords = document.getElementById('lightbox-coords');
+    const lightboxCopy = document.getElementById('lightbox-copy-coords') as HTMLElement | null;
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(poi: PoiItem) {
+      if (!lightboxModal) return;
+      const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+      const imgPath = poi.image.startsWith('http') ? poi.image : `${base}${poi.image.startsWith('/') ? poi.image : `/${poi.image}`}`;
+      const style = categoryColorPalette[poi.category] || categoryColorPalette.landmarks;
+
+      if (lightboxImg) {
+        lightboxImg.src = imgPath;
+        lightboxImg.alt = poi.name;
+      }
+      if (lightboxTitle) lightboxTitle.textContent = poi.name;
+      if (lightboxBadge) {
+        lightboxBadge.textContent = poi.categoryLabel;
+        lightboxBadge.style.backgroundColor = `${style.bg}25`;
+        lightboxBadge.style.color = style.bg;
+        lightboxBadge.style.border = `1px solid ${style.bg}66`;
+      }
+      if (lightboxIrl) lightboxIrl.textContent = poi.irlName ? `🏛️ ${poi.irlName}` : `📍 ${poi.regionName}`;
+      if (lightboxRegion) lightboxRegion.textContent = poi.regionName;
+      if (lightboxDesc) lightboxDesc.textContent = poi.description;
+      if (lightboxCoords) lightboxCoords.textContent = `GPS: ${poi.coords}`;
+      if (lightboxCopy) {
+        lightboxCopy.dataset.coords = `${poi.name} [GPS: ${poi.coords}]`;
+      }
+
+      lightboxModal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      lightboxModal?.classList.add('hidden');
+    }
+
+    lightboxClose?.addEventListener('click', closeLightbox);
+    lightboxModal?.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    lightboxCopy?.addEventListener('click', async () => {
+      const coords = lightboxCopy.dataset.coords;
+      if (coords) {
+        await navigator.clipboard.writeText(coords);
+        lightboxCopy.textContent = 'COPIATO!';
+        setTimeout(() => { lightboxCopy.textContent = 'COPIA GPS'; }, 1500);
+      }
+    });
+
+    // Delegated click for popup buttons (Copy GPS, Mark Found, Open Lightbox)
     map.on('popupopen', () => {
+      // Lightbox trigger from thumbnail
+      const imgWrapper = document.querySelector('.gtab-popup-img-wrapper') as HTMLElement | null;
+      if (imgWrapper) {
+        imgWrapper.addEventListener('click', () => {
+          const poiId = imgWrapper.dataset.poiId;
+          if (poiId) {
+            const poi = pois.find(p => p.id === poiId);
+            if (poi) openLightbox(poi);
+          }
+        });
+      }
+
+      // Copy GPS coords
       const copyBtn = document.querySelector('.gtab-popup-copy-btn') as HTMLElement | null;
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
@@ -545,6 +872,7 @@ const regions = [
         });
       }
 
+      // Toggle Found status
       const foundBtn = document.querySelector('.gtab-popup-found-btn') as HTMLElement | null;
       if (foundBtn) {
         foundBtn.addEventListener('click', () => {
@@ -560,36 +888,63 @@ const regions = [
           saveFound(foundList);
           updateCounters();
 
-          // Refresh marker pin icon
           const item = markerStore.get(id);
           if (item) {
             const isNowFound = foundList.includes(id);
-            const style = categoryColorPalette[item.poi.category] || categoryColorPalette.landmarks;
             const isIconic = item.poi.isIconic || item.poi.category === 'hotels';
             const size = isIconic ? 28 : 22;
-            const updatedHtml = `
-              <div class="gtab-pin-wrapper relative flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-130 ${isNowFound ? 'opacity-60' : ''}" style="width: ${size}px; height: ${size}px;" data-poi-id="${id}">
-                <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
-                  <span style="font-size: ${isIconic ? '13px' : '10px'};">${style.glyph}</span>
-                </div>
-                ${isNowFound ? '<div class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border border-white text-[8px] font-black text-white flex items-center justify-center">✓</div>' : ''}
-              </div>
-            `;
+
             item.marker.setIcon(L.divIcon({
-              html: updatedHtml,
+              html: buildMarkerHtml(item.poi, isNowFound),
               className: 'gtab-custom-marker',
               iconSize: [size, size],
               iconAnchor: [size / 2, size / 2],
               popupAnchor: [0, -size / 2],
             }));
+            item.marker.setPopupContent(buildPopupHtml(item.poi, isNowFound));
           }
 
           map.closePopup();
+          syncMarkersToLayers();
         });
       }
     });
 
-    // Layer Switcher
+    // "Nascondi Trovati" Toggle Button
+    const btnToggleHideFound = document.getElementById('btn-toggle-hide-found');
+    const hideFoundIcon = document.getElementById('hide-found-icon');
+    const hideFoundText = document.getElementById('hide-found-text');
+    const hideFoundBadge = document.getElementById('hide-found-badge');
+
+    function updateHideFoundButtonUI() {
+      if (hideFoundState) {
+        btnToggleHideFound?.classList.add('bg-cyan-500/20', 'border-cyan-400/50', 'text-cyan-300');
+        btnToggleHideFound?.classList.remove('bg-white/5', 'text-gray-300');
+        if (hideFoundIcon) hideFoundIcon.textContent = '👁️‍🗨️';
+        if (hideFoundText) hideFoundText.textContent = 'MOSTRA TROVATI';
+        hideFoundBadge?.classList.remove('hidden');
+      } else {
+        btnToggleHideFound?.classList.remove('bg-cyan-500/20', 'border-cyan-400/50', 'text-cyan-300');
+        btnToggleHideFound?.classList.add('bg-white/5', 'text-gray-300');
+        if (hideFoundIcon) hideFoundIcon.textContent = '👁️';
+        if (hideFoundText) hideFoundText.textContent = 'NASCONDI TROVATI';
+        hideFoundBadge?.classList.add('hidden');
+      }
+    }
+    updateHideFoundButtonUI();
+
+    btnToggleHideFound?.addEventListener('click', () => {
+      hideFoundState = !hideFoundState;
+      try {
+        localStorage.setItem(HIDE_FOUND_KEY, String(hideFoundState));
+      } catch (e) {
+        console.error(e);
+      }
+      updateHideFoundButtonUI();
+      syncMarkersToLayers();
+    });
+
+    // Layer Style Switcher
     const btnSat = document.getElementById('btn-layer-sat');
     const btnAtlas = document.getElementById('btn-layer-atlas');
 
@@ -628,6 +983,63 @@ const regions = [
     sidebarToggleBtn?.addEventListener('click', toggleSidebar);
     sidebarCloseBtn?.addEventListener('click', toggleSidebar);
     sidebarBackdrop?.addEventListener('click', toggleSidebar);
+
+    // Collapsible Macro-Group Accordions
+    const groupHeaders = document.querySelectorAll<HTMLElement>('.gtab-group-header');
+    groupHeaders.forEach(header => {
+      header.addEventListener('click', () => {
+        const groupId = header.dataset.groupId;
+        if (!groupId) return;
+        const body = document.getElementById(`group-body-${groupId}`);
+        const chevron = document.getElementById(`chevron-${groupId}`);
+        if (!body || !chevron) return;
+
+        const isHidden = body.classList.contains('hidden');
+        if (isHidden) {
+          body.classList.remove('hidden');
+          chevron.textContent = '▼';
+        } else {
+          body.classList.add('hidden');
+          chevron.textContent = '►';
+        }
+      });
+    });
+
+    // Macro-Group Eye Toggle Button (Show/Hide all categories in that macro-group)
+    const groupEyeBtns = document.querySelectorAll<HTMLElement>('.gtab-group-toggle-btn');
+    groupEyeBtns.forEach(eyeBtn => {
+      eyeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const groupId = eyeBtn.dataset.groupToggle;
+        if (!groupId) return;
+        const subCats = macroGroupMap[groupId] || [];
+
+        // Check if all subcategories are currently active on map
+        const allActive = subCats.every(cat => map.hasLayer(categoryLayers[cat]));
+        
+        subCats.forEach(catId => {
+          const layer = categoryLayers[catId];
+          const cb = document.querySelector<HTMLElement>(`[data-cat-toggle="${catId}"]`);
+          if (allActive) {
+            // Turn off
+            if (map.hasLayer(layer)) map.removeLayer(layer);
+            if (cb) {
+              cb.textContent = '';
+              cb.className = 'gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-transparent border-white/20 text-transparent';
+            }
+          } else {
+            // Turn on
+            if (!map.hasLayer(layer)) map.addLayer(layer);
+            if (cb) {
+              cb.textContent = '✓';
+              cb.className = 'gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-cyan-400 border-cyan-400 text-black active-checkbox';
+            }
+          }
+        });
+
+        updateActivePinBadge();
+      });
+    });
 
     // Category Toggle Checkboxes (Individual)
     const catRows = document.querySelectorAll<HTMLElement>('.gtab-cat-row');
@@ -695,41 +1107,25 @@ const regions = [
       if (confirm('Vuoi davvero azzerare i progressi dei luoghi trovati?')) {
         saveFound([]);
         updateCounters();
-        // Refresh pins
-        markerStore.forEach((item, id) => {
-          const style = categoryColorPalette[item.poi.category] || categoryColorPalette.landmarks;
+
+        markerStore.forEach((item) => {
           const isIconic = item.poi.isIconic || item.poi.category === 'hotels';
           const size = isIconic ? 28 : 22;
           item.marker.setIcon(L.divIcon({
-            html: `
-              <div class="gtab-pin-wrapper relative flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-130" style="width: ${size}px; height: ${size}px;" data-poi-id="${id}">
-                <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
-                  <span style="font-size: ${isIconic ? '13px' : '10px'};">${style.glyph}</span>
-                </div>
-              </div>
-            `,
+            html: buildMarkerHtml(item.poi, false),
             className: 'gtab-custom-marker',
             iconSize: [size, size],
             iconAnchor: [size / 2, size / 2],
             popupAnchor: [0, -size / 2],
           }));
+          item.marker.setPopupContent(buildPopupHtml(item.poi, false));
         });
+
+        syncMarkersToLayers();
       }
     });
 
-    function updateActivePinBadge() {
-      const badge = document.getElementById('btn-sidebar-badge');
-      if (!badge) return;
-      let count = 0;
-      Object.entries(categoryLayers).forEach(([catId, layer]) => {
-        if (map.hasLayer(layer)) {
-          count += pois.filter(p => p.category === catId).length;
-        }
-      });
-      badge.textContent = `${count}`;
-    }
-
-    // Quick Region Jumps
+    // Quick Region Jumps Bar
     const regionButtons = document.querySelectorAll<HTMLElement>('.gtab-region-btn');
     regionButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -748,51 +1144,27 @@ const regions = [
       });
     });
 
-    // Search Box
-    const searchInput = document.getElementById('gtab-search-input') as HTMLInputElement | null;
-    const searchClear = document.getElementById('gtab-search-clear');
-
+    // Search Box Listener
     searchInput?.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
       if (searchClear) searchClear.classList.toggle('hidden', q.length === 0);
 
-      if (q.length === 0) {
-        Object.values(categoryLayers).forEach(l => {
-          if (!map.hasLayer(l)) map.addLayer(l);
-        });
-        return;
-      }
+      syncMarkersToLayers();
 
-      // Filter
-      Object.values(categoryLayers).forEach(l => l.clearLayers());
-      let matches = 0;
-      let firstMatch: PoiItem | null = null;
-
-      pois.forEach(p => {
-        const match = p.name.toLowerCase().includes(q) ||
-                      (p.irlName && p.irlName.toLowerCase().includes(q)) ||
-                      p.categoryLabel.toLowerCase().includes(q) ||
-                      p.regionName.toLowerCase().includes(q);
-
-        if (match) {
-          matches++;
-          if (!firstMatch) firstMatch = p;
-          const item = markerStore.get(p.id);
-          if (item) {
-            const lyr = categoryLayers[p.category] || categoryLayers.landmarks;
-            lyr.addLayer(item.marker);
-            if (!map.hasLayer(lyr)) map.addLayer(lyr);
-          }
+      if (q.length > 0) {
+        // If single exact or high-confidence match, fly to it
+        const matches = pois.filter(p => 
+          p.name.toLowerCase().includes(q) ||
+          (p.irlName && p.irlName.toLowerCase().includes(q))
+        );
+        if (matches.length === 1) {
+          const single = matches[0];
+          const lat = (1 - (single.y / 100)) * MAP_EXTENT;
+          const lng = (single.x / 100) * MAP_EXTENT;
+          map.flyTo([lat, lng], 1.8, { duration: 0.6 });
+          const item = markerStore.get(single.id);
+          if (item) item.marker.openPopup();
         }
-      });
-
-      const single = firstMatch as PoiItem | null;
-      if (matches === 1 && single) {
-        const lat = (1 - (single.y / 100)) * MAP_EXTENT;
-        const lng = (single.x / 100) * MAP_EXTENT;
-        map.flyTo([lat, lng], 1.8, { duration: 0.6 });
-        const item = markerStore.get(single.id);
-        if (item) item.marker.openPopup();
       }
     });
 
@@ -802,9 +1174,77 @@ const regions = [
         searchInput.focus();
       }
       searchClear.classList.add('hidden');
-      Object.values(categoryLayers).forEach(l => {
-        if (!map.hasLayer(l)) map.addLayer(l);
-      });
+      syncMarkersToLayers();
+    });
+
+    // Floating Control Dock (Fullscreen, Reset, Vice City, Zoom In, Zoom Out)
+    const btnCtrlFullscreen = document.getElementById('btn-ctrl-fullscreen');
+    const btnCtrlReset = document.getElementById('btn-ctrl-reset');
+    const btnCtrlViceCity = document.getElementById('btn-ctrl-vice-city');
+    const btnCtrlZoomIn = document.getElementById('btn-ctrl-zoomin');
+    const btnCtrlZoomOut = document.getElementById('btn-ctrl-zoomout');
+
+    function toggleFullscreen() {
+      if (!mapRoot) return;
+      const targetRoot = mapRoot;
+
+      if (!document.fullscreenElement) {
+        if (targetRoot.requestFullscreen) {
+          targetRoot.requestFullscreen().catch(() => {
+            targetRoot.classList.toggle('gtab-fullscreen-fixed');
+          });
+        } else {
+          targetRoot.classList.toggle('gtab-fullscreen-fixed');
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+        targetRoot.classList.remove('gtab-fullscreen-fixed');
+      }
+      setTimeout(() => { map.invalidateSize(); }, 150);
+    }
+
+    btnCtrlFullscreen?.addEventListener('click', toggleFullscreen);
+    btnCtrlReset?.addEventListener('click', () => {
+      map.flyTo([1050, 1050], 0, { duration: 0.6 });
+    });
+    btnCtrlViceCity?.addEventListener('click', () => {
+      map.flyTo([1120, 1250], 1, { duration: 0.8 });
+    });
+    btnCtrlZoomIn?.addEventListener('click', () => {
+      map.zoomIn();
+    });
+    btnCtrlZoomOut?.addEventListener('click', () => {
+      map.zoomOut();
+    });
+
+    // Global Keyboard Shortcuts
+    window.addEventListener('keydown', (e: KeyboardEvent) => {
+      const activeTag = document.activeElement?.tagName?.toLowerCase();
+      if (activeTag === 'input' || activeTag === 'textarea') return;
+
+      if (e.key === 'Escape') {
+        closeLightbox();
+        map.closePopup();
+        if (window.innerWidth < 1024) {
+          sidebar?.classList.add('-translate-x-full');
+          sidebarBackdrop?.classList.add('hidden');
+        }
+      } else if (e.key === '+' || e.key === '=') {
+        map.zoomIn();
+      } else if (e.key === '-' || e.key === '_') {
+        map.zoomOut();
+      } else if (e.key === '0') {
+        map.flyTo([1050, 1050], 0, { duration: 0.6 });
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    // Listen for fullscreen change to invalidate map size
+    document.addEventListener('fullscreenchange', () => {
+      setTimeout(() => { map.invalidateSize(); }, 100);
     });
 
     // HUD Telemetry
