@@ -4,9 +4,7 @@ import LaunchStatusHero from '../components/LaunchStatusHero.astro';
 import PreorderAlertBox from '../components/PreorderAlertBox.astro';
 import RockstarVideoSelector from '../components/RockstarVideoSelector.astro';
 import LatestNewsAndTrivia from '../components/LatestNewsAndTrivia.astro';
-import InteractiveToolsShowcase from '../components/InteractiveToolsShowcase.astro';
 import RockstarPillars from '../components/RockstarPillars.astro';
-import ConsoleHardwareGuide from '../components/ConsoleHardwareGuide.astro';
 import ScreenshotGallery from '../components/ScreenshotGallery.astro';
 import InteractiveLeonidaMap from '../components/InteractiveLeonidaMap.astro';
 import db from '../data/gta6_db.json';
@@ -42,71 +40,50 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
 ---
 
 <BaseLayout
-  title="GTA 6 - Grand Theft Auto VI: Data di Uscita, Trailer, Screenshot 4K & Novità | Leonida Hub"
-  description="Il portale definitivo su Grand Theft Auto VI (GTA 6): conto alla rovescia al 19 Novembre 2026, trailer ufficiali, screenshot 4K, mappa di Leonida, protagonisti Lucia & Jason, notizie verificate ed edizioni pre-order."
+  title="GTA 6 - Grand Theft Auto VI: Data di Uscita, Trailer, Mappa Interattiva & Novità | Leonida Hub"
+  description="Il portale definitivo su Grand Theft Auto VI (GTA 6): finestra di lancio Autunno 2025, trailer ufficiali, screenshot 4K, mappa interattiva dello Stato di Leonida con 695 POI, protagonisti Lucia & Jason e notizie verificate."
   canonicalPath="/"
 >
   <div id="overview"></div>
 
-  <!-- 1. Rockstar Official Hero with Fullscreen Key Art, Official VI Logo & Live Countdown -->
+  <!-- 1. Rockstar Official Hero with Fullscreen Key Art, Official VI Logo & Fall 2025 Launch Radar -->
   <LaunchStatusHero />
 
-  <!-- Pre-Order & Trailer 2 Launch Notification Center -->
-  <PreorderAlertBox />
-
-  <!-- 2. Official Rockstar Video Archive & Trailers -->
-  <RockstarVideoSelector />
-
-  <!-- 3. Latest Verified News & Confirmed Real Curiosities -->
-  <LatestNewsAndTrivia />
-
-  <!-- Interactive Exploration & Storage Diagnostics Web-Apps -->
-  <InteractiveToolsShowcase />
-
-  <!-- 4. Official 4 Pillars, Story Synopsis, Editions, Warehouse Merch, Newswire & Propaganda -->
-  <RockstarPillars />
-
-  <!-- Current-Gen Console & M.2 SSD Upgrade Guide -->
-  <ConsoleHardwareGuide />
-
-  <!-- 5. The Launch Gallery - 4K Screenshot Gallery & Interactive Lightbox -->
-  <ScreenshotGallery />
-
-  <!-- 5. People & Places: The World of Leonida Photographic Travelogue -->
-  <section id="leonida" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Lo Stato di Leonida">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10">
+  <!-- 2. People & Places: The World of Leonida Photographic Travelogue & Full Interactive Map -->
+  <section id="leonida" class="my-16 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Lo Stato di Leonida">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-white/10">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-vice-cyan/40 text-[11px] font-mono font-bold text-vice-cyan uppercase tracking-widest mb-3">
           <span class="w-2 h-2 rounded-full bg-vice-cyan animate-pulse"></span>
           <span data-i18n="regions.tag">CARTOGRAFIA &amp; LUOGHI // STATO DI LEONIDA</span>
         </div>
         <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-          <span data-i18n="regions.title">SOLO A LEONIDA</span>
+          <span data-i18n="regions.title">ESPLORA LO STATO DI LEONIDA</span>
         </h2>
         <p data-i18n="regions.desc" class="text-sm sm:text-base text-gray-300 mt-2 max-w-2xl font-normal leading-relaxed">
-          Vice City, USA. Dai boulevard al neon di Ocean Beach alle paludi selvagge delle Grassrivers: esplora le regioni che compongono lo Stato di Leonida.
+          Vice City, USA. Dai boulevard al neon di Ocean Beach alle paludi selvagge delle Grassrivers: esplora la cartografia interattiva reale con 695 attività e punti di interesse.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-4">
         <a
           href={resolvePath('/mappa')}
-          class="taste-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 font-mono font-bold text-xs uppercase tracking-wider transition-all"
+          class="taste-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 font-mono font-bold text-xs uppercase tracking-wider transition-all"
         >
           <span>🗺️</span>
-          <span>APRI MAPPA SATELLITARE</span>
+          <span>MAPPA A SCHERMO INTERO</span>
         </a>
         <a
           href={resolvePath('/leonida/vice-city')}
           class="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 hover:text-white transition-colors"
         >
-          <span data-i18n="regions.details_btn">DETTAGLI REGIONI E FOTOGRAFIA</span>
+          <span data-i18n="regions.details_btn">DOSSIER REGIONI E FOTOGRAFIA</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
       </div>
     </div>
 
-    <!-- Mappa Reale Interattiva Incorporata -->
+    <!-- Mappa Reale Interattiva Incorporata con Leaflet -->
     <div class="mb-14 w-full">
       <InteractiveLeonidaMap />
     </div>
@@ -181,7 +158,10 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
     </div>
   </section>
 
-  <!-- 6. Meet Lucia & Jason (Protagonists Photographic Dossier) -->
+  <!-- 3. Official Rockstar Video Archive & Trailers -->
+  <RockstarVideoSelector />
+
+  <!-- 4. Meet Lucia & Jason (Protagonists Photographic Dossier) -->
   <section id="characters" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Protagonisti Lucia e Jason">
     <div class="text-center max-w-3xl mx-auto mb-12">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-vice-pink/40 text-[11px] font-mono font-bold text-vice-pink uppercase tracking-widest mb-3">
@@ -192,7 +172,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
         LUCIA E JASON
       </h2>
       <p class="text-sm sm:text-base text-gray-300 mt-2 font-normal leading-relaxed">
-        I due protagonisti al centro della narrazione di Grand Theft Auto VI. Una coppia costretta a fare squadra per sopravvivere nello Stato di Leonida.
+        I due protagonisti al centro della narrazione di Grand Theft Auto VI. Una coppia criminale costretta a fidarsi l'uno dell'altra per sopravvivere nello Stato di Leonida.
       </p>
     </div>
 
@@ -226,7 +206,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
             <span class="text-xs font-mono text-vice-cyan font-semibold block mb-4">Protagonista Ufficiale</span>
 
             <p data-i18n="protagonists.lucia_desc" class="text-xs text-gray-300 leading-relaxed font-normal mb-5">
-              Lucia ha sempre saputo che il destino gioca a sfavore. Ma quando un colpo facile va storto, si ritrova con Jason sul lato più oscuro del luogo più soleggiato d'America.
+              Lucia sa bene che il destino gioca a sfavore. Ma quando un colpo facile va storto, si ritrova con Jason sul lato più oscuro del luogo più soleggiato d'America.
             </p>
 
             <blockquote data-i18n="protagonists.lucia_quote" class="p-3.5 rounded-xl bg-[#140f26] border-l-2 border-vice-pink text-xs italic text-gray-200 font-mono mb-5">
@@ -286,7 +266,19 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
     </div>
   </section>
 
-  <!-- 7. Official Rockstar Dossier & Facts Table -->
+  <!-- 5. The Launch Gallery - 4K Screenshot Gallery & Interactive Lightbox -->
+  <ScreenshotGallery />
+
+  <!-- 6. Latest Verified News & Confirmed Real Curiosities -->
+  <LatestNewsAndTrivia />
+
+  <!-- 7. Official 4 Pillars, Story Synopsis, Editions & Rockstar Propaganda -->
+  <RockstarPillars />
+
+  <!-- 8. Pre-Order & Trailer 2 Launch Radar Notification Center -->
+  <PreorderAlertBox />
+
+  <!-- 9. Official Rockstar Dossier & Facts Table -->
   <section class="my-20 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Dati Ufficiali Rockstar">
     <div class="taste-card p-8 sm:p-12 relative overflow-hidden">
       <div class="max-w-3xl mb-8">
@@ -297,7 +289,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
           SPECIFICHE CONFERMATE
         </h2>
         <p class="text-sm sm:text-base text-gray-300 mt-2 font-normal leading-relaxed">
-          I parametri tecnici e le informazioni ufficiali diffuse da Take-Two Interactive e Rockstar Games.
+          I parametri tecnici e le informazioni ufficiali confermate da Take-Two Interactive e Rockstar Games.
         </p>
       </div>
 
@@ -315,10 +307,10 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                Data di Uscita Globale
+                Finestra di Uscita Ufficiale
               </td>
-              <td class="py-4 px-5 text-amber-400 font-mono font-bold text-sm">{db.releaseInfo.releaseDateHuman}</td>
-              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Lancio globale su console</td>
+              <td class="py-4 px-5 text-amber-400 font-mono font-bold text-sm">{db.releaseInfo.releaseWindow}</td>
+              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Confermata nei report finanziari ufficiali Take-Two Interactive</td>
             </tr>
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
@@ -326,7 +318,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
                 Piattaforme di Lancio
               </td>
               <td class="py-4 px-5 text-white font-mono">{db.releaseInfo.platforms.join(', ')}</td>
-              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Esclusiva console PlayStation 5 e Xbox Series X|S</td>
+              <td class="py-4 px-5 text-xs text-gray-400 font-normal">PlayStation 5, PlayStation 5 Pro e Xbox Series X|S</td>
             </tr>
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
@@ -342,7 +334,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
                 Ambientazione
               </td>
               <td class="py-4 px-5 text-white">{db.releaseInfo.setting}</td>
-              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Vice City e le vaste aree dello Stato di Leonida</td>
+              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Vice City e le 6 regioni dello Stato di Leonida</td>
             </tr>
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
@@ -355,10 +347,10 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
             <tr class="hover:bg-white/[0.04] transition-colors">
               <td class="py-4 px-5 font-bold text-white flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Dimensione Download &amp; Pre-Load
+                Stato Pre-Ordini
               </td>
-              <td class="py-4 px-5 text-emerald-400 font-mono font-bold">~150 GB</td>
-              <td class="py-4 px-5 text-xs text-gray-400 font-normal">Pre-load attivo da martedì 17 Novembre 2026 (48h prima dello sblocco)</td>
+              <td class="py-4 px-5 text-emerald-400 font-mono font-bold">Prossimamente</td>
+              <td class="py-4 px-5 text-xs text-gray-400 font-normal">In attesa dell'annuncio ufficiale di apertura pre-order da parte di Rockstar Games</td>
             </tr>
           </tbody>
         </table>
@@ -366,7 +358,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
     </div>
   </section>
 
-  <!-- 8. FAQ Section Rockstar Style -->
+  <!-- 10. FAQ Section Rockstar Style -->
   <section id="faq" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-4xl mx-auto" aria-label="Domande Frequenti">
     <div class="text-center mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-amber-400/40 text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest mb-2">

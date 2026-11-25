@@ -40,25 +40,13 @@ const categories = [
 ];
 
 const regions = [
-  { id: 'all', label: 'TUTTO LO STATO', cx: 880, cy: 1000, zoom: 0.85 },
-  { id: 'vice-city', label: 'VICE CITY', cx: 1050, cy: 900, zoom: 1.6 },
-  { id: 'keys', label: 'LEONIDA KEYS', cx: 580, cy: 1850, zoom: 1.5 },
-  { id: 'port-gellhorn', label: 'PORT GELLHORN', cx: 250, cy: 750, zoom: 1.6 },
-  { id: 'grassrivers', label: 'GRASSRIVERS', cx: 680, cy: 1250, zoom: 1.5 },
-  { id: 'ambrosia-kalaga', label: 'AMBROSIA & KALAGA', cx: 650, cy: 480, zoom: 1.5 },
+  { id: 'all', label: 'TUTTO LO STATO', targetLat: 1024, targetLng: 1024, targetZoom: 0 },
+  { id: 'vice-city', label: 'VICE CITY', targetLat: 1120, targetLng: 1250, targetZoom: 1 },
+  { id: 'keys', label: 'LEONIDA KEYS', targetLat: 220, targetLng: 750, targetZoom: 1.2 },
+  { id: 'port-gellhorn', label: 'PORT GELLHORN', targetLat: 1320, targetLng: 320, targetZoom: 1.2 },
+  { id: 'grassrivers', label: 'GRASSRIVERS', targetLat: 820, targetLng: 850, targetZoom: 1 },
+  { id: 'ambrosia-kalaga', label: 'AMBROSIA & KALAGA', targetLat: 1600, targetLng: 820, targetZoom: 1.2 },
 ];
-
-const categoryStyles: Record<string, { bg: string; border: string; text: string; pinBg: string; ringColor: string }> = {
-  hotels: { bg: 'bg-cyan-500/15', border: 'border-cyan-400', text: 'text-cyan-300', pinBg: 'bg-cyan-400', ringColor: 'rgba(6,182,212,0.5)' },
-  commercial: { bg: 'bg-amber-500/15', border: 'border-amber-400', text: 'text-amber-300', pinBg: 'bg-amber-400', ringColor: 'rgba(245,158,11,0.5)' },
-  nightlife: { bg: 'bg-pink-500/15', border: 'border-pink-400', text: 'text-pink-300', pinBg: 'bg-pink-500', ringColor: 'rgba(236,72,153,0.5)' },
-  transport: { bg: 'bg-sky-500/15', border: 'border-sky-400', text: 'text-sky-300', pinBg: 'bg-sky-400', ringColor: 'rgba(56,189,248,0.5)' },
-  services: { bg: 'bg-red-500/15', border: 'border-red-400', text: 'text-red-300', pinBg: 'bg-red-500', ringColor: 'rgba(239,68,68,0.5)' },
-  nature: { bg: 'bg-emerald-500/15', border: 'border-emerald-400', text: 'text-emerald-300', pinBg: 'bg-emerald-400', ringColor: 'rgba(16,185,129,0.5)' },
-  infrastructure: { bg: 'bg-purple-500/15', border: 'border-purple-400', text: 'text-purple-300', pinBg: 'bg-purple-400', ringColor: 'rgba(168,85,247,0.5)' },
-  residential: { bg: 'bg-indigo-500/15', border: 'border-indigo-400', text: 'text-indigo-300', pinBg: 'bg-indigo-400', ringColor: 'rgba(129,140,248,0.5)' },
-  landmarks: { bg: 'bg-white/10', border: 'border-white/30', text: 'text-gray-200', pinBg: 'bg-white', ringColor: 'rgba(255,255,255,0.4)' },
-};
 ---
 
 <div class="relative w-full rounded-3xl bg-[#090712] border border-white/15 overflow-hidden shadow-2xl flex flex-col select-none" id="leonida-map-container">
@@ -151,9 +139,9 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
         <button
           type="button"
           data-region={reg.id}
-          data-cx={reg.cx}
-          data-cy={reg.cy}
-          data-zoom={reg.zoom}
+          data-target-lat={reg.targetLat}
+          data-target-lng={reg.targetLng}
+          data-target-zoom={reg.targetZoom}
           class={`map-region-btn px-2.5 py-1 rounded-lg border uppercase tracking-wider transition-all duration-150 cursor-pointer shrink-0 ${
             idx === 0 
               ? 'bg-white/10 text-white border-white/30 font-bold' 
@@ -184,11 +172,11 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
     </div>
   </div>
 
-  <!-- Map Main Interactive Viewport -->
-  <div class="relative w-full h-[620px] sm:h-[720px] lg:h-[820px] bg-[#05040a] overflow-hidden select-none cursor-grab active:cursor-grabbing" id="map-viewport">
+  <!-- Map Main Interactive Viewport with Leaflet Container -->
+  <div class="relative w-full h-[620px] sm:h-[720px] lg:h-[820px] bg-[#05040a] overflow-hidden select-none" id="map-viewport">
     
     <!-- Floating HUD Telemetry (Real-Time GPS Coordinates & Zoom Level) -->
-    <div class="absolute top-4 left-4 z-30 pointer-events-none flex flex-col gap-2">
+    <div class="absolute top-4 left-4 z-[500] pointer-events-none flex flex-col gap-2">
       <div class="px-3.5 py-2 rounded-xl bg-black/85 backdrop-blur-md border border-white/15 text-[11px] font-mono shadow-xl flex flex-col gap-1">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
@@ -202,141 +190,19 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
       </div>
     </div>
 
-    <!-- Map Zoom & Control Buttons (Floating Bottom Right) -->
-    <div class="absolute bottom-6 right-6 z-30 flex flex-col gap-2 shadow-2xl">
-      <button
-        type="button"
-        id="btn-zoom-in"
-        class="w-11 h-11 rounded-xl bg-[#140e26]/90 hover:bg-[#1f173d] text-white border border-white/20 hover:border-cyan-400 flex items-center justify-center font-mono font-bold text-lg transition-all duration-150 cursor-pointer shadow-lg active:scale-95"
-        title="Zoom In (+)"
-        aria-label="Zoom In"
-      >
-        +
-      </button>
-      <button
-        type="button"
-        id="btn-zoom-out"
-        class="w-11 h-11 rounded-xl bg-[#140e26]/90 hover:bg-[#1f173d] text-white border border-white/20 hover:border-cyan-400 flex items-center justify-center font-mono font-bold text-lg transition-all duration-150 cursor-pointer shadow-lg active:scale-95"
-        title="Zoom Out (-)"
-        aria-label="Zoom Out"
-      >
-        −
-      </button>
-      <button
-        type="button"
-        id="btn-center-vice"
-        class="w-11 h-11 rounded-xl bg-[#140e26]/90 hover:bg-[#1f173d] text-vice-pink hover:text-white border border-white/20 hover:border-vice-pink flex items-center justify-center font-mono font-bold text-xs transition-all duration-150 cursor-pointer shadow-lg active:scale-95"
-        title="Centra su Vice City"
-        aria-label="Centra su Vice City"
-      >
-        🎯
-      </button>
-      <button
-        type="button"
-        id="btn-zoom-reset"
-        class="w-11 h-11 rounded-xl bg-[#140e26]/90 hover:bg-[#1f173d] text-gray-300 hover:text-white border border-white/20 hover:border-[#fdb813] flex items-center justify-center font-mono font-bold text-xs transition-all duration-150 cursor-pointer shadow-lg active:scale-95"
-        title="Ripristina Panoramica Completa"
-        aria-label="Ripristina visuale"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Map Scale Indicator (Bottom Left) -->
-    <div class="absolute bottom-6 left-6 z-30 pointer-events-none hidden sm:flex flex-col gap-1 text-[10px] font-mono text-gray-400 bg-black/80 px-3 py-1.5 rounded-lg border border-white/10">
-      <div class="flex items-center gap-2">
-        <div class="w-20 h-1 bg-white/20 rounded-full relative">
-          <div class="w-1/2 h-full bg-cyan-400 rounded-l-full"></div>
-        </div>
-        <span>0 — 15 KM</span>
-      </div>
-      <span class="text-[9px] text-gray-500">PROIEZIONE CARTOGRAFICA LEONIDA 2026</span>
-    </div>
-
-    <!-- Transformable Canvas Layer (Pan & Zoom Container) -->
-    <div
-      id="map-canvas"
-      class="w-[2048px] h-[2048px] origin-top-left absolute will-change-transform select-none"
-      style="transform: matrix(1, 0, 0, 1, 0, 0);"
-    >
-      <!-- Base Map Image (Satellite HD by Default) -->
-      <img
-        id="map-base-img"
-        src={resolvePath('/images/gta6-leonida-map-satellite.jpg')}
-        alt="Mappa Ufficiale Stato di Leonida Grand Theft Auto VI"
-        class="w-[2048px] h-[2048px] block pointer-events-none select-none max-w-none transition-opacity duration-300"
-        width="2048"
-        height="2048"
-        draggable="false"
-      />
-
-      <!-- Markers Overlay Layer (Locked 1:1 on the 2048x2048 Cartography) -->
-      <div id="markers-layer" class="absolute inset-0 w-full h-full pointer-events-none">
-        {pois.map(poi => {
-          const style = categoryStyles[poi.category] || categoryStyles.landmarks;
-          const isIconic = poi.isIconic || poi.category === 'hotels' || poi.category === 'nightlife' || poi.category === 'services';
-          return (
-            <button
-              type="button"
-              data-id={poi.id}
-              data-category={poi.category}
-              data-region={poi.region}
-              data-name={poi.name}
-              data-irl={poi.irlName || ''}
-              data-iconic={poi.isIconic ? 'true' : 'false'}
-              data-x={poi.x}
-              data-y={poi.y}
-              class={`map-poi-marker absolute pointer-events-auto group -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform duration-150 hover:scale-140 focus:outline-none focus:scale-140 ${isIconic ? 'z-20' : 'z-10'}`}
-              style={`left: ${poi.x}%; top: ${poi.y}%;`}
-              aria-label={`${poi.name} - ${poi.categoryLabel}`}
-            >
-              <div class="relative flex items-center justify-center">
-                <span 
-                  class="absolute w-7 h-7 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-ping transition-opacity pointer-events-none"
-                  style={`background-color: ${style.ringColor};`}
-                ></span>
-                
-                {isIconic ? (
-                  <div class={`w-5 h-5 sm:w-6 sm:h-6 rounded-full ${style.pinBg} border-2 border-white flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.85)] group-hover:ring-2 group-hover:ring-white transition-all`}>
-                    <div class="w-1.5 h-1.5 rounded-full bg-black"></div>
-                  </div>
-                ) : (
-                  <div class={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${style.pinBg} border border-black/80 shadow-[0_1px_4px_rgba(0,0,0,0.9)] group-hover:w-4 group-hover:h-4 group-hover:border-white transition-all`}></div>
-                )}
-
-                <div class="poi-discovered-badge hidden absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border border-white text-[8px] font-black text-white flex items-center justify-center">
-                  ✓
-                </div>
-              </div>
-
-              <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-50 whitespace-nowrap">
-                <div class="px-2.5 py-1 rounded-lg bg-black/95 border border-white/20 text-white text-[11px] font-mono shadow-2xl backdrop-blur-md flex flex-col items-center">
-                  <span class="font-bold">{poi.name}</span>
-                  <span class={`text-[9px] uppercase tracking-wider ${style.text}`}>{poi.categoryLabel}</span>
-                  {poi.irlName && (
-                    <span class="text-[8px] text-gray-400 italic max-w-xs truncate">{poi.irlName}</span>
-                  )}
-                </div>
-                <div class="w-2 h-2 bg-black border-r border-b border-white/20 rotate-45 -mt-1"></div>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    <!-- Leaflet Native Map Engine Container -->
+    <div id="leonida-leaflet-map" class="w-full h-full z-[10] bg-[#05040a]"></div>
 
     <!-- POI Detail Side Drawer (Slides in on Click) -->
     <div
       id="poi-detail-drawer"
-      class="absolute top-0 right-0 h-full w-full sm:w-[420px] bg-[#0c0919]/95 backdrop-blur-2xl border-l border-white/15 z-40 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-[-15px_0_40px_rgba(0,0,0,0.85)]"
+      class="absolute top-0 right-0 h-full w-full sm:w-[420px] bg-[#0c0919]/95 backdrop-blur-2xl border-l border-white/15 z-[1000] transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-[-15px_0_40px_rgba(0,0,0,0.85)]"
       aria-hidden="true"
     >
       <!-- Drawer Header Bar -->
       <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <span id="drawer-category-badge" class="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-widest border">
+          <span id="drawer-category-badge" class="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-widest border border-cyan-400 bg-cyan-500/20 text-cyan-300">
             HOTEL ART DÉCO
           </span>
           <span id="drawer-region-badge" class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] font-mono text-gray-400 uppercase tracking-widest">
@@ -378,45 +244,40 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
           <h3 id="drawer-poi-title" class="text-xl font-black text-white font-sans uppercase tracking-tight leading-tight">
             Ocean View Hotel
           </h3>
-          <div id="drawer-poi-irl-box" class="mt-1 text-[11px] text-cyan-300/90 font-mono">
-            <span>Controparte Reale Florida: </span>
-            <span id="drawer-poi-irl" class="font-bold text-white">Clevelander South Beach, Ocean Dr</span>
+          <div id="drawer-poi-irl-box" class="flex items-center gap-1.5 mt-1 text-gray-400 text-xs">
+            <span class="text-amber-400">🏛️</span>
+            <span class="text-gray-400">Controparte Reale:</span>
+            <span id="drawer-poi-irl" class="text-white font-semibold">Clevelander Hotel, Ocean Drive</span>
           </div>
         </div>
 
-        <!-- Activity & Lore Section -->
-        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
-          <div class="text-[10px] text-gray-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
-            <span>TIPOLOGIA LUOGO:</span>
+        <!-- Activity & Mission Details -->
+        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between text-[11px] text-gray-400 pb-2 border-b border-white/10">
+            <span>TIPO ATTIVITÀ:</span>
+            <span id="drawer-poi-activity" class="font-bold text-white uppercase">Esplorazione &amp; Alloggio</span>
           </div>
-          <p id="drawer-poi-activity" class="text-xs text-white font-bold">
-            Hotel Storico &amp; Suite Panoramica
-          </p>
-          <div class="text-[10px] text-gray-400 font-bold uppercase tracking-wider pt-2 flex items-center gap-1.5">
-            <span>SCHEDA INFORMATIVA:</span>
-          </div>
-          <p id="drawer-poi-desc" class="text-xs text-gray-300 font-normal leading-relaxed">
-            Punto d'interesse identificato nello Stato di Leonida...
+          <p id="drawer-poi-desc" class="text-gray-300 leading-relaxed text-xs font-normal">
+            Iconico hotel Art Déco sulla passeggiata costiera di Ocean Beach, illuminato da spettacolari neon notturni.
           </p>
         </div>
 
-        <!-- Loot / Ricompensa Box -->
-        <div class="p-3.5 rounded-xl bg-[#140e26] border border-vice-pink/30 space-y-1">
-          <div class="text-[10px] text-vice-pink font-bold uppercase tracking-wider flex items-center gap-1.5">
-            <span>BOTTINO / STATISTICHE ESPLORAZIONE:</span>
+        <!-- Reward / Loot Box -->
+        <div class="p-3 rounded-xl bg-gradient-to-r from-cyan-950/30 to-purple-950/30 border border-cyan-500/30 flex items-start gap-2.5">
+          <span class="text-base text-cyan-300">💎</span>
+          <div>
+            <div class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">BOTTINO &amp; INTERAZIONE</div>
+            <div id="drawer-poi-reward" class="text-gray-200 text-xs mt-0.5">Punto di salvataggio &amp; Veicoli rari nel parcheggio retrostante</div>
           </div>
-          <p id="drawer-poi-reward" class="text-xs text-white font-bold">
-            Registrazione Coordinate &amp; Suite Vista Oceano
-          </p>
         </div>
 
-        <!-- Action Buttons -->
-        <div class="pt-2 flex flex-col gap-2.5">
+        <!-- Actions: Copy GPS & Toggle Discovered -->
+        <div class="pt-2 space-y-2.5">
           <!-- Copy GPS Button -->
           <button
             type="button"
             id="drawer-copy-coords-btn"
-            class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/15 text-white border border-white/20 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-98"
+            class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer border border-white/15 active:scale-98"
           >
             <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
@@ -443,19 +304,19 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
   <!-- Map Legend Footer -->
   <div class="w-full bg-[#0b0816] border-t border-white/10 p-3.5 sm:p-4 text-[11px] font-mono text-gray-400 flex flex-wrap items-center justify-between gap-4 z-20">
     <div class="flex flex-wrap items-center gap-3.5">
-      <span class="text-gray-500 font-bold uppercase">LEGENDA:</span>
+      <span class="text-gray-500 font-bold uppercase">LEGENDA ATTIVITÀ:</span>
       <span class="flex items-center gap-1.5 text-cyan-300"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Hotel</span>
-      <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Rapine/Negozi</span>
+      <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Rapine &amp; Negozi</span>
       <span class="flex items-center gap-1.5 text-pink-300"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Club &amp; Arene</span>
-      <span class="flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Trasporti/Porti</span>
-      <span class="flex items-center gap-1.5 text-red-300"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Polizia/Carcere</span>
-      <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Natura/Spiagge</span>
+      <span class="flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Trasporti &amp; Porti</span>
+      <span class="flex items-center gap-1.5 text-red-300"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Polizia &amp; Carcere</span>
+      <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Natura &amp; Spiagge</span>
       <span class="flex items-center gap-1.5 text-purple-300"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Infrastrutture</span>
       <span class="flex items-center gap-1.5 text-indigo-300"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Residenze VIP</span>
     </div>
 
     <div class="text-gray-500 text-[10px]">
-      Dataset GTA VI Mapping Project (695 POI) • Coordinate Georeferenziate • Tracciamento Offline LocalStorage
+      Motore Cartografico Leaflet • 695 POI • Tracciamento Offline LocalStorage
     </div>
   </div>
 
@@ -464,6 +325,8 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
 </div>
 
 <script>
+  import L from 'leaflet';
+
   interface PoiData {
     id: string;
     name: string;
@@ -484,101 +347,69 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
     isIconic?: boolean;
   }
 
-  const categoryStyleMap: Record<string, { badgeBg: string; badgeBorder: string; badgeText: string }> = {
-    hotels: { badgeBg: 'bg-cyan-500/20', badgeBorder: 'border-cyan-400', badgeText: 'text-cyan-300' },
-    commercial: { badgeBg: 'bg-amber-500/20', badgeBorder: 'border-amber-400', badgeText: 'text-amber-300' },
-    nightlife: { badgeBg: 'bg-pink-500/20', badgeBorder: 'border-pink-400', badgeText: 'text-pink-300' },
-    transport: { badgeBg: 'bg-sky-500/20', badgeBorder: 'border-sky-400', badgeText: 'text-sky-300' },
-    services: { badgeBg: 'bg-red-500/20', badgeBorder: 'border-red-400', badgeText: 'text-red-300' },
-    nature: { badgeBg: 'bg-emerald-500/20', badgeBorder: 'border-emerald-400', badgeText: 'text-emerald-300' },
-    infrastructure: { badgeBg: 'bg-purple-500/20', badgeBorder: 'border-purple-400', badgeText: 'text-purple-300' },
-    residential: { badgeBg: 'bg-indigo-500/20', badgeBorder: 'border-indigo-400', badgeText: 'text-indigo-300' },
-    landmarks: { badgeBg: 'bg-white/10', badgeBorder: 'border-white/30', badgeText: 'text-gray-200' },
+  const categoryColorMap: Record<string, { bg: string; border: string; glow: string; text: string; glyph: string }> = {
+    hotels: { bg: '#06b6d4', border: '#ffffff', glow: 'rgba(6,182,212,0.6)', text: 'text-cyan-300', glyph: '🏨' },
+    commercial: { bg: '#f59e0b', border: '#ffffff', glow: 'rgba(245,158,11,0.6)', text: 'text-amber-300', glyph: '💰' },
+    nightlife: { bg: '#ec4899', border: '#ffffff', glow: 'rgba(236,72,153,0.6)', text: 'text-pink-300', glyph: '🍸' },
+    transport: { bg: '#0ea5e9', border: '#ffffff', glow: 'rgba(14,165,233,0.6)', text: 'text-sky-300', glyph: '⛽' },
+    services: { bg: '#ef4444', border: '#ffffff', glow: 'rgba(239,68,68,0.6)', text: 'text-red-300', glyph: '🚓' },
+    nature: { bg: '#10b981', border: '#ffffff', glow: 'rgba(16,185,129,0.6)', text: 'text-emerald-300', glyph: '🌴' },
+    infrastructure: { bg: '#a855f7', border: '#ffffff', glow: 'rgba(168,85,247,0.6)', text: 'text-purple-300', glyph: '🏗️' },
+    residential: { bg: '#6366f1', border: '#ffffff', glow: 'rgba(99,102,241,0.6)', text: 'text-indigo-300', glyph: '🏠' },
+    landmarks: { bg: '#f1f5f9', border: '#000000', glow: 'rgba(255,255,255,0.4)', text: 'text-gray-200', glyph: '⭐' },
   };
 
-  function initRealInteractiveMap() {
-    const container = document.getElementById('leonida-map-container');
-    const viewport = document.getElementById('map-viewport');
-    const canvas = document.getElementById('map-canvas');
-    const baseImg = document.getElementById('map-base-img') as HTMLImageElement | null;
+  let mapInstance: L.Map | null = null;
+
+  function initLeafletLeonidaMap() {
+    const mapContainer = document.getElementById('leonida-leaflet-map');
     const poisDataScript = document.getElementById('gta6-pois-data');
-    if (!container || !viewport || !canvas) return;
+    if (!mapContainer) return;
 
-    const vpEl = viewport;
-    const cvEl = canvas;
+    // Teardown previous instance if exists (e.g. Astro page transition)
+    if (mapInstance) {
+      mapInstance.remove();
+      mapInstance = null;
+    }
 
-    let poisData: PoiData[] = [];
+    let pois: PoiData[] = [];
     if (poisDataScript && poisDataScript.textContent) {
       try {
-        poisData = JSON.parse(poisDataScript.textContent);
+        pois = JSON.parse(poisDataScript.textContent);
       } catch {
-        poisData = [];
+        pois = [];
       }
     }
 
-    // Engine Dimensions & Bounds
-    const mapWidth = 2048;
-    const mapHeight = 2048;
-    const minZoom = 0.5;
-    const maxZoom = 4.0;
-    
-    // Initial center on Leonida mainland
-    const vpRect = vpEl.getBoundingClientRect();
-    let zoom = Math.max(0.75, Math.min(1.15, vpRect.width / 1350));
-    let panX = (vpRect.width / 2) - (880 * zoom);
-    let panY = (vpRect.height / 2) - (1000 * zoom);
+    // Leaflet CRS.Simple: [0, 0] at bottom-left, [2048, 2048] at top-right
+    const MAP_SIZE = 2048;
+    const bounds = new L.LatLngBounds([0, 0], [MAP_SIZE, MAP_SIZE]);
 
-    let isDragging = false;
-    let startPointerX = 0;
-    let startPointerY = 0;
-    let initialPanX = 0;
-    let initialPanY = 0;
-    let activePoiId: string | null = null;
-    let activeCategory = 'all';
+    const baseSatelliteUrl = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-satellite.jpg`;
+    const baseAtlasUrl = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-atlas.jpg`;
 
-    // Touch pinch state
-    let touchDistance = 0;
-    let isPinching = false;
+    const map = L.map('leonida-leaflet-map', {
+      crs: L.CRS.Simple,
+      minZoom: -1,
+      maxZoom: 3,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      maxBounds: new L.LatLngBounds([-300, -300], [MAP_SIZE + 300, MAP_SIZE + 300]),
+      attributionControl: false,
+    });
+    mapInstance = map;
 
-    // UI elements
-    const zoomInBtn = document.getElementById('btn-zoom-in');
-    const zoomOutBtn = document.getElementById('btn-zoom-out');
-    const zoomResetBtn = document.getElementById('btn-zoom-reset');
-    const centerViceBtn = document.getElementById('btn-center-vice');
-    const hudGps = document.getElementById('hud-gps-coords');
-    const hudZoom = document.getElementById('hud-zoom-level');
-    const hudMode = document.getElementById('hud-mode-indicator');
-    const mapStyleSat = document.getElementById('map-style-sat');
-    const mapStyleAtlas = document.getElementById('map-style-atlas');
+    const satelliteLayer = L.imageOverlay(baseSatelliteUrl, bounds);
+    const atlasLayer = L.imageOverlay(baseAtlasUrl, bounds);
 
-    const searchInput = document.getElementById('map-search-input') as HTMLInputElement | null;
-    const searchClear = document.getElementById('map-search-clear');
-    const categoryBtns = document.querySelectorAll<HTMLElement>('.map-category-btn');
-    const regionBtns = document.querySelectorAll<HTMLElement>('.map-region-btn');
-    const markers = document.querySelectorAll<HTMLElement>('.map-poi-marker');
+    // Default to Satellite HD
+    satelliteLayer.addTo(map);
+    map.fitBounds(bounds);
 
-    // Drawer elements
-    const drawer = document.getElementById('poi-detail-drawer');
-    const drawerClose = document.getElementById('drawer-close-btn');
-    const drawerCategoryBadge = document.getElementById('drawer-category-badge');
-    const drawerRegionBadge = document.getElementById('drawer-region-badge');
-    const drawerImage = document.getElementById('drawer-poi-image') as HTMLImageElement | null;
-    const drawerCoords = document.getElementById('drawer-coords-text');
-    const drawerTitle = document.getElementById('drawer-poi-title');
-    const drawerIrl = document.getElementById('drawer-poi-irl');
-    const drawerIrlBox = document.getElementById('drawer-poi-irl-box');
-    const drawerActivity = document.getElementById('drawer-poi-activity');
-    const drawerDesc = document.getElementById('drawer-poi-desc');
-    const drawerReward = document.getElementById('drawer-poi-reward');
-    const drawerCopyBtn = document.getElementById('drawer-copy-coords-btn');
-    const drawerCopyBtnText = document.getElementById('drawer-copy-btn-text');
-    const drawerToggleDiscovered = document.getElementById('drawer-toggle-discovered-btn');
-    const drawerDiscoveredIcon = document.getElementById('drawer-discovered-icon');
-    const drawerDiscoveredText = document.getElementById('drawer-discovered-text');
-    const progressCount = document.getElementById('map-progress-count');
-    const progressBar = document.getElementById('map-progress-bar');
+    // Initial center on Vice City
+    map.setView([1050, 1050], 0);
 
-    // LocalStorage for discovered POIs
+    // Storage for discovered POIs
     const STORAGE_KEY = 'leonida_discovered_pois_v3';
     function getDiscovered(): string[] {
       try {
@@ -596,307 +427,55 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
       }
     }
 
-    function updateDiscoveredUI() {
-      const discovered = getDiscovered();
-      const total = markers.length;
-      if (progressCount) {
-        progressCount.textContent = `${discovered.length} / ${total}`;
-      }
+    // Progress elements
+    const progressCount = document.getElementById('map-progress-count');
+    const progressBar = document.getElementById('map-progress-bar');
+    function updateProgressUI() {
+      const disc = getDiscovered();
+      if (progressCount) progressCount.textContent = `${disc.length} / ${pois.length}`;
       if (progressBar) {
-        const percent = total > 0 ? (discovered.length / total) * 100 : 0;
-        progressBar.style.width = `${percent}%`;
-      }
-
-      markers.forEach(marker => {
-        const id = marker.dataset.id;
-        const badge = marker.querySelector('.poi-discovered-badge') as HTMLElement | null;
-        if (id && badge) {
-          if (discovered.includes(id)) {
-            badge.classList.remove('hidden');
-          } else {
-            badge.classList.add('hidden');
-          }
-        }
-      });
-
-      if (activePoiId) {
-        const isDiscovered = discovered.includes(activePoiId);
-        if (drawerDiscoveredIcon) drawerDiscoveredIcon.textContent = isDiscovered ? '✓' : '○';
-        if (drawerDiscoveredText) drawerDiscoveredText.textContent = isDiscovered ? 'ESPLORATO (RIMUOVI)' : 'SEGNA COME ESPLORATO';
+        const pct = (disc.length / Math.max(1, pois.length)) * 100;
+        progressBar.style.width = `${pct}%`;
       }
     }
+    updateProgressUI();
 
-    // Apply Transformation Matrix
-    function applyTransform(smooth = false) {
-      const vp = vpEl.getBoundingClientRect();
-      const scaledW = mapWidth * zoom;
-      const scaledH = mapHeight * zoom;
-      const margin = 350;
+    // Drawer Elements
+    const drawer = document.getElementById('poi-detail-drawer');
+    const drawerClose = document.getElementById('drawer-close-btn');
+    const drawerCategoryBadge = document.getElementById('drawer-category-badge');
+    const drawerRegionBadge = document.getElementById('drawer-region-badge');
+    const drawerImage = document.getElementById('drawer-poi-image') as HTMLImageElement | null;
+    const drawerCoords = document.getElementById('drawer-coords-text');
+    const drawerTitle = document.getElementById('drawer-poi-title');
+    const drawerIrl = document.getElementById('drawer-poi-irl');
+    const drawerIrlBox = document.getElementById('drawer-poi-irl-box');
+    const drawerActivity = document.getElementById('drawer-poi-activity');
+    const drawerDesc = document.getElementById('drawer-poi-desc');
+    const drawerReward = document.getElementById('drawer-poi-reward');
+    const drawerCopyBtn = document.getElementById('drawer-copy-coords-btn');
+    const drawerCopyBtnText = document.getElementById('drawer-copy-btn-text');
+    const drawerToggleDiscovered = document.getElementById('drawer-toggle-discovered-btn');
+    const drawerDiscoveredIcon = document.getElementById('drawer-discovered-icon');
+    const drawerDiscoveredText = document.getElementById('drawer-discovered-text');
 
-      const minPanX = vp.width - scaledW - margin;
-      const maxPanX = margin;
-      const minPanY = vp.height - scaledH - margin;
-      const maxPanY = margin;
+    let activePoi: PoiData | null = null;
 
-      panX = Math.max(minPanX, Math.min(maxPanX, panX));
-      panY = Math.max(minPanY, Math.min(maxPanY, panY));
-
-      cvEl.style.transition = smooth ? 'transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none';
-      cvEl.style.transform = `matrix(${zoom}, 0, 0, ${zoom}, ${panX}, ${panY})`;
-
-      if (hudZoom) {
-        hudZoom.textContent = `${Math.round(zoom * 100)}%`;
-      }
-    }
-
-    function panZoomTo(targetX: number, targetY: number, targetZoom: number) {
-      const vp = vpEl.getBoundingClientRect();
-      zoom = Math.max(minZoom, Math.min(maxZoom, targetZoom));
-      panX = (vp.width / 2) - (targetX * zoom);
-      panY = (vp.height / 2) - (targetY * zoom);
-      applyTransform(true);
-    }
-
-    function zoomAround(delta: number, clientAnchorX?: number, clientAnchorY?: number) {
-      const vp = vpEl.getBoundingClientRect();
-      const anchorX = clientAnchorX !== undefined ? clientAnchorX - vp.left : vp.width / 2;
-      const anchorY = clientAnchorY !== undefined ? clientAnchorY - vp.top : vp.height / 2;
-
-      const mapX = (anchorX - panX) / zoom;
-      const mapY = (anchorY - panY) / zoom;
-
-      const newZoom = Math.max(minZoom, Math.min(maxZoom, zoom * delta));
-      if (newZoom === zoom) return;
-
-      zoom = newZoom;
-      panX = anchorX - (mapX * zoom);
-      panY = anchorY - (mapY * zoom);
-
-      applyTransform(false);
-    }
-
-    // Map Mode Switcher (Satellite vs Atlas)
-    mapStyleSat?.addEventListener('click', () => {
-      if (baseImg) baseImg.src = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-satellite.jpg`;
-      mapStyleSat.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
-      if (mapStyleAtlas) mapStyleAtlas.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
-      if (hudMode) { hudMode.textContent = 'SATELLITE HD'; hudMode.className = 'text-cyan-400 font-bold uppercase'; }
-    });
-
-    mapStyleAtlas?.addEventListener('click', () => {
-      if (baseImg) baseImg.src = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-atlas.jpg`;
-      mapStyleAtlas.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
-      if (mapStyleSat) mapStyleSat.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
-      if (hudMode) { hudMode.textContent = 'ATLAS RADAR'; hudMode.className = 'text-amber-400 font-bold uppercase'; }
-    });
-
-    // Initial positioning
-    applyTransform(false);
-    updateDiscoveredUI();
-
-    // Mouse / Pointer Event Listeners for Dragging
-    vpEl.addEventListener('pointerdown', (e: PointerEvent) => {
-      if ((e.target as HTMLElement).closest('.map-poi-marker, button, input, #poi-detail-drawer')) {
-        return;
-      }
-      isDragging = true;
-      startPointerX = e.clientX;
-      startPointerY = e.clientY;
-      initialPanX = panX;
-      initialPanY = panY;
-      vpEl.setPointerCapture(e.pointerId);
-    });
-
-    vpEl.addEventListener('pointermove', (e: PointerEvent) => {
-      const vp = vpEl.getBoundingClientRect();
-      const cursorX = (e.clientX - vp.left - panX) / zoom;
-      const cursorY = (e.clientY - vp.top - panY) / zoom;
-      
-      const lat = (28.4 - (cursorY / mapHeight) * 3.8).toFixed(4);
-      const lng = (82.8 - (cursorX / mapWidth) * 3.2).toFixed(4);
-      if (hudGps) {
-        hudGps.textContent = `${lat}° N, ${lng}° W`;
-      }
-
-      if (!isDragging) return;
-      const dx = e.clientX - startPointerX;
-      const dy = e.clientY - startPointerY;
-      panX = initialPanX + dx;
-      panY = initialPanY + dy;
-      applyTransform(false);
-    });
-
-    const endDrag = (e: PointerEvent) => {
-      if (isDragging) {
-        isDragging = false;
-        try {
-          vpEl.releasePointerCapture(e.pointerId);
-        } catch {}
-      }
-    };
-    vpEl.addEventListener('pointerup', endDrag);
-    vpEl.addEventListener('pointercancel', endDrag);
-
-    // Mouse Wheel Zoom
-    vpEl.addEventListener('wheel', (e: WheelEvent) => {
-      e.preventDefault();
-      const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
-      zoomAround(zoomFactor, e.clientX, e.clientY);
-    }, { passive: false });
-
-    // Touch Pinch-to-Zoom for Mobile
-    vpEl.addEventListener('touchstart', (e: TouchEvent) => {
-      if (e.touches.length === 2) {
-        isPinching = true;
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        touchDistance = Math.hypot(dx, dy);
-      }
-    }, { passive: true });
-
-    vpEl.addEventListener('touchmove', (e: TouchEvent) => {
-      if (isPinching && e.touches.length === 2) {
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        const dist = Math.hypot(dx, dy);
-        if (touchDistance > 0) {
-          const factor = dist / touchDistance;
-          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-          const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-          zoomAround(factor, midX, midY);
-        }
-        touchDistance = dist;
-      }
-    }, { passive: true });
-
-    vpEl.addEventListener('touchend', (e: TouchEvent) => {
-      if (e.touches.length < 2) {
-        isPinching = false;
-      }
-    }, { passive: true });
-
-    // Button Controls
-    zoomInBtn?.addEventListener('click', () => zoomAround(1.28));
-    zoomOutBtn?.addEventListener('click', () => zoomAround(0.78));
-    
-    zoomResetBtn?.addEventListener('click', () => {
-      const vp = vpEl.getBoundingClientRect();
-      const targetZoom = Math.max(0.75, Math.min(1.15, vp.width / 1350));
-      panZoomTo(880, 1000, targetZoom);
-    });
-
-    centerViceBtn?.addEventListener('click', () => {
-      panZoomTo(1050, 900, 1.6);
-    });
-
-    // Quick Region Jump Buttons
-    regionBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cx = parseFloat(btn.dataset.cx || '880');
-        const cy = parseFloat(btn.dataset.cy || '1000');
-        const targetZoom = parseFloat(btn.dataset.zoom || '1.0');
-
-        regionBtns.forEach(b => {
-          b.classList.remove('bg-white/10', 'text-white', 'border-white/30', 'font-bold');
-          b.classList.add('bg-black/40', 'text-gray-400', 'border-white/10');
-        });
-        btn.classList.add('bg-white/10', 'text-white', 'border-white/30', 'font-bold');
-        btn.classList.remove('bg-black/40', 'text-gray-400', 'border-white/10');
-
-        panZoomTo(cx, cy, targetZoom);
-      });
-    });
-
-    // Category Filtering Logic
-    function applyFilters() {
-      const query = (searchInput?.value || '').trim().toLowerCase();
-
-      markers.forEach(marker => {
-        const category = marker.dataset.category || '';
-        const name = (marker.dataset.name || '').toLowerCase();
-        const irl = (marker.dataset.irl || '').toLowerCase();
-        const isIconic = marker.dataset.iconic === 'true';
-
-        let matchesCat = false;
-        if (activeCategory === 'all') {
-          matchesCat = true;
-        } else if (activeCategory === 'iconic') {
-          matchesCat = isIconic;
-        } else {
-          matchesCat = category === activeCategory;
-        }
-
-        const matchesQuery = !query || name.includes(query) || irl.includes(query);
-
-        if (matchesCat && matchesQuery) {
-          marker.classList.remove('hidden');
-        } else {
-          marker.classList.add('hidden');
-        }
-      });
-    }
-
-    categoryBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.category || 'all';
-        activeCategory = cat;
-
-        categoryBtns.forEach(b => {
-          b.classList.remove('bg-white', 'text-black', 'border-white', 'active-category');
-          b.classList.add('bg-black/60', 'text-gray-300', 'border-white/10');
-        });
-        btn.classList.add('bg-white', 'text-black', 'border-white', 'active-category');
-        btn.classList.remove('bg-black/60', 'text-gray-300', 'border-white/10');
-
-        applyFilters();
-      });
-    });
-
-    // Search Input Logic
-    searchInput?.addEventListener('input', () => {
-      const val = searchInput.value.trim();
-      if (searchClear) {
-        searchClear.classList.toggle('hidden', val.length === 0);
-      }
-      applyFilters();
-
-      if (val.length >= 3) {
-        const visibleMarkers = Array.from(markers).filter(m => !m.classList.contains('hidden'));
-        if (visibleMarkers.length === 1) {
-          const m = visibleMarkers[0];
-          const x = parseFloat(m.dataset.x || '50');
-          const y = parseFloat(m.dataset.y || '50');
-          panZoomTo((x / 100) * mapWidth, (y / 100) * mapHeight, 1.8);
-        }
-      }
-    });
-
-    searchClear?.addEventListener('click', () => {
-      if (searchInput) {
-        searchInput.value = '';
-        searchInput.focus();
-      }
-      searchClear.classList.add('hidden');
-      applyFilters();
-    });
-
-    // POI Selection & Drawer Opening
-    function openPoiDetails(id: string) {
-      const poi = poisData.find(p => p.id === id);
-      if (!poi || !drawer) return;
-
-      activePoiId = poi.id;
+    function openPoi(poi: PoiData) {
+      activePoi = poi;
+      if (!drawer) return;
 
       if (drawerTitle) drawerTitle.textContent = poi.name;
       if (drawerCategoryBadge) {
         drawerCategoryBadge.textContent = poi.categoryLabel;
-        const style = categoryStyleMap[poi.category] || categoryStyleMap.landmarks;
-        drawerCategoryBadge.className = `px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-widest border ${style.badgeBg} ${style.badgeBorder} ${style.badgeText}`;
+        const col = categoryColorMap[poi.category] || categoryColorMap.landmarks;
+        drawerCategoryBadge.style.borderColor = col.bg;
+        drawerCategoryBadge.style.color = col.bg;
       }
       if (drawerRegionBadge) drawerRegionBadge.textContent = poi.regionName;
       if (drawerImage) {
-        drawerImage.src = poi.image;
-        drawerImage.alt = poi.name;
+        const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+        drawerImage.src = poi.image.startsWith('http') ? poi.image : `${base}${poi.image.startsWith('/') ? poi.image : `/${poi.image}`}`;
       }
       if (drawerCoords) drawerCoords.textContent = poi.coords;
       if (drawerIrl && drawerIrlBox) {
@@ -912,59 +491,31 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
       if (drawerReward) drawerReward.textContent = poi.reward;
 
       const discovered = getDiscovered();
-      const isDiscovered = discovered.includes(poi.id);
-      if (drawerDiscoveredIcon) drawerDiscoveredIcon.textContent = isDiscovered ? '✓' : '○';
-      if (drawerDiscoveredText) drawerDiscoveredText.textContent = isDiscovered ? 'ESPLORATO (RIMUOVI)' : 'SEGNA COME ESPLORATO';
+      const isDisc = discovered.includes(poi.id);
+      if (drawerDiscoveredIcon) drawerDiscoveredIcon.textContent = isDisc ? '✓' : '○';
+      if (drawerDiscoveredText) drawerDiscoveredText.textContent = isDisc ? 'ESPLORATO (RIMUOVI)' : 'SEGNA COME ESPLORATO';
 
       drawer.classList.remove('translate-x-full');
       drawer.setAttribute('aria-hidden', 'false');
 
-      const mapX = (poi.x / 100) * mapWidth;
-      const mapY = (poi.y / 100) * mapHeight;
-      panZoomTo(mapX, mapY, Math.max(zoom, 1.4));
+      const lat = (1 - (poi.y / 100)) * MAP_SIZE;
+      const lng = (poi.x / 100) * MAP_SIZE;
+      map.flyTo([lat, lng], Math.max(map.getZoom(), 1.5), { duration: 0.7 });
     }
 
-    function closePoiDetails() {
+    function closeDrawer() {
       if (!drawer) return;
       drawer.classList.add('translate-x-full');
       drawer.setAttribute('aria-hidden', 'true');
-      activePoiId = null;
+      activePoi = null;
     }
 
-    markers.forEach(marker => {
-      marker.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const id = marker.dataset.id;
-        if (id) openPoiDetails(id);
-      });
-    });
-
-    drawerClose?.addEventListener('click', closePoiDetails);
-
-    window.addEventListener('keydown', (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closePoiDetails();
-      }
-      if (document.activeElement?.tagName !== 'INPUT') {
-        if (e.key === '+' || e.key === '=') zoomAround(1.2);
-        if (e.key === '-' || e.key === '_') zoomAround(0.8);
-        if (e.key === '0') {
-          const vp = vpEl.getBoundingClientRect();
-          const targetZoom = Math.max(0.75, Math.min(1.15, vp.width / 1350));
-          panZoomTo(880, 1000, targetZoom);
-        }
-        if (e.key === 'ArrowUp') { panY += 50; applyTransform(true); }
-        if (e.key === 'ArrowDown') { panY -= 50; applyTransform(true); }
-        if (e.key === 'ArrowLeft') { panX += 50; applyTransform(true); }
-        if (e.key === 'ArrowRight') { panX -= 50; applyTransform(true); }
-      }
-    });
+    drawerClose?.addEventListener('click', closeDrawer);
 
     drawerCopyBtn?.addEventListener('click', async () => {
-      const poi = poisData.find(p => p.id === activePoiId);
-      if (!poi) return;
+      if (!activePoi) return;
       try {
-        await navigator.clipboard.writeText(`${poi.name} [GPS: ${poi.coords}]`);
+        await navigator.clipboard.writeText(`${activePoi.name} [GPS: ${activePoi.coords}]`);
         if (drawerCopyBtnText) {
           const prev = drawerCopyBtnText.textContent;
           drawerCopyBtnText.textContent = 'COPIATO NEGLI APPUNTI! ✓';
@@ -978,22 +529,268 @@ const categoryStyles: Record<string, { bg: string; border: string; text: string;
     });
 
     drawerToggleDiscovered?.addEventListener('click', () => {
-      if (!activePoiId) return;
-      let discovered = getDiscovered();
-      if (discovered.includes(activePoiId)) {
-        discovered = discovered.filter(id => id !== activePoiId);
+      if (!activePoi) return;
+      const currentPoi = activePoi;
+      let disc = getDiscovered();
+      if (disc.includes(currentPoi.id)) {
+        disc = disc.filter(id => id !== currentPoi.id);
       } else {
-        discovered.push(activePoiId);
+        disc.push(currentPoi.id);
       }
-      saveDiscovered(discovered);
-      updateDiscoveredUI();
+      saveDiscovered(disc);
+      updateProgressUI();
+      const isDisc = disc.includes(currentPoi.id);
+      if (drawerDiscoveredIcon) drawerDiscoveredIcon.textContent = isDisc ? '✓' : '○';
+      if (drawerDiscoveredText) drawerDiscoveredText.textContent = isDisc ? 'ESPLORATO (RIMUOVI)' : 'SEGNA COME ESPLORATO';
+    });
+
+    // Create Category LayerGroups & Markers
+    const categoryLayers: Record<string, L.LayerGroup> = {
+      hotels: L.layerGroup().addTo(map),
+      commercial: L.layerGroup().addTo(map),
+      nightlife: L.layerGroup().addTo(map),
+      transport: L.layerGroup().addTo(map),
+      services: L.layerGroup().addTo(map),
+      nature: L.layerGroup().addTo(map),
+      infrastructure: L.layerGroup().addTo(map),
+      residential: L.layerGroup().addTo(map),
+      landmarks: L.layerGroup().addTo(map),
+    };
+
+    const markerMap = new Map<string, { marker: L.Marker; poi: PoiData }>();
+
+    pois.forEach(poi => {
+      const lat = (1 - (poi.y / 100)) * MAP_SIZE;
+      const lng = (poi.x / 100) * MAP_SIZE;
+      const style = categoryColorMap[poi.category] || categoryColorMap.landmarks;
+      const isIconic = poi.isIconic || poi.category === 'hotels' || poi.category === 'nightlife' || poi.category === 'services';
+
+      const size = isIconic ? 28 : 20;
+      const iconHtml = `
+        <div class="relative flex items-center justify-center cursor-pointer group" style="width: ${size}px; height: ${size}px;">
+          <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-125" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
+            <span style="font-size: ${isIconic ? '13px' : '10px'};">${style.glyph}</span>
+          </div>
+        </div>
+      `;
+
+      const customIcon = L.divIcon({
+        html: iconHtml,
+        className: 'gta6-custom-pin',
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        popupAnchor: [0, -size / 2],
+      });
+
+      const marker = L.marker([lat, lng], { icon: customIcon });
+
+      // Sleek popup
+      const popupContent = `
+        <div style="font-family: inherit; width: 230px; padding: 12px; background: #0c0919; border-radius: 14px; color: #fff;">
+          <div style="font-size: 9px; font-weight: bold; text-transform: uppercase; color: ${style.bg}; letter-spacing: 0.1em; margin-bottom: 4px;">
+            ${poi.categoryLabel} • ${poi.regionName}
+          </div>
+          <div style="font-size: 13px; font-weight: 900; line-height: 1.2; text-transform: uppercase; margin-bottom: 4px;">
+            ${poi.name}
+          </div>
+          ${poi.irlName ? `<div style="font-size: 10px; color: #9ca3af; font-style: italic; margin-bottom: 8px;">${poi.irlName}</div>` : ''}
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-family: monospace; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;">
+            <span style="color: #67e8f9;">${poi.coords}</span>
+            <span style="color: #fbbf24; font-weight: bold;">DETTAGLI ➔</span>
+          </div>
+        </div>
+      `;
+      marker.bindPopup(popupContent);
+
+      marker.on('click', () => {
+        openPoi(poi);
+      });
+
+      const targetLayer = categoryLayers[poi.category] || categoryLayers.landmarks;
+      targetLayer.addLayer(marker);
+      markerMap.set(poi.id, { marker, poi });
+    });
+
+    // Style Switcher (Satellite vs Atlas)
+    const btnSat = document.getElementById('map-style-sat');
+    const btnAtlas = document.getElementById('map-style-atlas');
+    const hudMode = document.getElementById('hud-mode-indicator');
+
+    btnSat?.addEventListener('click', () => {
+      if (map.hasLayer(atlasLayer)) map.removeLayer(atlasLayer);
+      if (!map.hasLayer(satelliteLayer)) satelliteLayer.addTo(map);
+      btnSat.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
+      if (btnAtlas) btnAtlas.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
+      if (hudMode) { hudMode.textContent = 'SATELLITE HD'; hudMode.className = 'text-cyan-400 font-bold uppercase'; }
+    });
+
+    btnAtlas?.addEventListener('click', () => {
+      if (map.hasLayer(satelliteLayer)) map.removeLayer(satelliteLayer);
+      if (!map.hasLayer(atlasLayer)) atlasLayer.addTo(map);
+      btnAtlas.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
+      if (btnSat) btnSat.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
+      if (hudMode) { hudMode.textContent = 'ATLAS RADAR'; hudMode.className = 'text-amber-400 font-bold uppercase'; }
+    });
+
+    // Category Filtering
+    let currentCategory = 'all';
+    const categoryBtns = document.querySelectorAll<HTMLElement>('.map-category-btn');
+
+    function applyCategory(catId: string) {
+      currentCategory = catId;
+      categoryBtns.forEach(btn => {
+        const isMatch = btn.dataset.category === catId;
+        if (isMatch) {
+          btn.classList.add('bg-white', 'text-black', 'border-white', 'active-category');
+          btn.classList.remove('bg-black/60', 'text-gray-300', 'border-white/10');
+        } else {
+          btn.classList.remove('bg-white', 'text-black', 'border-white', 'active-category');
+          btn.classList.add('bg-black/60', 'text-gray-300', 'border-white/10');
+        }
+      });
+
+      if (catId === 'all') {
+        Object.values(categoryLayers).forEach(layer => {
+          if (!map.hasLayer(layer)) map.addLayer(layer);
+        });
+      } else if (catId === 'iconic') {
+        Object.values(categoryLayers).forEach(layer => layer.clearLayers());
+        pois.forEach(p => {
+          if (p.isIconic) {
+            const item = markerMap.get(p.id);
+            if (item) {
+              const lyr = categoryLayers[p.category] || categoryLayers.landmarks;
+              lyr.addLayer(item.marker);
+              if (!map.hasLayer(lyr)) map.addLayer(lyr);
+            }
+          }
+        });
+      } else {
+        Object.entries(categoryLayers).forEach(([key, layer]) => {
+          if (key === catId) {
+            // Restore all items of this category
+            layer.clearLayers();
+            pois.forEach(p => {
+              if (p.category === catId) {
+                const item = markerMap.get(p.id);
+                if (item) layer.addLayer(item.marker);
+              }
+            });
+            if (!map.hasLayer(layer)) map.addLayer(layer);
+          } else {
+            if (map.hasLayer(layer)) map.removeLayer(layer);
+          }
+        });
+      }
+    }
+
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.category || 'all';
+        applyCategory(cat);
+      });
+    });
+
+    // Quick Region Jumps
+    const regionBtns = document.querySelectorAll<HTMLElement>('.map-region-btn');
+    regionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLat = parseFloat(btn.dataset.targetLat || '1024');
+        const targetLng = parseFloat(btn.dataset.targetLng || '1024');
+        const targetZoom = parseFloat(btn.dataset.targetZoom || '0');
+
+        regionBtns.forEach(b => {
+          b.classList.remove('bg-white/10', 'text-white', 'border-white/30', 'font-bold');
+          b.classList.add('bg-black/40', 'text-gray-400', 'border-white/10');
+        });
+        btn.classList.add('bg-white/10', 'text-white', 'border-white/30', 'font-bold');
+        btn.classList.remove('bg-black/40', 'text-gray-400', 'border-white/10');
+
+        map.flyTo([targetLat, targetLng], targetZoom, { duration: 0.8 });
+      });
+    });
+
+    // Live Search
+    const searchInput = document.getElementById('map-search-input') as HTMLInputElement | null;
+    const searchClear = document.getElementById('map-search-clear');
+
+    searchInput?.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (searchClear) searchClear.classList.toggle('hidden', q.length === 0);
+
+      if (q.length === 0) {
+        applyCategory(currentCategory);
+        return;
+      }
+
+      // Filter across all markers
+      Object.values(categoryLayers).forEach(l => l.clearLayers());
+      let matchedCount = 0;
+      let firstMatch: PoiData | null = null;
+
+      pois.forEach(p => {
+        const match = p.name.toLowerCase().includes(q) ||
+                      (p.irlName && p.irlName.toLowerCase().includes(q)) ||
+                      p.categoryLabel.toLowerCase().includes(q) ||
+                      p.activityType.toLowerCase().includes(q) ||
+                      p.regionName.toLowerCase().includes(q);
+
+        if (match) {
+          matchedCount++;
+          if (!firstMatch) firstMatch = p;
+          const item = markerMap.get(p.id);
+          if (item) {
+            const lyr = categoryLayers[p.category] || categoryLayers.landmarks;
+            lyr.addLayer(item.marker);
+            if (!map.hasLayer(lyr)) map.addLayer(lyr);
+          }
+        }
+      });
+
+      const singleMatch = firstMatch as PoiData | null;
+      if (matchedCount === 1 && singleMatch) {
+        const lat = (1 - (singleMatch.y / 100)) * MAP_SIZE;
+        const lng = (singleMatch.x / 100) * MAP_SIZE;
+        map.flyTo([lat, lng], 1.8, { duration: 0.6 });
+      }
+    });
+
+    searchClear?.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      searchClear.classList.add('hidden');
+      applyCategory(currentCategory);
+    });
+
+    // HUD Telemetry Live Tracking
+    const hudGps = document.getElementById('hud-gps-coords');
+    const hudZoom = document.getElementById('hud-zoom-level');
+
+    map.on('mousemove', (e: L.LeafletMouseEvent) => {
+      if (hudGps) {
+        // Simulated GPS: Leonida is inspired by Florida ~25.5°N - 28.5°N, 80.0°W - 82.5°W
+        const latRatio = e.latlng.lat / MAP_SIZE;
+        const lngRatio = e.latlng.lng / MAP_SIZE;
+        const simLat = 24.5 + (latRatio * 3.8);
+        const simLng = 81.9 - (lngRatio * 2.2);
+        hudGps.textContent = `${simLat.toFixed(4)}° N, ${simLng.toFixed(4)}° W`;
+      }
+    });
+
+    map.on('zoomend', () => {
+      if (hudZoom) {
+        const zoomPct = Math.round(Math.pow(2, map.getZoom()) * 100);
+        hudZoom.textContent = `${zoomPct}%`;
+      }
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initRealInteractiveMap);
+    document.addEventListener('DOMContentLoaded', initLeafletLeonidaMap);
   } else {
-    initRealInteractiveMap();
+    initLeafletLeonidaMap();
   }
-  document.addEventListener('astro:page-load', initRealInteractiveMap);
+  document.addEventListener('astro:page-load', initLeafletLeonidaMap);
 </script>

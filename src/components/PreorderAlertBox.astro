@@ -1,37 +1,37 @@
 ---
-// Day-One Launch Radar & Midnight Unlock Notification Center
-// Verified against launch date: November 19, 2026 (Pre-load active November 17, 2026)
+// Official Rockstar Games Announcements & Trailer 2 Radar
+// Verified against official Rockstar Games Newswire & Take-Two guidance (Fall 2025)
 ---
 
-<section id="launch-radar" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Sblocco Mezzanotte e Pre-load">
+<section id="launch-radar" class="my-20 scroll-mt-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-label="Radar Annunci Rockstar Games">
   <div class="taste-card p-8 sm:p-12 relative overflow-hidden bg-gradient-to-b from-[#18112d] via-[#0f0b1f] to-[#07050d] border border-white/15">
     
     <!-- Ambient Flare -->
     <div class="absolute -right-20 -top-20 w-80 h-80 bg-vice-cyan/15 rounded-full blur-[100px] pointer-events-none"></div>
 
     <div class="max-w-3xl mb-8 relative z-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-emerald-400/40 text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest mb-3">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>COUNTDOWN DAY-ONE // PRE-LOAD ATTIVO DAL 17 NOVEMBRE</span>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1433] border border-cyan-400/40 text-[10px] font-mono font-bold text-cyan-300 uppercase tracking-widest mb-3">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span>RADAR UFFICIALE // TRAILER 2 &amp; PRE-ORDINI ROCKSTAR GAMES</span>
       </div>
       <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-        LANCIO MONDIALE TRA POCHI GIORNI: <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">PREPARATI AL DAY-ONE</span>
+        AVVISO PRIORITARIO: <span class="bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan bg-clip-text text-transparent">TRAILER 2 &amp; PRE-ORDINI</span>
       </h2>
       <p class="text-sm sm:text-base text-gray-300 mt-2 font-normal leading-relaxed">
-        I pre-ordini di Grand Theft Auto VI sono ufficialmente attivi su PlayStation Store, Microsoft Store e presso i rivenditori fisici. Il pre-load automatico di circa 150 GB si avvia martedì 17 Novembre (48 ore prima dell'uscita). Attiva la notifica istantanea per l'apertura dei server a mezzanotte del 19 Novembre 2026.
+        Rockstar Games non ha ancora aperto i pre-ordini ufficiali per Grand Theft Auto VI. Attiva la notifica sul tuo dispositivo per ricevere l'avviso istantaneo non appena Rockstar Games pubblicherà il <strong>Trailer 2</strong> o renderà disponibili i pre-order su PlayStation Store e Xbox Store.
       </p>
     </div>
 
     <!-- Quick Actions Row: Pre-Order Buttons + Notification Setup -->
     <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-6 relative z-10">
       
-      <!-- Primary Pre-Order Shortcut Button -->
+      <!-- Primary Action: Explore Interactive Map -->
       <a
-        href="#pre-order"
+        href="#leonida"
         class="taste-btn px-8 py-4 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs sm:text-sm font-mono tracking-widest uppercase transition-all duration-300 shadow-2xl flex items-center justify-center gap-2 shrink-0"
       >
-        <span>PRE-ORDINA ORA SU STORE UFFICIALI</span>
-        <span class="text-base font-bold">➔</span>
+        <span>ESPLORA LA MAPPA INTERATTIVA</span>
+        <span class="text-base font-bold">🗺️</span>
       </a>
 
       <!-- Notification Setup Island -->
@@ -41,10 +41,10 @@
         <div id="alert-success-state" class="hidden text-emerald-300">
           <div class="flex items-center gap-2 font-mono font-bold text-xs text-white mb-1">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>NOTIFICA SBLOCCO MEZZANOTTE ATTIVA SU QUESTO DISPOSITIVO</span>
+            <span>NOTIFICHE RADAR ATTIVE SU QUESTO DISPOSITIVO</span>
           </div>
           <p class="text-[11px] text-gray-400 font-mono">
-            Riceverai una notifica prioritaria allo scoccare delle 00:00 CET del 19 Novembre 2026.
+            Riceverai una notifica prioritaria non appena Rockstar Games pubblicherà il Trailer 2 o aprirà i pre-order ufficiali.
           </p>
           <button
             type="button"
@@ -62,20 +62,23 @@
             id="alert-email-input"
             name="email"
             required
-            placeholder="La tua email per l'avviso di mezzanotte..."
-            class="flex-1 px-4 py-2.5 rounded-xl bg-black/90 border border-white/20 text-white placeholder-gray-500 text-xs font-mono focus:outline-none focus:border-vice-cyan transition-colors"
+            placeholder="La tua email per l'avviso immediato..."
+            class="flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-gray-500 font-mono text-xs focus:outline-none focus:border-cyan-400 transition-colors"
           />
           <button
             type="submit"
             id="alert-submit-btn"
-            class="taste-btn px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer border border-white/10"
+            class="taste-btn px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg whitespace-nowrap"
           >
-            AVVISAMI A MEZZANOTTE
+            ATTIVA RADAR ➔
           </button>
         </form>
-
         <div id="alert-toast-msg" class="hidden mt-2 p-2 rounded-lg text-xs font-mono"></div>
+        <p class="text-[10px] font-mono text-gray-500 mt-2">
+          Nessuno spam. Notifiche solo per annunci confermati da Rockstar Games e Take-Two.
+        </p>
       </div>
+
     </div>
   </div>
 </section>
@@ -119,7 +122,7 @@
           const perm = await Notification.requestPermission();
           if (perm === 'granted') {
             new Notification('Leonida Index // GTA VI Midnight Watch', {
-              body: 'Notifica attivata. Riceverai un alert allo sblocco dei server a mezzanotte del 19 Novembre.',
+              body: 'Notifica radar attivata. Riceverai un alert prioritario non appena Rockstar Games pubblicherà il Trailer 2 o aprirà i pre-order.',
               icon: '/images/rockstar-vi-logo.png',
             });
           }

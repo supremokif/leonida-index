@@ -19,10 +19,11 @@ export const GET: APIRoute = async ({ site }) => {
       developer: db.releaseInfo.developer,
       publisher: db.releaseInfo.publisher,
       releaseDate: db.releaseInfo.releaseDate,
+      releaseWindow: db.releaseInfo.releaseWindow,
       releaseDateHuman: db.releaseInfo.releaseDateHuman,
       preloadDate: db.releaseInfo.preloadDate,
-      preloadActive: new Date() >= new Date(db.releaseInfo.preloadDate),
-      preordersActive: true,
+      preloadActive: false,
+      preordersActive: false,
       platforms: db.releaseInfo.platforms,
       downloadSize: {
         ps5: db.releaseInfo.downloadSizePS5,

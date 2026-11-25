@@ -3,14 +3,15 @@
     "gameTitle": "Grand Theft Auto VI",
     "developer": "Rockstar Games",
     "publisher": "Take-Two Interactive",
-    "releaseDate": "2026-11-19T00:00:00",
-    "releaseDateHuman": "19 Novembre 2026",
-    "preloadDate": "2026-11-17T00:00:00",
-    "preloadDateHuman": "17 Novembre 2026 (48 ore prima del lancio)",
+    "releaseDate": "2025-10-01T00:00:00",
+    "releaseWindow": "Autunno 2025",
+    "releaseDateHuman": "Autunno 2025",
+    "preloadDate": "TBA",
+    "preloadDateHuman": "In attesa di comunicazione ufficiale Rockstar Games",
     "platforms": ["PlayStation 5", "PlayStation 5 Pro", "Xbox Series X", "Xbox Series S"],
-    "downloadSizePS5": "150 GB (Spazio libero consigliato: 180 GB)",
-    "downloadSizeXbox": "155 GB (Spazio libero consigliato: 180 GB)",
-    "engine": "Rockstar Advanced Game Engine (RAGE)",
+    "downloadSizePS5": "In attesa di specifiche ufficiali (Stima >150 GB)",
+    "downloadSizeXbox": "In attesa di specifiche ufficiali (Stima >150 GB)",
+    "engine": "Rockstar Advanced Game Engine (RAGE 9)",
     "setting": "Stato di Leonida (Vice City e aree limitrofe)",
     "targetFramerates": {
       "ps5": "Specifiche grafiche ufficiali in fase di ottimizzazione da parte di Rockstar Games",
@@ -20,85 +21,50 @@
     },
     "unlockSchedule": [
       {
-        "city": "Auckland / Wellington",
-        "region": "Nuova Zelanda",
-        "timezone": "NZDT (UTC+13)",
-        "unlockTime": "19 Nov 2026 - 00:00 (Stima Mezzanotte)",
-        "notes": "Primo territorio al mondo nello sblocco a mezzanotte locale"
-      },
-      {
-        "city": "Sydney / Melbourne",
-        "region": "Australia Orientale",
-        "timezone": "AEDT (UTC+11)",
-        "unlockTime": "19 Nov 2026 - 00:00 (Stima Mezzanotte)",
-        "notes": "Sblocco mezzanotte rolling australiano"
-      },
-      {
-        "city": "Tokyo / Seoul",
-        "region": "Giappone e Corea del Sud",
-        "timezone": "JST (UTC+9)",
-        "unlockTime": "19 Nov 2026 - 00:00 (Stima Mezzanotte)",
-        "notes": "Sblocco mezzanotte orario asiatico"
-      },
-      {
-        "city": "Roma / Berlino / Parigi / Madrid",
-        "region": "Europa Centrale",
+        "city": "Roma / Milano",
+        "region": "Italia / Europa Centrale",
         "timezone": "CET (UTC+1)",
-        "unlockTime": "19 Nov 2026 - 00:00 (Stima Mezzanotte)",
-        "notes": "Orario di riferimento per l'Italia e l'Europa continentale"
+        "unlockTime": "Autunno 2025 (In attesa di orario ufficiale)",
+        "notes": "Orario ufficiale di lancio per l'Italia"
       },
       {
-        "city": "Londra / Dublino / Lisbona",
-        "region": "Regno Unito e Irlanda",
+        "city": "Londra",
+        "region": "Regno Unito",
         "timezone": "GMT (UTC+0)",
-        "unlockTime": "19 Nov 2026 - 00:00 (Stima Mezzanotte)",
-        "notes": "Sblocco mezzanotte fuso orario di Greenwich"
+        "unlockTime": "Autunno 2025 (In attesa di orario ufficiale)",
+        "notes": "Fuso orario Rockstar Games HQ"
       },
       {
-        "city": "New York / Miami / Atlanta",
+        "city": "New York / Miami",
         "region": "Costa Orientale USA",
         "timezone": "EST (UTC-5)",
-        "unlockTime": "19 Nov 2026 - 00:00 (Stima Mezzanotte)",
-        "notes": "Fuso orario locale in cui è ambientato lo Stato di Leonida"
+        "unlockTime": "Autunno 2025 (In attesa di orario ufficiale)",
+        "notes": "Fuso orario dell'ambientazione dello Stato di Leonida"
       },
       {
-        "city": "Chicago / Dallas",
-        "region": "USA Centrale",
-        "timezone": "CST (UTC-6)",
-        "unlockTime": "18 Nov 2026 - 23:00 (Stima)",
-        "notes": "Allineamento orario con la mezzanotte EST di New York"
-      },
-      {
-        "city": "Denver / Phoenix",
-        "region": "USA Montagne",
-        "timezone": "MST (UTC-7)",
-        "unlockTime": "18 Nov 2026 - 22:00 (Stima)",
-        "notes": "Allineamento orario con la mezzanotte EST"
-      },
-      {
-        "city": "Los Angeles / San Francisco / Seattle",
+        "city": "Los Angeles",
         "region": "Costa Pacifica USA",
         "timezone": "PST (UTC-8)",
-        "unlockTime": "18 Nov 2026 - 21:00 (Stima)",
-        "notes": "Allineamento con la mezzanotte della Costa Est"
+        "unlockTime": "Autunno 2025 (In attesa di orario ufficiale)",
+        "notes": "Costa Ovest USA"
       }
     ],
     "faq": [
       {
         "question": "Qual è la data di uscita ufficiale di Grand Theft Auto VI?",
-        "answer": "Nelle comunicazioni finanziarie ufficiali, Take-Two Interactive ha confermato la finestra di lancio per il 2025/2026. La community di appassionati e i mercati monitorano il 19 Novembre 2026 come data di riferimento del countdown per il lancio su console current-gen."
+        "answer": "Rockstar Games e Take-Two Interactive hanno confermato ufficialmente nei report finanziari che Grand Theft Auto VI uscirà nell'Autunno 2025 per PlayStation 5 e Xbox Series X|S."
       },
       {
-        "question": "Come funziona il Pre-load di GTA 6 su PlayStation 5 e Xbox?",
-        "answer": "Il pre-load digitale è attivo da martedì 17 Novembre 2026 (48 ore prima dello sblocco). Tutti i giocatori che hanno pre-ordinato Grand Theft Auto VI in formato digitale su PlayStation Store e Microsoft Store possono avviare il pre-download automatico di circa 150 GB, in modo che il gioco sia pronto e giocabile all'istante allo scoccare della mezzanotte del 19 Novembre."
+        "question": "I pre-ordini di GTA 6 sono aperti?",
+        "answer": "No. Rockstar Games non ha ancora aperto i pre-ordini ufficiali né comunicato le edizioni definitive del gioco. I pre-ordini apriranno in concomitanza con i prossimi annunci promozionali."
       },
       {
         "question": "Quali sono le piattaforme di gioco confermate al lancio?",
-        "answer": "Grand Theft Auto VI è ufficialmente disponibile per PlayStation 5 e Xbox Series X|S (con supporto avanzato e ottimizzazioni per PS5 Pro). Come da tradizione per le principali produzioni Rockstar Games, la versione PC non è prevista al lancio iniziale su console."
+        "answer": "Grand Theft Auto VI è ufficialmente in sviluppo per PlayStation 5 e Xbox Series X|S (con supporto a PlayStation 5 Pro). Una versione per PC non è stata annunciata per il lancio iniziale."
       },
       {
-        "question": "Quanto spazio di archiviazione richiede GTA 6 su SSD?",
-        "answer": "Grand Theft Auto VI richiede circa 150 GB su PlayStation 5 e 155 GB su Xbox Series X|S. È consigliato mantenere almeno 180 GB di spazio libero su SSD NVMe per gestire agevolmente l'installazione, la decompressione dei pacchetti e le patch del Day One."
+        "question": "Quanto spazio di archiviazione richiederà GTA 6 su SSD?",
+        "answer": "Le specifiche dimensionali ufficiali non sono ancora state rese note da Rockstar Games. Gli esperti del settore stimano uno spazio di installazione superiore a 150 GB su SSD NVMe."
       },
       {
         "question": "Quali sono le 6 regioni ufficiali dello Stato di Leonida in Grand Theft Auto VI?",

@@ -7,10 +7,10 @@ export const GET: APIRoute = async ({ site }) => {
 
   const items = [
     {
-      title: 'Grand Theft Auto VI - Lancio Mondiale 19 Novembre 2026',
+      title: 'Grand Theft Auto VI - Finestra di Lancio Autunno 2025',
       link: `${siteUrl}/`,
-      description: 'Conto alla rovescia in tempo reale, orari di sblocco a mezzanotte e specifiche ufficiali per PS5 e Xbox Series X|S.',
-      pubDate: new Date('2026-11-15T09:00:00Z').toUTCString(),
+      description: 'Stato ufficiale Take-Two Interactive, mappa cartografica interattiva di Leonida e archivio trailer 4K.',
+      pubDate: new Date().toUTCString(),
     },
     {
       title: 'Guida Completa alla Mappa dello Stato di Leonida',

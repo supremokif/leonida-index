@@ -32,7 +32,7 @@ ${trailers.map(t => `- **${t.title}** (#${t.number})
   - URL: ${siteOrigin}/trailers/${t.slug}
   - Summary: ${t.summary}`).join('\n\n')}
 
-## 3. Global Timezone Unlock Schedule (November 19, 2026)
+## 3. Global Timezone Launch Schedule (Fall 2025)
 | City / Territory | Region | Timezone | Local Unlock Date & Time | Notes |
 |---|---|---|---|---|
 ${releaseInfo.unlockSchedule.map(s => `| ${s.city} | ${s.region} | ${s.timezone} | ${s.unlockTime} | ${s.notes} |`).join('\n')}

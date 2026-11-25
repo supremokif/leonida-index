@@ -33,7 +33,7 @@ import ViralShareBar from './ViralShareBar.astro';
 
     <!-- Official Date Tagline -->
     <div data-i18n="hero.coming_date" class="text-xs sm:text-base font-mono font-bold tracking-[0.3em] uppercase text-white/90 mb-2 drop-shadow">
-      IN ARRIVO IL 19 NOVEMBRE 2026
+      IN ARRIVO NELL'AUTUNNO 2025
     </div>
 
     <!-- Official Rockstar Synopsis Quote -->
@@ -46,9 +46,9 @@ import ViralShareBar from './ViralShareBar.astro';
       <div class="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/10 text-[10px] font-mono">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span data-i18n="hero.countdown_title" class="font-bold tracking-[0.2em] text-[#fdb813] uppercase">CONTO ALLA ROVESCIA AL LANCIO MONDIALE</span>
+          <span data-i18n="hero.countdown_title" class="font-bold tracking-[0.2em] text-[#fdb813] uppercase">FINESTRA DI LANCIO MONDIALE</span>
         </div>
-        <span class="text-gray-400 font-semibold">19 NOV 2026 // 00:00 CET</span>
+        <span class="text-cyan-300 font-semibold font-mono">AUTUNNO 2025 // PS5 &amp; XBOX</span>
       </div>
 
       <!-- 4 Numeric Blocks -->
@@ -76,10 +76,10 @@ import ViralShareBar from './ViralShareBar.astro';
       </div>
 
       <div class="mt-3 pt-2 flex items-center justify-between text-[9px] font-mono text-gray-400 px-1">
-        <span data-i18n="hero.unlock_label">SBLOCCO ORE 00:00 (FUSO ORARIO ITALIANO)</span>
+        <span data-i18n="hero.unlock_label">FINESTRA CONFERMATA NEI REPORT FINANZIARI TAKE-TWO</span>
         <span class="text-emerald-400 font-bold flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span data-i18n="hero.sync_active">SINCRONIZZAZIONE ATTIVA</span>
+          <span data-i18n="hero.sync_active">FONTE UFFICIALE ROCKSTAR</span>
         </span>
       </div>
     </div>
@@ -145,8 +145,8 @@ import ViralShareBar from './ViralShareBar.astro';
 
 <script>
   function initLaunchCountdown() {
-    // Official Launch Target: November 19, 2026 at 00:00:00 CET (UTC+1)
-    const targetDate = new Date('2026-11-19T00:00:00+01:00').getTime();
+    // Official Launch Target: Fall 2025 (October 1, 2025 target for Fall window)
+    const targetDate = new Date('2025-10-01T00:00:00+02:00').getTime();
 
     const daysEl = document.getElementById('hero-cd-days');
     const hoursEl = document.getElementById('hero-cd-hours');
