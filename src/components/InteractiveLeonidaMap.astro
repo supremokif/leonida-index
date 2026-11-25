@@ -1,6 +1,5 @@
 ---
 import poisData from '../data/leonida_pois.json';
-import { resolvePath } from '../utils/paths';
 
 export interface POI {
   id: string;
@@ -22,21 +21,60 @@ export interface POI {
   isIconic?: boolean;
 }
 
-const pois: POI[] = poisData as POI[];
-const iconicCount = pois.filter(p => p.isIconic).length;
+interface Props {
+  fullScreenPage?: boolean;
+}
 
-const categories = [
-  { id: 'all', label: 'TUTTI I POI', count: pois.length, color: 'text-white border-white/20' },
-  { id: 'iconic', label: '⭐ PRINCIPALI', count: iconicCount, color: 'text-amber-400 border-amber-400/40' },
-  { id: 'hotels', label: 'HOTEL ART DÉCO', count: pois.filter(p => p.category === 'hotels').length, color: 'text-cyan-400 border-cyan-400/40' },
-  { id: 'commercial', label: 'RAPINE & COMMERCIO', count: pois.filter(p => p.category === 'commercial').length, color: 'text-amber-400 border-amber-400/40' },
-  { id: 'nightlife', label: 'NIGHTLIFE & CLUB', count: pois.filter(p => p.category === 'nightlife').length, color: 'text-vice-pink border-vice-pink/40' },
-  { id: 'transport', label: 'TRASPORTI & HUB', count: pois.filter(p => p.category === 'transport').length, color: 'text-sky-400 border-sky-400/40' },
-  { id: 'services', label: 'POLIZIA & GIUSTIZIA', count: pois.filter(p => p.category === 'services').length, color: 'text-red-400 border-red-400/40' },
-  { id: 'nature', label: 'NATURA & PALUDI', count: pois.filter(p => p.category === 'nature').length, color: 'text-emerald-400 border-emerald-400/40' },
-  { id: 'infrastructure', label: 'INFRASTRUTTURE', count: pois.filter(p => p.category === 'infrastructure').length, color: 'text-purple-400 border-purple-400/40' },
-  { id: 'residential', label: 'RESIDENZE VIP', count: pois.filter(p => p.category === 'residential').length, color: 'text-indigo-400 border-indigo-400/40' },
-  { id: 'landmarks', label: 'MONUMENTI', count: pois.filter(p => p.category === 'landmarks').length, color: 'text-gray-300 border-white/20' },
+const { fullScreenPage = false } = Astro.props;
+
+const pois: POI[] = poisData as POI[];
+
+// GTABase 5 Macro-Groups Organization
+const filterGroups = [
+  {
+    id: 'shops',
+    name: 'NEGOZI & ECONOMIA',
+    icon: '🏪',
+    categories: [
+      { id: 'commercial', label: 'Rapine & Negozi', count: pois.filter(p => p.category === 'commercial').length, color: '#f59e0b', glyph: '💰' },
+    ],
+  },
+  {
+    id: 'properties',
+    name: 'PROPRIETÀ & ALLOGGI',
+    icon: '🏠',
+    categories: [
+      { id: 'hotels', label: 'Hotel Art Déco & Resort', count: pois.filter(p => p.category === 'hotels').length, color: '#06b6d4', glyph: '🏨' },
+      { id: 'residential', label: 'Residenze & Ville VIP', count: pois.filter(p => p.category === 'residential').length, color: '#6366f1', glyph: '🏠' },
+    ],
+  },
+  {
+    id: 'activities',
+    name: 'ATTIVITÀ & NIGHTLIFE',
+    icon: '🎯',
+    categories: [
+      { id: 'nightlife', label: 'Club, Arene & Bar', count: pois.filter(p => p.category === 'nightlife').length, color: '#ec4899', glyph: '🍸' },
+      { id: 'nature', label: 'Spiagge, Parchi & Fauna', count: pois.filter(p => p.category === 'nature').length, color: '#10b981', glyph: '🌴' },
+    ],
+  },
+  {
+    id: 'transport',
+    name: 'INFRASTRUTTURE & MOBILITÀ',
+    icon: '⛽',
+    categories: [
+      { id: 'transport', label: 'Pompe Benzina & Porti', count: pois.filter(p => p.category === 'transport').length, color: '#0ea5e9', glyph: '⛽' },
+      { id: 'infrastructure', label: 'Ponti & Impianti Industriali', count: pois.filter(p => p.category === 'infrastructure').length, color: '#a855f7', glyph: '🏗️' },
+    ],
+  },
+  {
+    id: 'places',
+    name: 'SERVIZI PUBBLICI & SEGRETI',
+    icon: '📍',
+    categories: [
+      { id: 'services', label: 'Polizia, Carcere & Sanità', count: pois.filter(p => p.category === 'services').length, color: '#ef4444', glyph: '🚓' },
+      { id: 'landmarks', label: 'Monumenti & Easter Egg', count: pois.filter(p => p.category === 'landmarks').length, color: '#f1f5f9', glyph: '⭐' },
+    ],
+  },
 ];
 
 const regions = [
@@ -49,285 +87,243 @@ const regions = [
 ];
 ---
 
-<div class="relative w-full rounded-3xl bg-[#090712] border border-white/15 overflow-hidden shadow-2xl flex flex-col select-none" id="leonida-map-container">
-  
-  <!-- Map Top Bar: Controls, Category Filters, Search & Progress -->
-  <div class="w-full bg-[#0d0a1a]/95 border-b border-white/10 p-4 sm:p-5 backdrop-blur-xl z-20 flex flex-col gap-3.5">
-    
-    <!-- Top Row: Brand, Satellite/Radar Mode Switcher, Search & Progress -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      
-      <!-- Title & Live Cartography Badge -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00f0ff] via-[#ff007a] to-[#fdb813] p-[1px] shadow-[0_0_18px_rgba(0,240,255,0.35)] shrink-0">
-          <div class="w-full h-full bg-[#090712] rounded-[11px] flex items-center justify-center font-mono font-black text-xs text-white">
-            GTA6
+<div
+  class={`gtab-map-root relative w-full overflow-hidden border border-white/15 bg-[#090712] select-none flex flex-row ${
+    fullScreenPage ? 'h-[calc(100vh-80px)] rounded-2xl shadow-2xl' : 'h-[750px] rounded-3xl shadow-2xl my-6'
+  }`}
+  id="gtab-map-app"
+>
+  <!-- 1. GTABase Left Collapsible Sidebar -->
+  <aside
+    id="gtab-sidebar"
+    class="gtab-sidebar absolute lg:relative top-0 left-0 bottom-0 z-[1000] w-[320px] max-w-[85vw] h-full bg-[#0c0919] border-r border-white/10 flex flex-col shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out shrink-0"
+  >
+    <!-- Sidebar Header -->
+    <div class="p-4 sm:p-5 border-b border-white/10 bg-gradient-to-b from-[#18112e] to-[#0c0919] relative">
+      <div class="flex items-center justify-between gap-3 mb-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00f0ff] via-[#ff007a] to-[#fdb813] p-[1px]">
+            <div class="w-full h-full bg-[#090712] rounded-[7px] flex items-center justify-center font-mono font-black text-[11px] text-white">
+              VI
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h2 class="text-base sm:text-lg font-black text-white uppercase tracking-tight font-sans">
-              MAPPA INTERATTIVA REALE DELLO STATO DI LEONIDA
+          <div>
+            <h2 class="text-sm font-black text-white uppercase tracking-tight font-sans leading-none">
+              MAPPA DI GTA 6
             </h2>
-            <span class="px-2 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-[9px] font-mono font-bold text-cyan-300 uppercase tracking-widest hidden md:inline-block">
-              COMMUNITY MAPPING PROJECT
-            </span>
-          </div>
-          <p class="text-xs text-gray-400 font-mono">
-            {pois.length} Attività e Punti di Interesse Ufficiali • Coordinate Geodesiche • Doppia Vista Satellitare &amp; Atlas
-          </p>
-        </div>
-      </div>
-
-      <!-- Controls Right: Map Mode Switcher & Search & Progress -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        
-        <!-- Satellite / Atlas Toggle -->
-        <div class="flex items-center p-1 rounded-xl bg-black/80 border border-white/15 text-xs font-mono">
-          <button
-            type="button"
-            id="map-style-sat"
-            class="px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm"
-          >
-            🛰️ SATELLITE HD
-          </button>
-          <button
-            type="button"
-            id="map-style-atlas"
-            class="px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer"
-          >
-            🗺️ ATLAS RADAR
-          </button>
-        </div>
-
-        <!-- Discovered Progress Pill -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono shadow-sm">
-          <span class="text-gray-400">ESPLORATI:</span>
-          <span id="map-progress-count" class="font-bold text-emerald-400">0 / {pois.length}</span>
-          <div class="w-16 h-1.5 bg-zinc-800 rounded-full overflow-hidden hidden sm:block">
-            <div id="map-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            <span class="text-[10px] font-mono text-cyan-300 tracking-wider">STATO DI LEONIDA</span>
           </div>
         </div>
 
-        <!-- Live Instant Search Input -->
-        <div class="relative w-full sm:w-56">
-          <input
-            type="text"
-            id="map-search-input"
-            placeholder="Cerca hotel, rapina, club..."
-            class="w-full px-3 py-1.5 pl-8 rounded-xl bg-black/80 border border-white/20 text-xs text-white placeholder-gray-500 font-mono focus:outline-none focus:border-cyan-400 transition-colors"
-          />
-          <svg class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <button
-            type="button"
-            id="map-search-clear"
-            class="hidden absolute right-2 top-1.5 text-gray-400 hover:text-white text-xs font-mono cursor-pointer"
-            aria-label="Cancella ricerca"
-          >
-            ✕
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Region Jump Bar -->
-    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none text-[11px] font-mono">
-      <span class="text-gray-500 uppercase tracking-widest text-[9px] shrink-0 mr-1 hidden sm:inline">REGIONE:</span>
-      {regions.map((reg, idx) => (
+        <!-- Mobile Close Button -->
         <button
           type="button"
-          data-region={reg.id}
-          data-target-lat={reg.targetLat}
-          data-target-lng={reg.targetLng}
-          data-target-zoom={reg.targetZoom}
-          class={`map-region-btn px-2.5 py-1 rounded-lg border uppercase tracking-wider transition-all duration-150 cursor-pointer shrink-0 ${
-            idx === 0 
-              ? 'bg-white/10 text-white border-white/30 font-bold' 
-              : 'bg-black/40 text-gray-400 hover:text-white border-white/10 hover:border-white/25'
-          }`}
-        >
-          {reg.label}
-        </button>
-      ))}
-    </div>
-
-    <!-- Category Filter Chips -->
-    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-white/10 text-[11px] font-mono">
-      {categories.map((cat, idx) => (
-        <button
-          type="button"
-          data-category={cat.id}
-          class={`map-category-btn px-2.5 py-1 rounded-xl border font-bold uppercase tracking-wider transition-all duration-150 cursor-pointer shrink-0 flex items-center gap-1.5 ${
-            idx === 0 
-              ? 'bg-white text-black border-white shadow-md active-category' 
-              : 'bg-black/60 text-gray-300 hover:text-white border-white/10 hover:border-white/30'
-          }`}
-        >
-          <span>{cat.label}</span>
-          <span class="px-1.5 py-0.2 rounded-md bg-white/10 text-[9px] opacity-80">{cat.count}</span>
-        </button>
-      ))}
-    </div>
-  </div>
-
-  <!-- Map Main Interactive Viewport with Leaflet Container -->
-  <div class="relative w-full h-[620px] sm:h-[720px] lg:h-[820px] bg-[#05040a] overflow-hidden select-none" id="map-viewport">
-    
-    <!-- Floating HUD Telemetry (Real-Time GPS Coordinates & Zoom Level) -->
-    <div class="absolute top-4 left-4 z-[500] pointer-events-none flex flex-col gap-2">
-      <div class="px-3.5 py-2 rounded-xl bg-black/85 backdrop-blur-md border border-white/15 text-[11px] font-mono shadow-xl flex flex-col gap-1">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          <span class="text-gray-400 font-bold">GPS TELEMETRY:</span>
-          <span id="hud-gps-coords" class="text-cyan-300 font-bold">25.7617° N, 80.1918° W</span>
-        </div>
-        <div class="flex items-center justify-between text-[10px] text-gray-500 pt-1 border-t border-white/10 gap-3">
-          <span>ZOOM: <span id="hud-zoom-level" class="text-white font-bold">100%</span></span>
-          <span id="hud-mode-indicator" class="text-cyan-400 font-bold uppercase">SATELLITE HD</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Leaflet Native Map Engine Container -->
-    <div id="leonida-leaflet-map" class="w-full h-full z-[10] bg-[#05040a]"></div>
-
-    <!-- POI Detail Side Drawer (Slides in on Click) -->
-    <div
-      id="poi-detail-drawer"
-      class="absolute top-0 right-0 h-full w-full sm:w-[420px] bg-[#0c0919]/95 backdrop-blur-2xl border-l border-white/15 z-[1000] transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-[-15px_0_40px_rgba(0,0,0,0.85)]"
-      aria-hidden="true"
-    >
-      <!-- Drawer Header Bar -->
-      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span id="drawer-category-badge" class="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-widest border border-cyan-400 bg-cyan-500/20 text-cyan-300">
-            HOTEL ART DÉCO
-          </span>
-          <span id="drawer-region-badge" class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] font-mono text-gray-400 uppercase tracking-widest">
-            VICE CITY
-          </span>
-        </div>
-        <button
-          type="button"
-          id="drawer-close-btn"
-          class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white flex items-center justify-center font-mono text-sm transition-colors cursor-pointer"
-          aria-label="Chiudi dettaglio POI"
+          id="btn-sidebar-close"
+          class="lg:hidden w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center text-xs font-mono transition-colors cursor-pointer"
+          aria-label="Chiudi barra laterale"
         >
           ✕
         </button>
       </div>
 
-      <!-- Drawer Scrollable Content -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 font-mono text-xs">
-        
-        <!-- POI Photo Preview -->
-        <div class="relative w-full h-44 rounded-2xl overflow-hidden border border-white/10 bg-black/60 shadow-inner group">
-          <img
-            id="drawer-poi-image"
-            src={resolvePath('/images/vice-ocean-drive.jpg')}
-            alt="Anteprima POI Leonida"
-            class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
-          
-          <!-- GPS Overlay on Photo -->
-          <div class="absolute bottom-2.5 left-3 text-[10px] text-gray-300 font-mono flex items-center gap-1.5 bg-black/75 px-2 py-0.5 rounded border border-white/15">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-            <span id="drawer-coords-text">25.7809° N, 80.1303° W</span>
-          </div>
+      <p class="text-[11px] text-gray-400 font-mono leading-tight">
+        {pois.length} Attività, Collezionabili &amp; Punti di Interesse georeferenziati.
+      </p>
+
+      <!-- Global Progress Bar -->
+      <div class="mt-3 pt-3 border-t border-white/10">
+        <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+          <span class="text-gray-400">TROVATI:</span>
+          <span id="gtab-progress-text" class="font-bold text-emerald-400">0 / {pois.length} (0%)</span>
         </div>
-
-        <!-- POI Title & Real-World Counterpart -->
-        <div>
-          <h3 id="drawer-poi-title" class="text-xl font-black text-white font-sans uppercase tracking-tight leading-tight">
-            Ocean View Hotel
-          </h3>
-          <div id="drawer-poi-irl-box" class="flex items-center gap-1.5 mt-1 text-gray-400 text-xs">
-            <span class="text-amber-400">🏛️</span>
-            <span class="text-gray-400">Controparte Reale:</span>
-            <span id="drawer-poi-irl" class="text-white font-semibold">Clevelander Hotel, Ocean Drive</span>
-          </div>
+        <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-white/10">
+          <div id="gtab-progress-fill" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
         </div>
+      </div>
 
-        <!-- Activity & Mission Details -->
-        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-          <div class="flex items-center justify-between text-[11px] text-gray-400 pb-2 border-b border-white/10">
-            <span>TIPO ATTIVITÀ:</span>
-            <span id="drawer-poi-activity" class="font-bold text-white uppercase">Esplorazione &amp; Alloggio</span>
-          </div>
-          <p id="drawer-poi-desc" class="text-gray-300 leading-relaxed text-xs font-normal">
-            Iconico hotel Art Déco sulla passeggiata costiera di Ocean Beach, illuminato da spettacolari neon notturni.
-          </p>
-        </div>
+      <!-- Quick Actions (Show All / Hide All / Reset) -->
+      <div class="grid grid-cols-3 gap-1.5 mt-3 text-[10px] font-mono">
+        <button
+          type="button"
+          id="btn-show-all"
+          class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition-all text-center cursor-pointer border border-white/10"
+        >
+          MOSTRA TUTTI
+        </button>
+        <button
+          type="button"
+          id="btn-hide-all"
+          class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white font-bold transition-all text-center cursor-pointer border border-white/10"
+        >
+          NASCONDI
+        </button>
+        <button
+          type="button"
+          id="btn-reset-found"
+          class="px-2 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 font-bold transition-all text-center cursor-pointer border border-red-500/30"
+        >
+          RESET
+        </button>
+      </div>
 
-        <!-- Reward / Loot Box -->
-        <div class="p-3 rounded-xl bg-gradient-to-r from-cyan-950/30 to-purple-950/30 border border-cyan-500/30 flex items-start gap-2.5">
-          <span class="text-base text-cyan-300">💎</span>
-          <div>
-            <div class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">BOTTINO &amp; INTERAZIONE</div>
-            <div id="drawer-poi-reward" class="text-gray-200 text-xs mt-0.5">Punto di salvataggio &amp; Veicoli rari nel parcheggio retrostante</div>
-          </div>
-        </div>
-
-        <!-- Actions: Copy GPS & Toggle Discovered -->
-        <div class="pt-2 space-y-2.5">
-          <!-- Copy GPS Button -->
-          <button
-            type="button"
-            id="drawer-copy-coords-btn"
-            class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer border border-white/15 active:scale-98"
-          >
-            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-            </svg>
-            <span id="drawer-copy-btn-text">COPIA COORDINATE GPS</span>
-          </button>
-
-          <!-- Toggle Discovered State Button -->
-          <button
-            type="button"
-            id="drawer-toggle-discovered-btn"
-            class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-98"
-          >
-            <span id="drawer-discovered-icon">○</span>
-            <span id="drawer-discovered-text">SEGNA COME ESPLORATO</span>
-          </button>
-        </div>
-
+      <!-- Search Input -->
+      <div class="relative mt-3">
+        <input
+          type="text"
+          id="gtab-search-input"
+          placeholder="Cerca luoghi, negozi, armi..."
+          class="w-full px-3 py-2 pl-8 rounded-xl bg-black/80 border border-white/15 text-xs text-white placeholder-gray-500 font-mono focus:outline-none focus:border-cyan-400 transition-colors"
+        />
+        <svg class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <button
+          type="button"
+          id="gtab-search-clear"
+          class="hidden absolute right-2.5 top-2 text-gray-400 hover:text-white text-xs font-mono cursor-pointer"
+        >
+          ✕
+        </button>
       </div>
     </div>
 
-  </div>
+    <!-- Category Groups Accordion List (Scrollable) -->
+    <div class="flex-1 overflow-y-auto p-3 space-y-3 font-mono text-xs scrollbar-thin scrollbar-thumb-white/10">
+      {filterGroups.map(group => (
+        <div class="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden">
+          <!-- Group Title Bar -->
+          <div class="px-3.5 py-2.5 bg-black/40 border-b border-white/10 flex items-center justify-between text-[11px] font-bold text-gray-300">
+            <span class="flex items-center gap-1.5">
+              <span>{group.icon}</span>
+              <span class="uppercase tracking-wider">{group.name}</span>
+            </span>
+          </div>
 
-  <!-- Map Legend Footer -->
-  <div class="w-full bg-[#0b0816] border-t border-white/10 p-3.5 sm:p-4 text-[11px] font-mono text-gray-400 flex flex-wrap items-center justify-between gap-4 z-20">
-    <div class="flex flex-wrap items-center gap-3.5">
-      <span class="text-gray-500 font-bold uppercase">LEGENDA ATTIVITÀ:</span>
-      <span class="flex items-center gap-1.5 text-cyan-300"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Hotel</span>
-      <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Rapine &amp; Negozi</span>
-      <span class="flex items-center gap-1.5 text-pink-300"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Club &amp; Arene</span>
-      <span class="flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Trasporti &amp; Porti</span>
-      <span class="flex items-center gap-1.5 text-red-300"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Polizia &amp; Carcere</span>
-      <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Natura &amp; Spiagge</span>
-      <span class="flex items-center gap-1.5 text-purple-300"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Infrastrutture</span>
-      <span class="flex items-center gap-1.5 text-indigo-300"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Residenze VIP</span>
+          <!-- Group Categories -->
+          <div class="divide-y divide-white/[0.04]">
+            {group.categories.map(cat => (
+              <div
+                class="gtab-cat-row px-3.5 py-2.5 flex items-center justify-between hover:bg-white/[0.04] transition-colors cursor-pointer select-none"
+                data-category={cat.id}
+              >
+                <div class="flex items-center gap-2.5">
+                  <span
+                    class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] shadow-sm shrink-0"
+                    style={`background-color: ${cat.color}; color: #000;`}
+                  >
+                    {cat.glyph}
+                  </span>
+                  <span class="text-xs text-white font-medium">{cat.label}</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] text-gray-400" id={`cat-count-${cat.id}`}>
+                    0/{cat.count}
+                  </span>
+                  <!-- Checkbox Switch -->
+                  <div
+                    class="gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-cyan-400 border-cyan-400 text-black active-checkbox"
+                    data-cat-toggle={cat.id}
+                  >
+                    ✓
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
 
-    <div class="text-gray-500 text-[10px]">
-      Motore Cartografico Leaflet • 695 POI • Tracciamento Offline LocalStorage
+    <!-- Sidebar Footer -->
+    <div class="p-3 border-t border-white/10 bg-black/60 text-[10px] font-mono text-gray-500 text-center">
+      GTA VI Interactive Map Engine • Stile GTABase
     </div>
-  </div>
+  </aside>
 
-  <!-- Safe JSON Data Payload for Client Engine -->
-  <script id="gta6-pois-data" type="application/json" set:html={JSON.stringify(pois)} />
+  <!-- 2. Main Map Canvas View -->
+  <main class="gtab-view relative flex-1 h-full bg-[#05040a] overflow-hidden">
+    
+    <!-- Floating Top Bar on Map: Sidebar Toggle + Style Switcher + Region Jumps -->
+    <div class="absolute top-3 left-3 right-3 z-[500] pointer-events-none flex flex-wrap items-center justify-between gap-2.5">
+      
+      <!-- Left: Open Sidebar Button -->
+      <button
+        type="button"
+        id="btn-sidebar-toggle"
+        class="pointer-events-auto taste-btn px-3.5 py-2 rounded-xl bg-[#0e0a1a]/90 hover:bg-[#18112d] text-white border border-white/20 hover:border-cyan-400 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider backdrop-blur-md shadow-xl transition-all cursor-pointer"
+        aria-label="Apri filtri mappa"
+      >
+        <span class="text-cyan-400">☰</span>
+        <span>FILTRI</span>
+        <span id="btn-sidebar-badge" class="px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 text-[10px]">695</span>
+      </button>
+
+      <!-- Center: Quick Region Jumps Bar (Hidden on small mobile) -->
+      <div class="pointer-events-auto hidden md:flex items-center gap-1 p-1 rounded-xl bg-black/85 border border-white/15 backdrop-blur-md text-[11px] font-mono shadow-xl">
+        {regions.map((reg, idx) => (
+          <button
+            type="button"
+            data-target-lat={reg.targetLat}
+            data-target-lng={reg.targetLng}
+            data-target-zoom={reg.targetZoom}
+            class={`gtab-region-btn px-2.5 py-1 rounded-lg uppercase tracking-wider transition-all duration-150 cursor-pointer ${
+              idx === 0 
+                ? 'bg-white/15 text-white font-bold' 
+                : 'text-gray-400 hover:text-white'
+            }`}
+          >
+            {reg.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Right: Layer Style Switcher (Satellite vs Atlas) -->
+      <div class="pointer-events-auto flex items-center p-1 rounded-xl bg-black/85 border border-white/15 backdrop-blur-md text-xs font-mono shadow-xl">
+        <button
+          type="button"
+          id="btn-layer-sat"
+          class="px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm"
+        >
+          🛰️ SATELLITE
+        </button>
+        <button
+          type="button"
+          id="btn-layer-atlas"
+          class="px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer"
+        >
+          🗺️ RADAR ATLAS
+        </button>
+      </div>
+    </div>
+
+    <!-- Telemetry HUD Bottom-Left -->
+    <div class="absolute bottom-4 left-4 z-[500] pointer-events-none hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/85 border border-white/15 backdrop-blur-md font-mono text-[10px] text-gray-400 shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span id="gtab-hud-coords" class="text-cyan-300 font-bold">25.7617° N, 80.1918° W</span>
+      <span>•</span>
+      <span>ZOOM: <strong id="gtab-hud-zoom" class="text-white">100%</strong></span>
+    </div>
+
+    <!-- Leaflet Interactive Canvas Container -->
+    <div id="gtab-leaflet-map" class="w-full h-full bg-[#05040a]"></div>
+
+    <!-- Sidebar Backdrop on Mobile -->
+    <div
+      id="gtab-sidebar-backdrop"
+      class="hidden lg:hidden absolute inset-0 bg-black/70 backdrop-blur-sm z-[990] transition-opacity duration-300"
+    ></div>
+
+  </main>
+
+  <!-- Safe JSON Payload -->
+  <script id="gtab-pois-json" type="application/json" set:html={JSON.stringify(pois)} />
 </div>
 
 <script>
   import L from 'leaflet';
 
-  interface PoiData {
+  interface PoiItem {
     id: string;
     name: string;
     rawName: string;
@@ -347,281 +343,261 @@ const regions = [
     isIconic?: boolean;
   }
 
-  const categoryColorMap: Record<string, { bg: string; border: string; glow: string; text: string; glyph: string }> = {
-    hotels: { bg: '#06b6d4', border: '#ffffff', glow: 'rgba(6,182,212,0.6)', text: 'text-cyan-300', glyph: '🏨' },
-    commercial: { bg: '#f59e0b', border: '#ffffff', glow: 'rgba(245,158,11,0.6)', text: 'text-amber-300', glyph: '💰' },
-    nightlife: { bg: '#ec4899', border: '#ffffff', glow: 'rgba(236,72,153,0.6)', text: 'text-pink-300', glyph: '🍸' },
-    transport: { bg: '#0ea5e9', border: '#ffffff', glow: 'rgba(14,165,233,0.6)', text: 'text-sky-300', glyph: '⛽' },
-    services: { bg: '#ef4444', border: '#ffffff', glow: 'rgba(239,68,68,0.6)', text: 'text-red-300', glyph: '🚓' },
-    nature: { bg: '#10b981', border: '#ffffff', glow: 'rgba(16,185,129,0.6)', text: 'text-emerald-300', glyph: '🌴' },
-    infrastructure: { bg: '#a855f7', border: '#ffffff', glow: 'rgba(168,85,247,0.6)', text: 'text-purple-300', glyph: '🏗️' },
-    residential: { bg: '#6366f1', border: '#ffffff', glow: 'rgba(99,102,241,0.6)', text: 'text-indigo-300', glyph: '🏠' },
-    landmarks: { bg: '#f1f5f9', border: '#000000', glow: 'rgba(255,255,255,0.4)', text: 'text-gray-200', glyph: '⭐' },
+  const categoryColorPalette: Record<string, { bg: string; border: string; glow: string; glyph: string }> = {
+    commercial: { bg: '#f59e0b', border: '#ffffff', glow: 'rgba(245,158,11,0.6)', glyph: '💰' },
+    hotels: { bg: '#06b6d4', border: '#ffffff', glow: 'rgba(6,182,212,0.6)', glyph: '🏨' },
+    residential: { bg: '#6366f1', border: '#ffffff', glow: 'rgba(99,102,241,0.6)', glyph: '🏠' },
+    nightlife: { bg: '#ec4899', border: '#ffffff', glow: 'rgba(236,72,153,0.6)', glyph: '🍸' },
+    nature: { bg: '#10b981', border: '#ffffff', glow: 'rgba(16,185,129,0.6)', glyph: '🌴' },
+    transport: { bg: '#0ea5e9', border: '#ffffff', glow: 'rgba(14,165,233,0.6)', glyph: '⛽' },
+    infrastructure: { bg: '#a855f7', border: '#ffffff', glow: 'rgba(168,85,247,0.6)', glyph: '🏗️' },
+    services: { bg: '#ef4444', border: '#ffffff', glow: 'rgba(239,68,68,0.6)', glyph: '🚓' },
+    landmarks: { bg: '#f1f5f9', border: '#111827', glow: 'rgba(255,255,255,0.4)', glyph: '⭐' },
   };
 
-  let mapInstance: L.Map | null = null;
+  let globalGtabMap: L.Map | null = null;
 
-  function initLeafletLeonidaMap() {
-    const mapContainer = document.getElementById('leonida-leaflet-map');
-    const poisDataScript = document.getElementById('gta6-pois-data');
-    if (!mapContainer) return;
+  function initGtabStyleMap() {
+    const mapRoot = document.getElementById('gtab-map-app');
+    const mapDiv = document.getElementById('gtab-leaflet-map');
+    const poisScript = document.getElementById('gtab-pois-json');
+    if (!mapRoot || !mapDiv || !poisScript) return;
 
-    // Teardown previous instance if exists (e.g. Astro page transition)
-    if (mapInstance) {
-      mapInstance.remove();
-      mapInstance = null;
+    if (globalGtabMap) {
+      globalGtabMap.remove();
+      globalGtabMap = null;
     }
 
-    let pois: PoiData[] = [];
-    if (poisDataScript && poisDataScript.textContent) {
-      try {
-        pois = JSON.parse(poisDataScript.textContent);
-      } catch {
-        pois = [];
-      }
+    let pois: PoiItem[] = [];
+    try {
+      pois = JSON.parse(poisScript.textContent || '[]');
+    } catch {
+      pois = [];
     }
 
-    // Leaflet CRS.Simple: [0, 0] at bottom-left, [2048, 2048] at top-right
-    const MAP_SIZE = 2048;
-    const bounds = new L.LatLngBounds([0, 0], [MAP_SIZE, MAP_SIZE]);
+    const MAP_EXTENT = 2048;
+    const bounds = new L.LatLngBounds([0, 0], [MAP_EXTENT, MAP_EXTENT]);
 
-    const baseSatelliteUrl = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-satellite.jpg`;
-    const baseAtlasUrl = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-atlas.jpg`;
+    const baseSatellite = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-satellite.jpg`;
+    const baseAtlas = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-atlas.jpg`;
 
-    const map = L.map('leonida-leaflet-map', {
+    const map = L.map('gtab-leaflet-map', {
       crs: L.CRS.Simple,
       minZoom: -1,
       maxZoom: 3,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
-      maxBounds: new L.LatLngBounds([-300, -300], [MAP_SIZE + 300, MAP_SIZE + 300]),
+      maxBounds: new L.LatLngBounds([-300, -300], [MAP_EXTENT + 300, MAP_EXTENT + 300]),
       attributionControl: false,
     });
-    mapInstance = map;
+    globalGtabMap = map;
 
-    const satelliteLayer = L.imageOverlay(baseSatelliteUrl, bounds);
-    const atlasLayer = L.imageOverlay(baseAtlasUrl, bounds);
+    const satelliteLayer = L.imageOverlay(baseSatellite, bounds);
+    const atlasLayer = L.imageOverlay(baseAtlas, bounds);
 
-    // Default to Satellite HD
+    // Initial Satellite layer
     satelliteLayer.addTo(map);
     map.fitBounds(bounds);
-
-    // Initial center on Vice City
     map.setView([1050, 1050], 0);
 
-    // Storage for discovered POIs
-    const STORAGE_KEY = 'leonida_discovered_pois_v3';
-    function getDiscovered(): string[] {
+    // LocalStorage for Found / Discovered
+    const FOUND_KEY = 'gtab_found_pois_v4';
+    function getFound(): string[] {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(FOUND_KEY);
         return raw ? JSON.parse(raw) : [];
       } catch {
         return [];
       }
     }
-    function saveDiscovered(ids: string[]) {
+    function saveFound(ids: string[]) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-      } catch (e) {
-        console.error('LocalStorage write error', e);
-      }
-    }
-
-    // Progress elements
-    const progressCount = document.getElementById('map-progress-count');
-    const progressBar = document.getElementById('map-progress-bar');
-    function updateProgressUI() {
-      const disc = getDiscovered();
-      if (progressCount) progressCount.textContent = `${disc.length} / ${pois.length}`;
-      if (progressBar) {
-        const pct = (disc.length / Math.max(1, pois.length)) * 100;
-        progressBar.style.width = `${pct}%`;
-      }
-    }
-    updateProgressUI();
-
-    // Drawer Elements
-    const drawer = document.getElementById('poi-detail-drawer');
-    const drawerClose = document.getElementById('drawer-close-btn');
-    const drawerCategoryBadge = document.getElementById('drawer-category-badge');
-    const drawerRegionBadge = document.getElementById('drawer-region-badge');
-    const drawerImage = document.getElementById('drawer-poi-image') as HTMLImageElement | null;
-    const drawerCoords = document.getElementById('drawer-coords-text');
-    const drawerTitle = document.getElementById('drawer-poi-title');
-    const drawerIrl = document.getElementById('drawer-poi-irl');
-    const drawerIrlBox = document.getElementById('drawer-poi-irl-box');
-    const drawerActivity = document.getElementById('drawer-poi-activity');
-    const drawerDesc = document.getElementById('drawer-poi-desc');
-    const drawerReward = document.getElementById('drawer-poi-reward');
-    const drawerCopyBtn = document.getElementById('drawer-copy-coords-btn');
-    const drawerCopyBtnText = document.getElementById('drawer-copy-btn-text');
-    const drawerToggleDiscovered = document.getElementById('drawer-toggle-discovered-btn');
-    const drawerDiscoveredIcon = document.getElementById('drawer-discovered-icon');
-    const drawerDiscoveredText = document.getElementById('drawer-discovered-text');
-
-    let activePoi: PoiData | null = null;
-
-    function openPoi(poi: PoiData) {
-      activePoi = poi;
-      if (!drawer) return;
-
-      if (drawerTitle) drawerTitle.textContent = poi.name;
-      if (drawerCategoryBadge) {
-        drawerCategoryBadge.textContent = poi.categoryLabel;
-        const col = categoryColorMap[poi.category] || categoryColorMap.landmarks;
-        drawerCategoryBadge.style.borderColor = col.bg;
-        drawerCategoryBadge.style.color = col.bg;
-      }
-      if (drawerRegionBadge) drawerRegionBadge.textContent = poi.regionName;
-      if (drawerImage) {
-        const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-        drawerImage.src = poi.image.startsWith('http') ? poi.image : `${base}${poi.image.startsWith('/') ? poi.image : `/${poi.image}`}`;
-      }
-      if (drawerCoords) drawerCoords.textContent = poi.coords;
-      if (drawerIrl && drawerIrlBox) {
-        if (poi.irlName) {
-          drawerIrl.textContent = poi.irlName;
-          drawerIrlBox.classList.remove('hidden');
-        } else {
-          drawerIrlBox.classList.add('hidden');
-        }
-      }
-      if (drawerActivity) drawerActivity.textContent = poi.activityType;
-      if (drawerDesc) drawerDesc.textContent = poi.description;
-      if (drawerReward) drawerReward.textContent = poi.reward;
-
-      const discovered = getDiscovered();
-      const isDisc = discovered.includes(poi.id);
-      if (drawerDiscoveredIcon) drawerDiscoveredIcon.textContent = isDisc ? '✓' : '○';
-      if (drawerDiscoveredText) drawerDiscoveredText.textContent = isDisc ? 'ESPLORATO (RIMUOVI)' : 'SEGNA COME ESPLORATO';
-
-      drawer.classList.remove('translate-x-full');
-      drawer.setAttribute('aria-hidden', 'false');
-
-      const lat = (1 - (poi.y / 100)) * MAP_SIZE;
-      const lng = (poi.x / 100) * MAP_SIZE;
-      map.flyTo([lat, lng], Math.max(map.getZoom(), 1.5), { duration: 0.7 });
-    }
-
-    function closeDrawer() {
-      if (!drawer) return;
-      drawer.classList.add('translate-x-full');
-      drawer.setAttribute('aria-hidden', 'true');
-      activePoi = null;
-    }
-
-    drawerClose?.addEventListener('click', closeDrawer);
-
-    drawerCopyBtn?.addEventListener('click', async () => {
-      if (!activePoi) return;
-      try {
-        await navigator.clipboard.writeText(`${activePoi.name} [GPS: ${activePoi.coords}]`);
-        if (drawerCopyBtnText) {
-          const prev = drawerCopyBtnText.textContent;
-          drawerCopyBtnText.textContent = 'COPIATO NEGLI APPUNTI! ✓';
-          setTimeout(() => {
-            if (drawerCopyBtnText) drawerCopyBtnText.textContent = prev;
-          }, 2000);
-        }
+        localStorage.setItem(FOUND_KEY, JSON.stringify(ids));
       } catch (err) {
-        console.error('Clipboard copy failed', err);
+        console.error('LocalStorage write error', err);
       }
-    });
+    }
 
-    drawerToggleDiscovered?.addEventListener('click', () => {
-      if (!activePoi) return;
-      const currentPoi = activePoi;
-      let disc = getDiscovered();
-      if (disc.includes(currentPoi.id)) {
-        disc = disc.filter(id => id !== currentPoi.id);
-      } else {
-        disc.push(currentPoi.id);
-      }
-      saveDiscovered(disc);
-      updateProgressUI();
-      const isDisc = disc.includes(currentPoi.id);
-      if (drawerDiscoveredIcon) drawerDiscoveredIcon.textContent = isDisc ? '✓' : '○';
-      if (drawerDiscoveredText) drawerDiscoveredText.textContent = isDisc ? 'ESPLORATO (RIMUOVI)' : 'SEGNA COME ESPLORATO';
-    });
+    // UI Progress update
+    const progressText = document.getElementById('gtab-progress-text');
+    const progressFill = document.getElementById('gtab-progress-fill');
 
-    // Create Category LayerGroups & Markers
+    function updateCounters() {
+      const foundList = getFound();
+      const total = pois.length;
+      const foundCount = foundList.length;
+      const pct = total > 0 ? Math.round((foundCount / total) * 100) : 0;
+
+      if (progressText) progressText.textContent = `${foundCount} / ${total} (${pct}%)`;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+
+      // Update per-category counters
+      Object.keys(categoryColorPalette).forEach(cat => {
+        const el = document.getElementById(`cat-count-${cat}`);
+        if (el) {
+          const catPois = pois.filter(p => p.category === cat);
+          const catFound = catPois.filter(p => foundList.includes(p.id)).length;
+          el.textContent = `${catFound}/${catPois.length}`;
+        }
+      });
+    }
+    updateCounters();
+
+    // Layers per category
     const categoryLayers: Record<string, L.LayerGroup> = {
-      hotels: L.layerGroup().addTo(map),
       commercial: L.layerGroup().addTo(map),
-      nightlife: L.layerGroup().addTo(map),
-      transport: L.layerGroup().addTo(map),
-      services: L.layerGroup().addTo(map),
-      nature: L.layerGroup().addTo(map),
-      infrastructure: L.layerGroup().addTo(map),
+      hotels: L.layerGroup().addTo(map),
       residential: L.layerGroup().addTo(map),
+      nightlife: L.layerGroup().addTo(map),
+      nature: L.layerGroup().addTo(map),
+      transport: L.layerGroup().addTo(map),
+      infrastructure: L.layerGroup().addTo(map),
+      services: L.layerGroup().addTo(map),
       landmarks: L.layerGroup().addTo(map),
     };
 
-    const markerMap = new Map<string, { marker: L.Marker; poi: PoiData }>();
+    const markerStore = new Map<string, { marker: L.Marker; poi: PoiItem }>();
 
     pois.forEach(poi => {
-      const lat = (1 - (poi.y / 100)) * MAP_SIZE;
-      const lng = (poi.x / 100) * MAP_SIZE;
-      const style = categoryColorMap[poi.category] || categoryColorMap.landmarks;
+      const lat = (1 - (poi.y / 100)) * MAP_EXTENT;
+      const lng = (poi.x / 100) * MAP_EXTENT;
+      const style = categoryColorPalette[poi.category] || categoryColorPalette.landmarks;
       const isIconic = poi.isIconic || poi.category === 'hotels' || poi.category === 'nightlife' || poi.category === 'services';
+      const size = isIconic ? 28 : 22;
 
-      const size = isIconic ? 28 : 20;
-      const iconHtml = `
-        <div class="relative flex items-center justify-center cursor-pointer group" style="width: ${size}px; height: ${size}px;">
-          <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-125" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
+      const foundList = getFound();
+      const isFound = foundList.includes(poi.id);
+
+      const pinHtml = `
+        <div class="gtab-pin-wrapper relative flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-130 ${isFound ? 'opacity-60' : ''}" style="width: ${size}px; height: ${size}px;" data-poi-id="${poi.id}">
+          <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
             <span style="font-size: ${isIconic ? '13px' : '10px'};">${style.glyph}</span>
           </div>
+          ${isFound ? '<div class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border border-white text-[8px] font-black text-white flex items-center justify-center">✓</div>' : ''}
         </div>
       `;
 
-      const customIcon = L.divIcon({
-        html: iconHtml,
-        className: 'gta6-custom-pin',
+      const pinIcon = L.divIcon({
+        html: pinHtml,
+        className: 'gtab-custom-marker',
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],
         popupAnchor: [0, -size / 2],
       });
 
-      const marker = L.marker([lat, lng], { icon: customIcon });
+      const marker = L.marker([lat, lng], { icon: pinIcon });
 
-      // Sleek popup
-      const popupContent = `
-        <div style="font-family: inherit; width: 230px; padding: 12px; background: #0c0919; border-radius: 14px; color: #fff;">
-          <div style="font-size: 9px; font-weight: bold; text-transform: uppercase; color: ${style.bg}; letter-spacing: 0.1em; margin-bottom: 4px;">
-            ${poi.categoryLabel} • ${poi.regionName}
+      const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+      const imgPath = poi.image.startsWith('http') ? poi.image : `${base}${poi.image.startsWith('/') ? poi.image : `/${poi.image}`}`;
+
+      const popupHtml = `
+        <div class="gtab-popup-box font-sans text-xs text-white" style="width: 260px; background: #0c0919; border-radius: 14px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.9);">
+          <div style="position: relative; width: 100%; height: 120px; background: #000;">
+            <img src="${imgPath}" alt="${poi.name}" style="width: 100%; height: 100%; object-fit: cover;" />
+            <div style="position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 6px; font-size: 9px; font-family: monospace; font-weight: bold; text-transform: uppercase; background: rgba(0,0,0,0.85); color: ${style.bg}; border: 1px solid rgba(255,255,255,0.15);">
+              ${poi.categoryLabel}
+            </div>
+            <div style="position: absolute; bottom: 6px; right: 8px; font-size: 9px; font-family: monospace; color: #cbd5e1; background: rgba(0,0,0,0.7); padding: 1px 6px; border-radius: 4px;">
+              ${poi.regionName}
+            </div>
           </div>
-          <div style="font-size: 13px; font-weight: 900; line-height: 1.2; text-transform: uppercase; margin-bottom: 4px;">
-            ${poi.name}
-          </div>
-          ${poi.irlName ? `<div style="font-size: 10px; color: #9ca3af; font-style: italic; margin-bottom: 8px;">${poi.irlName}</div>` : ''}
-          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-family: monospace; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;">
-            <span style="color: #67e8f9;">${poi.coords}</span>
-            <span style="color: #fbbf24; font-weight: bold;">DETTAGLI ➔</span>
+          <div style="padding: 12px;">
+            <h4 style="font-size: 14px; font-weight: 900; text-transform: uppercase; margin: 0 0 4px; line-height: 1.2;">
+              ${poi.name}
+            </h4>
+            ${poi.irlName ? `<div style="font-size: 10px; color: #94a3b8; font-style: italic; margin-bottom: 8px;">🏛️ ${poi.irlName}</div>` : ''}
+            <p style="font-size: 11px; color: #cbd5e1; line-height: 1.4; margin: 0 0 10px;">
+              ${poi.description}
+            </p>
+            <div style="padding: 6px 8px; background: rgba(255,255,255,0.04); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); font-family: monospace; font-size: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="color: #67e8f9;">GPS: ${poi.coords}</span>
+              <button type="button" class="gtab-popup-copy-btn cursor-pointer" data-coords="${poi.name} [GPS: ${poi.coords}]" style="color: #fbbf24; font-weight: bold; background: none; border: none; padding: 0;">COPIA</button>
+            </div>
+            <button type="button" class="gtab-popup-found-btn cursor-pointer" data-id="${poi.id}" style="width: 100%; padding: 8px; border-radius: 8px; font-weight: bold; font-family: monospace; font-size: 11px; text-transform: uppercase; transition: all 0.2s; ${
+              isFound 
+                ? 'background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4);' 
+                : 'background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);'
+            }">
+              ${isFound ? '✓ TROVATO (CLICCA PER RIMUOVERE)' : '○ SEGNA COME TROVATO'}
+            </button>
           </div>
         </div>
       `;
-      marker.bindPopup(popupContent);
 
-      marker.on('click', () => {
-        openPoi(poi);
-      });
+      marker.bindPopup(popupHtml, { maxWidth: 280 });
 
-      const targetLayer = categoryLayers[poi.category] || categoryLayers.landmarks;
-      targetLayer.addLayer(marker);
-      markerMap.set(poi.id, { marker, poi });
+      const lyr = categoryLayers[poi.category] || categoryLayers.landmarks;
+      lyr.addLayer(marker);
+      markerStore.set(poi.id, { marker, poi });
     });
 
-    // Style Switcher (Satellite vs Atlas)
-    const btnSat = document.getElementById('map-style-sat');
-    const btnAtlas = document.getElementById('map-style-atlas');
-    const hudMode = document.getElementById('hud-mode-indicator');
+    // Delegated click for popup buttons
+    map.on('popupopen', () => {
+      const copyBtn = document.querySelector('.gtab-popup-copy-btn') as HTMLElement | null;
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const coords = copyBtn.dataset.coords;
+          if (coords) {
+            await navigator.clipboard.writeText(coords);
+            copyBtn.textContent = 'COPIATO!';
+            setTimeout(() => { copyBtn.textContent = 'COPIA'; }, 1500);
+          }
+        });
+      }
+
+      const foundBtn = document.querySelector('.gtab-popup-found-btn') as HTMLElement | null;
+      if (foundBtn) {
+        foundBtn.addEventListener('click', () => {
+          const id = foundBtn.dataset.id;
+          if (!id) return;
+          let foundList = getFound();
+          const already = foundList.includes(id);
+          if (already) {
+            foundList = foundList.filter(x => x !== id);
+          } else {
+            foundList.push(id);
+          }
+          saveFound(foundList);
+          updateCounters();
+
+          // Refresh marker pin icon
+          const item = markerStore.get(id);
+          if (item) {
+            const isNowFound = foundList.includes(id);
+            const style = categoryColorPalette[item.poi.category] || categoryColorPalette.landmarks;
+            const isIconic = item.poi.isIconic || item.poi.category === 'hotels';
+            const size = isIconic ? 28 : 22;
+            const updatedHtml = `
+              <div class="gtab-pin-wrapper relative flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-130 ${isNowFound ? 'opacity-60' : ''}" style="width: ${size}px; height: ${size}px;" data-poi-id="${id}">
+                <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
+                  <span style="font-size: ${isIconic ? '13px' : '10px'};">${style.glyph}</span>
+                </div>
+                ${isNowFound ? '<div class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border border-white text-[8px] font-black text-white flex items-center justify-center">✓</div>' : ''}
+              </div>
+            `;
+            item.marker.setIcon(L.divIcon({
+              html: updatedHtml,
+              className: 'gtab-custom-marker',
+              iconSize: [size, size],
+              iconAnchor: [size / 2, size / 2],
+              popupAnchor: [0, -size / 2],
+            }));
+          }
+
+          map.closePopup();
+        });
+      }
+    });
+
+    // Layer Switcher
+    const btnSat = document.getElementById('btn-layer-sat');
+    const btnAtlas = document.getElementById('btn-layer-atlas');
 
     btnSat?.addEventListener('click', () => {
       if (map.hasLayer(atlasLayer)) map.removeLayer(atlasLayer);
       if (!map.hasLayer(satelliteLayer)) satelliteLayer.addTo(map);
       btnSat.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
       if (btnAtlas) btnAtlas.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
-      if (hudMode) { hudMode.textContent = 'SATELLITE HD'; hudMode.className = 'text-cyan-400 font-bold uppercase'; }
     });
 
     btnAtlas?.addEventListener('click', () => {
@@ -629,116 +605,179 @@ const regions = [
       if (!map.hasLayer(atlasLayer)) atlasLayer.addTo(map);
       btnAtlas.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
       if (btnSat) btnSat.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
-      if (hudMode) { hudMode.textContent = 'ATLAS RADAR'; hudMode.className = 'text-amber-400 font-bold uppercase'; }
     });
 
-    // Category Filtering
-    let currentCategory = 'all';
-    const categoryBtns = document.querySelectorAll<HTMLElement>('.map-category-btn');
+    // Sidebar Toggle (Mobile Drawer & Desktop Collapse)
+    const sidebar = document.getElementById('gtab-sidebar');
+    const sidebarToggleBtn = document.getElementById('btn-sidebar-toggle');
+    const sidebarCloseBtn = document.getElementById('btn-sidebar-close');
+    const sidebarBackdrop = document.getElementById('gtab-sidebar-backdrop');
 
-    function applyCategory(catId: string) {
-      currentCategory = catId;
-      categoryBtns.forEach(btn => {
-        const isMatch = btn.dataset.category === catId;
-        if (isMatch) {
-          btn.classList.add('bg-white', 'text-black', 'border-white', 'active-category');
-          btn.classList.remove('bg-black/60', 'text-gray-300', 'border-white/10');
-        } else {
-          btn.classList.remove('bg-white', 'text-black', 'border-white', 'active-category');
-          btn.classList.add('bg-black/60', 'text-gray-300', 'border-white/10');
-        }
-      });
-
-      if (catId === 'all') {
-        Object.values(categoryLayers).forEach(layer => {
-          if (!map.hasLayer(layer)) map.addLayer(layer);
-        });
-      } else if (catId === 'iconic') {
-        Object.values(categoryLayers).forEach(layer => layer.clearLayers());
-        pois.forEach(p => {
-          if (p.isIconic) {
-            const item = markerMap.get(p.id);
-            if (item) {
-              const lyr = categoryLayers[p.category] || categoryLayers.landmarks;
-              lyr.addLayer(item.marker);
-              if (!map.hasLayer(lyr)) map.addLayer(lyr);
-            }
-          }
-        });
+    function toggleSidebar() {
+      if (!sidebar) return;
+      const isOpen = !sidebar.classList.contains('-translate-x-full');
+      if (isOpen) {
+        sidebar.classList.add('-translate-x-full');
+        sidebarBackdrop?.classList.add('hidden');
       } else {
-        Object.entries(categoryLayers).forEach(([key, layer]) => {
-          if (key === catId) {
-            // Restore all items of this category
-            layer.clearLayers();
-            pois.forEach(p => {
-              if (p.category === catId) {
-                const item = markerMap.get(p.id);
-                if (item) layer.addLayer(item.marker);
-              }
-            });
-            if (!map.hasLayer(layer)) map.addLayer(layer);
-          } else {
-            if (map.hasLayer(layer)) map.removeLayer(layer);
-          }
-        });
+        sidebar.classList.remove('-translate-x-full');
+        sidebarBackdrop?.classList.remove('hidden');
       }
     }
 
-    categoryBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.category || 'all';
-        applyCategory(cat);
+    sidebarToggleBtn?.addEventListener('click', toggleSidebar);
+    sidebarCloseBtn?.addEventListener('click', toggleSidebar);
+    sidebarBackdrop?.addEventListener('click', toggleSidebar);
+
+    // Category Toggle Checkboxes (Individual)
+    const catRows = document.querySelectorAll<HTMLElement>('.gtab-cat-row');
+
+    function toggleCategoryVisibility(catId: string) {
+      const layer = categoryLayers[catId];
+      if (!layer) return;
+
+      const checkbox = document.querySelector<HTMLElement>(`[data-cat-toggle="${catId}"]`);
+      if (map.hasLayer(layer)) {
+        map.removeLayer(layer);
+        if (checkbox) {
+          checkbox.textContent = '';
+          checkbox.className = 'gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-transparent border-white/20 text-transparent';
+        }
+      } else {
+        map.addLayer(layer);
+        if (checkbox) {
+          checkbox.textContent = '✓';
+          checkbox.className = 'gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-cyan-400 border-cyan-400 text-black active-checkbox';
+        }
+      }
+      updateActivePinBadge();
+    }
+
+    catRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const catId = row.dataset.category;
+        if (catId) toggleCategoryVisibility(catId);
       });
     });
 
+    // Show All / Hide All Buttons
+    const btnShowAll = document.getElementById('btn-show-all');
+    const btnHideAll = document.getElementById('btn-hide-all');
+    const btnResetFound = document.getElementById('btn-reset-found');
+
+    btnShowAll?.addEventListener('click', () => {
+      Object.keys(categoryLayers).forEach(catId => {
+        const layer = categoryLayers[catId];
+        if (!map.hasLayer(layer)) map.addLayer(layer);
+        const cb = document.querySelector<HTMLElement>(`[data-cat-toggle="${catId}"]`);
+        if (cb) {
+          cb.textContent = '✓';
+          cb.className = 'gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-cyan-400 border-cyan-400 text-black active-checkbox';
+        }
+      });
+      updateActivePinBadge();
+    });
+
+    btnHideAll?.addEventListener('click', () => {
+      Object.keys(categoryLayers).forEach(catId => {
+        const layer = categoryLayers[catId];
+        if (map.hasLayer(layer)) map.removeLayer(layer);
+        const cb = document.querySelector<HTMLElement>(`[data-cat-toggle="${catId}"]`);
+        if (cb) {
+          cb.textContent = '';
+          cb.className = 'gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-transparent border-white/20 text-transparent';
+        }
+      });
+      updateActivePinBadge();
+    });
+
+    btnResetFound?.addEventListener('click', () => {
+      if (confirm('Vuoi davvero azzerare i progressi dei luoghi trovati?')) {
+        saveFound([]);
+        updateCounters();
+        // Refresh pins
+        markerStore.forEach((item, id) => {
+          const style = categoryColorPalette[item.poi.category] || categoryColorPalette.landmarks;
+          const isIconic = item.poi.isIconic || item.poi.category === 'hotels';
+          const size = isIconic ? 28 : 22;
+          item.marker.setIcon(L.divIcon({
+            html: `
+              <div class="gtab-pin-wrapper relative flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-130" style="width: ${size}px; height: ${size}px;" data-poi-id="${id}">
+                <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg" style="background-color: ${style.bg}; border: 2px solid ${style.border}; box-shadow: 0 0 10px ${style.glow};">
+                  <span style="font-size: ${isIconic ? '13px' : '10px'};">${style.glyph}</span>
+                </div>
+              </div>
+            `,
+            className: 'gtab-custom-marker',
+            iconSize: [size, size],
+            iconAnchor: [size / 2, size / 2],
+            popupAnchor: [0, -size / 2],
+          }));
+        });
+      }
+    });
+
+    function updateActivePinBadge() {
+      const badge = document.getElementById('btn-sidebar-badge');
+      if (!badge) return;
+      let count = 0;
+      Object.entries(categoryLayers).forEach(([catId, layer]) => {
+        if (map.hasLayer(layer)) {
+          count += pois.filter(p => p.category === catId).length;
+        }
+      });
+      badge.textContent = `${count}`;
+    }
+
     // Quick Region Jumps
-    const regionBtns = document.querySelectorAll<HTMLElement>('.map-region-btn');
-    regionBtns.forEach(btn => {
+    const regionButtons = document.querySelectorAll<HTMLElement>('.gtab-region-btn');
+    regionButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const targetLat = parseFloat(btn.dataset.targetLat || '1024');
         const targetLng = parseFloat(btn.dataset.targetLng || '1024');
         const targetZoom = parseFloat(btn.dataset.targetZoom || '0');
 
-        regionBtns.forEach(b => {
-          b.classList.remove('bg-white/10', 'text-white', 'border-white/30', 'font-bold');
-          b.classList.add('bg-black/40', 'text-gray-400', 'border-white/10');
+        regionButtons.forEach(b => {
+          b.classList.remove('bg-white/15', 'text-white', 'font-bold');
+          b.classList.add('text-gray-400');
         });
-        btn.classList.add('bg-white/10', 'text-white', 'border-white/30', 'font-bold');
-        btn.classList.remove('bg-black/40', 'text-gray-400', 'border-white/10');
+        btn.classList.add('bg-white/15', 'text-white', 'font-bold');
+        btn.classList.remove('text-gray-400');
 
         map.flyTo([targetLat, targetLng], targetZoom, { duration: 0.8 });
       });
     });
 
-    // Live Search
-    const searchInput = document.getElementById('map-search-input') as HTMLInputElement | null;
-    const searchClear = document.getElementById('map-search-clear');
+    // Search Box
+    const searchInput = document.getElementById('gtab-search-input') as HTMLInputElement | null;
+    const searchClear = document.getElementById('gtab-search-clear');
 
     searchInput?.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
       if (searchClear) searchClear.classList.toggle('hidden', q.length === 0);
 
       if (q.length === 0) {
-        applyCategory(currentCategory);
+        Object.values(categoryLayers).forEach(l => {
+          if (!map.hasLayer(l)) map.addLayer(l);
+        });
         return;
       }
 
-      // Filter across all markers
+      // Filter
       Object.values(categoryLayers).forEach(l => l.clearLayers());
-      let matchedCount = 0;
-      let firstMatch: PoiData | null = null;
+      let matches = 0;
+      let firstMatch: PoiItem | null = null;
 
       pois.forEach(p => {
         const match = p.name.toLowerCase().includes(q) ||
                       (p.irlName && p.irlName.toLowerCase().includes(q)) ||
                       p.categoryLabel.toLowerCase().includes(q) ||
-                      p.activityType.toLowerCase().includes(q) ||
                       p.regionName.toLowerCase().includes(q);
 
         if (match) {
-          matchedCount++;
+          matches++;
           if (!firstMatch) firstMatch = p;
-          const item = markerMap.get(p.id);
+          const item = markerStore.get(p.id);
           if (item) {
             const lyr = categoryLayers[p.category] || categoryLayers.landmarks;
             lyr.addLayer(item.marker);
@@ -747,11 +786,13 @@ const regions = [
         }
       });
 
-      const singleMatch = firstMatch as PoiData | null;
-      if (matchedCount === 1 && singleMatch) {
-        const lat = (1 - (singleMatch.y / 100)) * MAP_SIZE;
-        const lng = (singleMatch.x / 100) * MAP_SIZE;
+      const single = firstMatch as PoiItem | null;
+      if (matches === 1 && single) {
+        const lat = (1 - (single.y / 100)) * MAP_EXTENT;
+        const lng = (single.x / 100) * MAP_EXTENT;
         map.flyTo([lat, lng], 1.8, { duration: 0.6 });
+        const item = markerStore.get(single.id);
+        if (item) item.marker.openPopup();
       }
     });
 
@@ -761,21 +802,22 @@ const regions = [
         searchInput.focus();
       }
       searchClear.classList.add('hidden');
-      applyCategory(currentCategory);
+      Object.values(categoryLayers).forEach(l => {
+        if (!map.hasLayer(l)) map.addLayer(l);
+      });
     });
 
-    // HUD Telemetry Live Tracking
-    const hudGps = document.getElementById('hud-gps-coords');
-    const hudZoom = document.getElementById('hud-zoom-level');
+    // HUD Telemetry
+    const hudCoords = document.getElementById('gtab-hud-coords');
+    const hudZoom = document.getElementById('gtab-hud-zoom');
 
     map.on('mousemove', (e: L.LeafletMouseEvent) => {
-      if (hudGps) {
-        // Simulated GPS: Leonida is inspired by Florida ~25.5°N - 28.5°N, 80.0°W - 82.5°W
-        const latRatio = e.latlng.lat / MAP_SIZE;
-        const lngRatio = e.latlng.lng / MAP_SIZE;
+      if (hudCoords) {
+        const latRatio = e.latlng.lat / MAP_EXTENT;
+        const lngRatio = e.latlng.lng / MAP_EXTENT;
         const simLat = 24.5 + (latRatio * 3.8);
         const simLng = 81.9 - (lngRatio * 2.2);
-        hudGps.textContent = `${simLat.toFixed(4)}° N, ${simLng.toFixed(4)}° W`;
+        hudCoords.textContent = `${simLat.toFixed(4)}° N, ${simLng.toFixed(4)}° W`;
       }
     });
 
@@ -788,9 +830,9 @@ const regions = [
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLeafletLeonidaMap);
+    document.addEventListener('DOMContentLoaded', initGtabStyleMap);
   } else {
-    initLeafletLeonidaMap();
+    initGtabStyleMap();
   }
-  document.addEventListener('astro:page-load', initLeafletLeonidaMap);
+  document.addEventListener('astro:page-load', initGtabStyleMap);
 </script>

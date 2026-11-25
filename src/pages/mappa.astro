@@ -74,9 +74,9 @@ const residentialCount = pois.filter(p => p.category === 'residential').length;
     </div>
   </div>
 
-  <!-- Componente Mappa Interattiva Completa -->
-  <section class="my-8 max-w-7xl mx-auto" aria-label="Mappa Interattiva dello Stato di Leonida">
-    <InteractiveLeonidaMap />
+  <!-- Componente Mappa Interattiva Completa (Stile GTABase Full-Width) -->
+  <section class="my-4 w-full px-2 sm:px-4 max-w-[1700px] mx-auto" aria-label="Mappa Interattiva dello Stato di Leonida">
+    <InteractiveLeonidaMap fullScreenPage={true} />
   </section>
 
   <!-- Editorial Sponsor / Hardware Guide Banner -->
