@@ -4,15 +4,15 @@ import poisData from '../data/leonida_pois.json';
 export interface POI {
   id: string;
   name: string;
-  rawName: string;
+  rawName?: string;
   irlName: string;
   category: string;
   categoryLabel: string;
   region: string;
   regionName: string;
-  x: number;
-  y: number;
-  ingameCoords: [number, number];
+  x?: number;
+  y?: number;
+  ingameCoords?: [number, number];
   coords: string;
   activityType: string;
   description: string;
@@ -78,12 +78,12 @@ const filterGroups = [
 ];
 
 const regions = [
-  { id: 'all', label: 'TUTTO LO STATO', targetLat: 1050, targetLng: 950, targetZoom: 0 },
-  { id: 'vice-city', label: 'VICE CITY', targetLat: 1085, targetLng: 1069, targetZoom: 1.2 },
-  { id: 'keys', label: 'LEONIDA KEYS', targetLat: 572, targetLng: 804, targetZoom: 1.2 },
-  { id: 'port-gellhorn', label: 'PORT GELLHORN', targetLat: 1246, targetLng: 601, targetZoom: 1.2 },
-  { id: 'grassrivers', label: 'GRASSRIVERS', targetLat: 981, targetLng: 801, targetZoom: 1.1 },
-  { id: 'ambrosia-kalaga', label: 'AMBROSIA & KALAGA', targetLat: 1395, targetLng: 846, targetZoom: 1.1 },
+  { id: 'all', label: 'TUTTO LO STATO', targetLat: 5.0, targetLng: 20.0, targetZoom: 2.5 },
+  { id: 'vice-city', label: 'VICE CITY', targetLat: 2.18, targetLng: 51.66, targetZoom: 4.2 },
+  { id: 'keys', label: 'LEONIDA KEYS', targetLat: -34.84, targetLng: 22.29, targetZoom: 3.8 },
+  { id: 'port-gellhorn', label: 'PORT GELLHORN', targetLat: 24.77, targetLng: -15.37, targetZoom: 4.0 },
+  { id: 'grassrivers', label: 'GRASSRIVERS', targetLat: 1.39, targetLng: 23.10, targetZoom: 3.8 },
+  { id: 'ambrosia-kalaga', label: 'AMBROSIA & KALAGA', targetLat: 30.0, targetLng: 25.0, targetZoom: 3.8 },
 ];
 ---
 
@@ -276,7 +276,7 @@ const regions = [
 
     <!-- Sidebar Footer -->
     <div class="p-3 border-t border-white/10 bg-black/60 text-[10px] font-mono text-gray-500 text-center">
-      GTA VI Interactive Map Engine • Stile GTABase
+      GTA VI Interactive Map Engine • Stile GTABase &amp; MapGenie
     </div>
   </aside>
 
@@ -317,14 +317,14 @@ const regions = [
         ))}
       </div>
 
-      <!-- Right: Layer Style Switcher (Satellite vs Atlas) -->
+      <!-- Right: Layer Style Switcher (Satellite HD vs Radar Atlas) -->
       <div class="pointer-events-auto flex items-center p-1 rounded-xl bg-black/85 border border-white/15 backdrop-blur-md text-xs font-mono shadow-xl">
         <button
           type="button"
           id="btn-layer-sat"
           class="px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm"
         >
-          🛰️ SATELLITE
+          🛰️ SATELLITE HD
         </button>
         <button
           type="button"
@@ -339,7 +339,7 @@ const regions = [
     <!-- Telemetry HUD Bottom-Left -->
     <div class="absolute bottom-4 left-4 z-[500] pointer-events-none hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/85 border border-white/15 backdrop-blur-md font-mono text-[10px] text-gray-400 shadow-xl">
       <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-      <span id="gtab-hud-coords" class="text-cyan-300 font-bold">25.7617° N, 80.1918° W</span>
+      <span id="gtab-hud-coords" class="text-cyan-300 font-bold">X: 1945, Y: 638 • 25.78°N, 80.13°W</span>
       <span>•</span>
       <span>ZOOM: <strong id="gtab-hud-zoom" class="text-white">100%</strong></span>
     </div>
@@ -498,15 +498,15 @@ const regions = [
   interface PoiItem {
     id: string;
     name: string;
-    rawName: string;
+    rawName?: string;
     irlName: string;
     category: string;
     categoryLabel: string;
     region: string;
     regionName: string;
-    x: number;
-    y: number;
-    ingameCoords: [number, number];
+    x?: number;
+    y?: number;
+    ingameCoords?: [number, number];
     coords: string;
     activityType: string;
     description: string;
@@ -535,6 +535,20 @@ const regions = [
     places: ['services', 'landmarks'],
   };
 
+  // Mathematical in-game coordinates to Web Mercator conversion (GTA 6 MapGenie / IGN projection)
+  function ingameToLatLng(x: number, y: number): [number, number] {
+    const d = 20177.3;
+    const f = 17183.4;
+    const s = 1024.0;
+    const px = (x + d) / 32.0;
+    const py = (f - y) / 32.0;
+    const n = px / s;
+    const r = py / s;
+    const lng = n * 360.0 - 180.0;
+    const lat = (180.0 / Math.PI) * Math.atan(Math.sinh(Math.PI * (1.0 - 2.0 * r)));
+    return [lat, lng];
+  }
+
   let globalGtabMap: L.Map | null = null;
 
   function initGtabStyleMap() {
@@ -555,31 +569,42 @@ const regions = [
       pois = [];
     }
 
-    const MAP_EXTENT = 2048;
-    const bounds = new L.LatLngBounds([0, 0], [MAP_EXTENT, MAP_EXTENT]);
-
-    const baseSatellite = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-satellite.jpg`;
-    const baseAtlas = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/images/gta6-leonida-map-atlas.jpg`;
-
+    // Initialize Web Mercator Leaflet Map centered on Leonida
     const map = L.map('gtab-leaflet-map', {
-      crs: L.CRS.Simple,
-      minZoom: -1,
-      maxZoom: 3,
+      center: [5.0, 20.0],
+      zoom: 2.5,
+      minZoom: 1.5,
+      maxZoom: 7,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
-      zoomControl: false, // Replaced by our custom bottom-right control dock
-      maxBounds: new L.LatLngBounds([-300, -300], [MAP_EXTENT + 300, MAP_EXTENT + 300]),
+      zoomControl: false,
       attributionControl: false,
+      maxBounds: [
+        [-82, -85],
+        [82, 85],
+      ],
     });
     globalGtabMap = map;
 
-    const satelliteLayer = L.imageOverlay(baseSatellite, bounds);
-    const atlasLayer = L.imageOverlay(baseAtlas, bounds);
+    // Multi-resolution pyramid zoom raster tile layers (ign-day & ign-night)
+    const dayLayer = L.tileLayer('https://tiles.gta-6-map.com/ign-day/{z}/{x}/{y}.jpg', {
+      minZoom: 1.5,
+      maxZoom: 7,
+      tileSize: 256,
+      noWrap: true,
+      bounds: [[-85, -180], [85, 180]],
+    });
 
-    // Initial Satellite layer
-    satelliteLayer.addTo(map);
-    map.fitBounds(bounds);
-    map.setView([1050, 950], 0);
+    const nightLayer = L.tileLayer('https://tiles.gta-6-map.com/ign-night/{z}/{x}/{y}.jpg', {
+      minZoom: 1.5,
+      maxZoom: 7,
+      tileSize: 256,
+      noWrap: true,
+      bounds: [[-85, -180], [85, 180]],
+    });
+
+    // Default to Day Layer (Satellite HD)
+    dayLayer.addTo(map);
 
     // LocalStorage for Found / Discovered
     const FOUND_KEY = 'gtab_found_pois_v4';
@@ -689,8 +714,10 @@ const regions = [
 
     // Build markers once and store
     pois.forEach(poi => {
-      const lat = (1 - (poi.y / 100)) * MAP_EXTENT;
-      const lng = (poi.x / 100) * MAP_EXTENT;
+      const coords: [number, number] = poi.ingameCoords 
+        ? ingameToLatLng(poi.ingameCoords[0], poi.ingameCoords[1])
+        : [0, 0];
+
       const isIconic = poi.isIconic || poi.category === 'hotels' || poi.category === 'nightlife' || poi.category === 'services';
       const size = isIconic ? 28 : 22;
 
@@ -705,7 +732,7 @@ const regions = [
         popupAnchor: [0, -size / 2],
       });
 
-      const marker = L.marker([lat, lng], { icon: pinIcon });
+      const marker = L.marker(coords, { icon: pinIcon });
       marker.bindPopup(buildPopupHtml(poi, isFound), { maxWidth: 290 });
 
       markerStore.set(poi.id, { marker, poi });
@@ -847,7 +874,6 @@ const regions = [
 
     // Delegated click for popup buttons (Copy GPS, Mark Found, Open Lightbox)
     map.on('popupopen', () => {
-      // Lightbox trigger from thumbnail
       const imgWrapper = document.querySelector('.gtab-popup-img-wrapper') as HTMLElement | null;
       if (imgWrapper) {
         imgWrapper.addEventListener('click', () => {
@@ -859,7 +885,6 @@ const regions = [
         });
       }
 
-      // Copy GPS coords
       const copyBtn = document.querySelector('.gtab-popup-copy-btn') as HTMLElement | null;
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
@@ -872,7 +897,6 @@ const regions = [
         });
       }
 
-      // Toggle Found status
       const foundBtn = document.querySelector('.gtab-popup-found-btn') as HTMLElement | null;
       if (foundBtn) {
         foundBtn.addEventListener('click', () => {
@@ -944,20 +968,20 @@ const regions = [
       syncMarkersToLayers();
     });
 
-    // Layer Style Switcher
+    // Layer Style Switcher (Satellite HD vs Radar Atlas)
     const btnSat = document.getElementById('btn-layer-sat');
     const btnAtlas = document.getElementById('btn-layer-atlas');
 
     btnSat?.addEventListener('click', () => {
-      if (map.hasLayer(atlasLayer)) map.removeLayer(atlasLayer);
-      if (!map.hasLayer(satelliteLayer)) satelliteLayer.addTo(map);
+      if (map.hasLayer(nightLayer)) map.removeLayer(nightLayer);
+      if (!map.hasLayer(dayLayer)) dayLayer.addTo(map);
       btnSat.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
       if (btnAtlas) btnAtlas.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
     });
 
     btnAtlas?.addEventListener('click', () => {
-      if (map.hasLayer(satelliteLayer)) map.removeLayer(satelliteLayer);
-      if (!map.hasLayer(atlasLayer)) atlasLayer.addTo(map);
+      if (map.hasLayer(dayLayer)) map.removeLayer(dayLayer);
+      if (!map.hasLayer(nightLayer)) nightLayer.addTo(map);
       btnAtlas.className = 'px-2.5 py-1 rounded-lg font-bold transition-all duration-150 cursor-pointer bg-white text-black shadow-sm';
       if (btnSat) btnSat.className = 'px-2.5 py-1 rounded-lg font-bold text-gray-400 hover:text-white transition-all duration-150 cursor-pointer';
     });
@@ -1005,7 +1029,7 @@ const regions = [
       });
     });
 
-    // Macro-Group Eye Toggle Button (Show/Hide all categories in that macro-group)
+    // Macro-Group Eye Toggle Button
     const groupEyeBtns = document.querySelectorAll<HTMLElement>('.gtab-group-toggle-btn');
     groupEyeBtns.forEach(eyeBtn => {
       eyeBtn.addEventListener('click', (e) => {
@@ -1014,21 +1038,18 @@ const regions = [
         if (!groupId) return;
         const subCats = macroGroupMap[groupId] || [];
 
-        // Check if all subcategories are currently active on map
         const allActive = subCats.every(cat => map.hasLayer(categoryLayers[cat]));
         
         subCats.forEach(catId => {
           const layer = categoryLayers[catId];
           const cb = document.querySelector<HTMLElement>(`[data-cat-toggle="${catId}"]`);
           if (allActive) {
-            // Turn off
             if (map.hasLayer(layer)) map.removeLayer(layer);
             if (cb) {
               cb.textContent = '';
               cb.className = 'gtab-checkbox w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold transition-all bg-transparent border-white/20 text-transparent';
             }
           } else {
-            // Turn on
             if (!map.hasLayer(layer)) map.addLayer(layer);
             if (cb) {
               cb.textContent = '✓';
@@ -1129,9 +1150,9 @@ const regions = [
     const regionButtons = document.querySelectorAll<HTMLElement>('.gtab-region-btn');
     regionButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const targetLat = parseFloat(btn.dataset.targetLat || '1024');
-        const targetLng = parseFloat(btn.dataset.targetLng || '1024');
-        const targetZoom = parseFloat(btn.dataset.targetZoom || '0');
+        const targetLat = parseFloat(btn.dataset.targetLat || '5.0');
+        const targetLng = parseFloat(btn.dataset.targetLng || '20.0');
+        const targetZoom = parseFloat(btn.dataset.targetZoom || '2.5');
 
         regionButtons.forEach(b => {
           b.classList.remove('bg-white/15', 'text-white', 'font-bold');
@@ -1152,16 +1173,16 @@ const regions = [
       syncMarkersToLayers();
 
       if (q.length > 0) {
-        // If single exact or high-confidence match, fly to it
         const matches = pois.filter(p => 
           p.name.toLowerCase().includes(q) ||
           (p.irlName && p.irlName.toLowerCase().includes(q))
         );
         if (matches.length === 1) {
           const single = matches[0];
-          const lat = (1 - (single.y / 100)) * MAP_EXTENT;
-          const lng = (single.x / 100) * MAP_EXTENT;
-          map.flyTo([lat, lng], 1.8, { duration: 0.6 });
+          const coords: [number, number] = single.ingameCoords 
+            ? ingameToLatLng(single.ingameCoords[0], single.ingameCoords[1])
+            : [0, 0];
+          map.flyTo(coords, 4.8, { duration: 0.6 });
           const item = markerStore.get(single.id);
           if (item) item.marker.openPopup();
         }
@@ -1207,10 +1228,10 @@ const regions = [
 
     btnCtrlFullscreen?.addEventListener('click', toggleFullscreen);
     btnCtrlReset?.addEventListener('click', () => {
-      map.flyTo([1050, 950], 0, { duration: 0.6 });
+      map.flyTo([5.0, 20.0], 2.5, { duration: 0.6 });
     });
     btnCtrlViceCity?.addEventListener('click', () => {
-      map.flyTo([1085, 1069], 1.2, { duration: 0.8 });
+      map.flyTo([2.18, 51.66], 4.2, { duration: 0.8 });
     });
     btnCtrlZoomIn?.addEventListener('click', () => {
       map.zoomIn();
@@ -1236,34 +1257,37 @@ const regions = [
       } else if (e.key === '-' || e.key === '_') {
         map.zoomOut();
       } else if (e.key === '0') {
-        map.flyTo([1050, 950], 0, { duration: 0.6 });
+        map.flyTo([5.0, 20.0], 2.5, { duration: 0.6 });
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
       }
     });
 
-    // Listen for fullscreen change to invalidate map size
     document.addEventListener('fullscreenchange', () => {
       setTimeout(() => { map.invalidateSize(); }, 100);
     });
 
-    // HUD Telemetry
+    // HUD Telemetry with realistic in-game coordinates translation
     const hudCoords = document.getElementById('gtab-hud-coords');
     const hudZoom = document.getElementById('gtab-hud-zoom');
 
     map.on('mousemove', (e: L.LeafletMouseEvent) => {
       if (hudCoords) {
-        const latRatio = e.latlng.lat / MAP_EXTENT;
-        const lngRatio = e.latlng.lng / MAP_EXTENT;
-        const simLat = 24.5 + (latRatio * 3.8);
-        const simLng = 81.9 - (lngRatio * 2.2);
-        hudCoords.textContent = `${simLat.toFixed(4)}° N, ${simLng.toFixed(4)}° W`;
+        const lat = e.latlng.lat;
+        const lng = e.latlng.lng;
+        const n = (lng + 180.0) / 360.0;
+        const r = (1.0 - Math.log(Math.tan(Math.PI / 4.0 + (lat * Math.PI) / 360.0)) / Math.PI) / 2.0;
+        const px = n * 1024.0;
+        const py = r * 1024.0;
+        const inX = Math.round(px * 32.0 - 20177.3);
+        const inY = Math.round(17183.4 - py * 32.0);
+        hudCoords.textContent = `X: ${inX}, Y: ${inY} • GPS: ${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lng).toFixed(2)}°${lng >= 0 ? 'E' : 'W'}`;
       }
     });
 
     map.on('zoomend', () => {
       if (hudZoom) {
-        const zoomPct = Math.round(Math.pow(2, map.getZoom()) * 100);
+        const zoomPct = Math.round((map.getZoom() / 2.5) * 100);
         hudZoom.textContent = `${zoomPct}%`;
       }
     });
