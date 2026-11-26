@@ -31,7 +31,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'hero.scroll_label': 'SCORRI PER ALTRI CONTENUTI',
 
     // Barra Condivisione Virale
-    'share.title': 'CONDIVIDI IL CONTO ALLA ROVESCIA',
+    'share.title': 'CONDIVIDI IL PORTALE LEONIDA HUB',
     'share.subtitle': 'PASSAPAROLA GAMER',
     'share.whatsapp': 'WhatsApp',
     'share.telegram': 'Telegram',
@@ -196,7 +196,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'hero.scroll_label': 'SCROLL FOR MORE CONTENT',
 
     // Viral Share Bar
-    'share.title': 'SHARE THE COUNTDOWN',
+    'share.title': 'SHARE THE LEONIDA HUB PORTAL',
     'share.subtitle': 'GAMER WORD OF MOUTH',
     'share.whatsapp': 'WhatsApp',
     'share.telegram': 'Telegram',
