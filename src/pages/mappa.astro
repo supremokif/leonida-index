@@ -14,11 +14,12 @@ const servicesCount = pois.filter(p => p.category === 'services').length;
 const natureCount = pois.filter(p => p.category === 'nature').length;
 const infraCount = pois.filter(p => p.category === 'infrastructure').length;
 const residentialCount = pois.filter(p => p.category === 'residential').length;
+const landmarksCount = pois.filter(p => p.category === 'landmarks').length;
 ---
 
 <BaseLayout
   title="Mappa Interattiva GTA 6: Stato di Leonida Satellitare, Attività & POI | Leonida Hub"
-  description="Mappa cartografica satellitare e radar ad alta definizione dello Stato di Leonida di Grand Theft Auto VI. Esplora 695 attività e punti di interesse verificati della community: Vice City, The Keys, paludi Grassrivers, Port Gellhorn, Ambrosia e Monte Kalaga."
+  description={`Mappa cartografica satellitare e radar ad alta definizione dello Stato di Leonida di Grand Theft Auto VI. Esplora ${totalCount} attività e punti di interesse verificati della community: Vice City, The Keys, paludi Grassrivers, Port Gellhorn, Ambrosia e Monte Kalaga.`}
   canonicalPath="/mappa"
   breadcrumbs={[{ name: 'Mappa Interattiva Leonida', url: '/mappa' }]}
 >
@@ -26,7 +27,7 @@ const residentialCount = pois.filter(p => p.category === 'residential').length;
   <div class="max-w-5xl mx-auto text-center my-8">
     <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1b1433] border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-300 uppercase tracking-widest mb-3 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
       <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-      <span>CARTOGRAFIA COMPLETA // {totalCount} POI DELLA COMMUNITY</span>
+      <span>CARTOGRAFIA COMPLETA // {totalCount} POI VERIFICATI</span>
     </div>
     
     <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight uppercase mb-4 leading-none font-sans">
@@ -34,11 +35,11 @@ const residentialCount = pois.filter(p => p.category === 'residential').length;
     </h1>
 
     <p class="text-xs sm:text-base text-gray-300 max-w-3xl mx-auto leading-relaxed font-normal">
-      Naviga sulla cartografia ufficiale ad alta risoluzione del GTA VI Mapping Project (DuPz0r, Yanis e la community di GTAForums). Passa istantaneamente dalla modalità <strong>Satellite HD</strong> alla modalità <strong>Atlas Radar</strong>: esplora 695 luoghi georeferenziati, hotel Art Déco, diner da rapinare, club, porti industriali, carceri di stato e spiagge caraibiche.
+      Naviga sulla cartografia ad alta risoluzione dello Stato di Leonida: passa istantaneamente dalla modalità <strong>Satellite HD</strong> alla modalità <strong>Radar Atlas</strong> ed esplora {totalCount} luoghi georeferenziati, hotel Art Déco, diner da rapinare, club, porti industriali, carceri di stato e spiagge caraibiche.
     </p>
 
     <!-- Stat Highlights Bar -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mt-6 max-w-5xl mx-auto text-left font-mono">
+    <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 mt-6 max-w-5xl mx-auto text-left font-mono">
       <div class="p-2 rounded-xl bg-white/[0.03] border border-cyan-400/30">
         <span class="text-[9px] text-gray-400 uppercase tracking-widest block">HOTEL</span>
         <span class="text-base sm:text-lg font-bold text-cyan-300">{hotelsCount}</span>
@@ -70,6 +71,10 @@ const residentialCount = pois.filter(p => p.category === 'residential').length;
       <div class="p-2 rounded-xl bg-white/[0.03] border border-indigo-400/30">
         <span class="text-[9px] text-gray-400 uppercase tracking-widest block">VILLE VIP</span>
         <span class="text-base sm:text-lg font-bold text-indigo-400">{residentialCount}</span>
+      </div>
+      <div class="p-2 rounded-xl bg-white/[0.03] border border-slate-300/30">
+        <span class="text-[9px] text-gray-400 uppercase tracking-widest block">MONUMENTI</span>
+        <span class="text-base sm:text-lg font-bold text-white">{landmarksCount}</span>
       </div>
     </div>
   </div>
@@ -116,7 +121,7 @@ const residentialCount = pois.filter(p => p.category === 'residential').length;
         <!-- Box 2 -->
         <div class="p-6 rounded-2xl bg-black/60 border border-white/10 hover:border-[#fdb813]/50 transition-colors">
           <div class="flex items-center justify-between mb-3 text-xs font-mono font-bold text-[#fdb813] uppercase">
-            <span>695 POI GEOREFERENZIATI</span>
+            <span>{totalCount} POI GEOREFERENZIATI</span>
             <span>02</span>
           </div>
           <h3 class="font-bold text-white text-base mb-2">Controparti Reali di Miami &amp; Florida</h3>

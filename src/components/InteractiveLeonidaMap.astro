@@ -78,12 +78,12 @@ const filterGroups = [
 ];
 
 const regions = [
-  { id: 'all', label: 'TUTTO LO STATO', targetLat: 1024, targetLng: 1024, targetZoom: 0 },
-  { id: 'vice-city', label: 'VICE CITY', targetLat: 1120, targetLng: 1250, targetZoom: 1 },
-  { id: 'keys', label: 'LEONIDA KEYS', targetLat: 220, targetLng: 750, targetZoom: 1.2 },
-  { id: 'port-gellhorn', label: 'PORT GELLHORN', targetLat: 1320, targetLng: 320, targetZoom: 1.2 },
-  { id: 'grassrivers', label: 'GRASSRIVERS', targetLat: 820, targetLng: 850, targetZoom: 1 },
-  { id: 'ambrosia-kalaga', label: 'AMBROSIA & KALAGA', targetLat: 1600, targetLng: 820, targetZoom: 1.2 },
+  { id: 'all', label: 'TUTTO LO STATO', targetLat: 1050, targetLng: 950, targetZoom: 0 },
+  { id: 'vice-city', label: 'VICE CITY', targetLat: 1085, targetLng: 1069, targetZoom: 1.2 },
+  { id: 'keys', label: 'LEONIDA KEYS', targetLat: 572, targetLng: 804, targetZoom: 1.2 },
+  { id: 'port-gellhorn', label: 'PORT GELLHORN', targetLat: 1246, targetLng: 601, targetZoom: 1.2 },
+  { id: 'grassrivers', label: 'GRASSRIVERS', targetLat: 981, targetLng: 801, targetZoom: 1.1 },
+  { id: 'ambrosia-kalaga', label: 'AMBROSIA & KALAGA', targetLat: 1395, targetLng: 846, targetZoom: 1.1 },
 ];
 ---
 
@@ -295,7 +295,7 @@ const regions = [
       >
         <span class="text-cyan-400">☰</span>
         <span>FILTRI</span>
-        <span id="btn-sidebar-badge" class="px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 text-[10px]">695</span>
+        <span id="btn-sidebar-badge" class="px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 text-[10px]">{pois.length}</span>
       </button>
 
       <!-- Center: Quick Region Jumps Bar (Hidden on small mobile) -->
@@ -579,7 +579,7 @@ const regions = [
     // Initial Satellite layer
     satelliteLayer.addTo(map);
     map.fitBounds(bounds);
-    map.setView([1050, 1050], 0);
+    map.setView([1050, 950], 0);
 
     // LocalStorage for Found / Discovered
     const FOUND_KEY = 'gtab_found_pois_v4';
@@ -1207,10 +1207,10 @@ const regions = [
 
     btnCtrlFullscreen?.addEventListener('click', toggleFullscreen);
     btnCtrlReset?.addEventListener('click', () => {
-      map.flyTo([1050, 1050], 0, { duration: 0.6 });
+      map.flyTo([1050, 950], 0, { duration: 0.6 });
     });
     btnCtrlViceCity?.addEventListener('click', () => {
-      map.flyTo([1120, 1250], 1, { duration: 0.8 });
+      map.flyTo([1085, 1069], 1.2, { duration: 0.8 });
     });
     btnCtrlZoomIn?.addEventListener('click', () => {
       map.zoomIn();
@@ -1236,7 +1236,7 @@ const regions = [
       } else if (e.key === '-' || e.key === '_') {
         map.zoomOut();
       } else if (e.key === '0') {
-        map.flyTo([1050, 1050], 0, { duration: 0.6 });
+        map.flyTo([1050, 950], 0, { duration: 0.6 });
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
       }

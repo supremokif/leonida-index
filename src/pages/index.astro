@@ -8,7 +8,10 @@ import RockstarPillars from '../components/RockstarPillars.astro';
 import ScreenshotGallery from '../components/ScreenshotGallery.astro';
 import InteractiveLeonidaMap from '../components/InteractiveLeonidaMap.astro';
 import db from '../data/gta6_db.json';
+import poisData from '../data/leonida_pois.json';
 import { resolvePath } from '../utils/paths';
+
+const totalPois = poisData.length;
 
 // Regional photography mapping for Leonida
 const regionPhotos: Record<string, { image: string; highlight: string }> = {
@@ -41,12 +44,12 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
 
 <BaseLayout
   title="GTA 6 - Grand Theft Auto VI: Data di Uscita, Trailer, Mappa Interattiva & Novità | Leonida Hub"
-  description="Il portale definitivo su Grand Theft Auto VI (GTA 6): finestra di lancio Autunno 2025, trailer ufficiali, screenshot 4K, mappa interattiva dello Stato di Leonida con 695 POI, protagonisti Lucia & Jason e notizie verificate."
+  description={`Il portale definitivo su Grand Theft Auto VI (GTA 6): finestra di lancio Autunno 2025, trailer ufficiali, screenshot 4K, mappa interattiva dello Stato di Leonida con ${totalPois} POI verificati, protagonisti Lucia & Jason e notizie confermate.`}
   canonicalPath="/"
 >
   <div id="overview"></div>
 
-  <!-- 1. Rockstar Official Hero with Fullscreen Key Art, Official VI Logo & Fall 2025 Launch Radar -->
+  <!-- 1. Rockstar Official Hero with Fullscreen Key Art & Official VI Logo -->
   <LaunchStatusHero />
 
   <!-- 2. People & Places: The World of Leonida Photographic Travelogue & Full Interactive Map -->
@@ -61,7 +64,7 @@ const regionPhotos: Record<string, { image: string; highlight: string }> = {
           <span data-i18n="regions.title">ESPLORA LO STATO DI LEONIDA</span>
         </h2>
         <p data-i18n="regions.desc" class="text-sm sm:text-base text-gray-300 mt-2 max-w-2xl font-normal leading-relaxed">
-          Vice City, USA. Dai boulevard al neon di Ocean Beach alle paludi selvagge delle Grassrivers: esplora la cartografia interattiva reale con 695 attività e punti di interesse.
+          Vice City, USA. Dai boulevard al neon di Ocean Beach alle paludi selvagge delle Grassrivers: esplora la cartografia interattiva reale con {totalPois} attività e punti di interesse verificati.
         </p>
       </div>
 

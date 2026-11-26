@@ -281,25 +281,24 @@ const navItems = [
           })}
         </nav>
 
-        <!-- Right Quick Action / Language Switcher & Pre-Order Button -->
+        <!-- Right Quick Action / Language Switcher & Interactive Map Button -->
         <div class="hidden sm:flex items-center gap-3">
           <LanguageSwitcher />
 
           <a
-            href={resolvePath('/#launch-countdown')}
-            class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 hover:border-[#fdb813]/40 text-xs font-mono transition-colors"
-            title="Visualizza il conto alla rovescia in tempo reale"
+            href={resolvePath('/mappa')}
+            class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-xs font-mono transition-colors shadow-[0_0_12px_rgba(0,240,255,0.2)]"
+            title="Esplora la Mappa Interattiva di Leonida"
           >
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-gray-300 hover:text-white font-bold">AUTUNNO 2025</span>
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span class="text-cyan-300 font-bold">MAPPA INTERATTIVA</span>
           </a>
 
           <a
-            href={resolvePath('/#pre-order')}
-            data-i18n="nav.preorder_btn"
-            class="px-5 py-2.5 rounded-xl bg-white hover:bg-[#fdb813] text-black font-black text-xs font-mono tracking-widest uppercase transition-all duration-300 shadow-xl hover:scale-105"
+            href={resolvePath('/mappa')}
+            class="taste-btn px-4 py-2 rounded-xl bg-white hover:bg-cyan-400 text-black font-black text-xs font-mono tracking-widest uppercase transition-all duration-300 shadow-xl"
           >
-            PRE-ORDINA ORA
+            APRI MAPPA ➔
           </a>
         </div>
 
@@ -334,11 +333,10 @@ const navItems = [
               <LanguageSwitcher />
             </div>
             <a
-              href={resolvePath('/#pre-order')}
-              data-i18n="nav.preorder_btn"
-              class="w-full text-center px-4 py-3 rounded-xl bg-white text-black text-xs font-bold font-mono tracking-wider shadow-lg"
+              href={resolvePath('/mappa')}
+              class="w-full text-center px-4 py-3 rounded-xl bg-gradient-to-r from-vice-pink via-[#fdb813] to-vice-cyan text-white text-xs font-black font-mono tracking-wider shadow-lg"
             >
-              PRE-ORDINA ORA
+              ESPLORA LA MAPPA INTERATTIVA ➔
             </a>
           </div>
         </div>
